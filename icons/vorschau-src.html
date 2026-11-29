@@ -1,0 +1,138 @@
+<title>Blob-Brigade-Ikonen</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: dunkle Reliquien-Vitrine. Kopf mit Rahmen-Umschalter, dann Icons nach Kategorie, Größentest, Shop-Karte. Bewusst nur ein dunkles Theme (wie die Blobstudie). */
+:root{
+  --bg:#0e0c0d; --panel:#171314; --line:#2f2729; --fg:#d9d1c7; --muted:#968a80;
+  --sanctum:#cfa54e; --aequi:#8fae98; --inferno:#c5525a;
+  --display:'IM Fell English SC', Georgia, serif;
+  --body:'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--body);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:40px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+h1,h2{font-family:var(--display);font-weight:400;margin:0;letter-spacing:.02em;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05}
+h2{font-size:25px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.lede{max-width:64ch;color:var(--muted);margin:8px 0 0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:500 14px var(--body);color:var(--fg);background:transparent;border:0;padding:8px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#2a2122;color:#f1e6cf;box-shadow:inset 0 -2px 0 var(--sanctum)}
+.seg button:focus-visible{outline:2px solid var(--sanctum);outline-offset:-2px}
+.ctl{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.ctl small{color:var(--muted);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.sec{display:flex;flex-direction:column;gap:14px}
+.sec>p{margin:0;color:var(--muted);max-width:70ch}
+.n{font-family:var(--body);font-size:14px;color:var(--muted);letter-spacing:.04em;margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:14px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-width:0}
+.tile svg{width:96px;height:96px;display:block}
+.tile b{font-family:var(--display);font-weight:400;font-size:17px;line-height:1.15}
+.tile span{font-size:13px;color:var(--muted);line-height:1.25}
+.tile em{font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.p-sanctum{color:var(--sanctum)}.p-aequi{color:var(--aequi)}.p-inferno{color:var(--inferno)}
+.sizes{display:flex;flex-direction:column;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px;overflow-x:auto}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;flex:none}
+.row label{width:64px;flex:none;font:13px ui-monospace,Consolas,monospace;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:#141011;border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;grid-template-columns:64px 1fr;gap:4px 12px;align-items:start}
+.card svg{width:64px;height:64px;grid-row:span 3}
+.card b{font-family:var(--display);font-weight:400;font-size:19px;line-height:1.1}
+.card .sub{font-size:13px;color:var(--muted)}
+.card p{margin:4px 0 0;font-size:14px;grid-column:1/-1}
+.card .team{color:var(--muted)}
+.card .price{grid-column:1/-1;display:flex;justify-content:space-between;font-size:13px;border-top:1px solid var(--line);padding-top:8px;margin-top:6px;font-variant-numeric:tabular-nums}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
+@media (max-width:760px){.notes{grid-template-columns:1fr}.ctl{align-items:flex-start}}
+.notes div{border-top:1px solid var(--line);padding-top:10px;min-width:0}
+.notes b{display:block}
+.notes span{color:var(--muted);font-size:15px}
+footer{color:var(--muted);font-size:13px}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Blob Brigade · Ikonen · vollständiges Set</div>
+      <h1>Ikonen der Schleimorden</h1>
+      <p class="lede">Alle 96 Icons aus dem Design-Dokument: 10 Schleimorden, 52 Gegenstände und 34 Waffen. Klare Formen, kräftiger Umriss, wenige Details, damit sie auch klein im Shop und im HUD lesbar bleiben. Die Farbe des Rahmens zeigt den Pfad. Alles ist reines SVG und lässt sich im Spiel einmal vorrendern.</p>
+    </div>
+    <div class="ctl"><small>Rahmen A · Platte</small></div>
+  </header>
+
+  <div class="legend">
+    <span><i style="background:var(--sanctum)"></i>Sanctum (Engel)</span>
+    <span><i style="background:var(--aequi)"></i>Aequilibrium (Mitte)</span>
+    <span><i style="background:var(--inferno)"></i>Inferno (Dämon)</span>
+  </div>
+
+  <section class="sec"><h2>Schleimorden <span class="n">10</span></h2><p>Der Blob als Halbkugel mit einem Erkennungsmerkmal pro Orden. Freie Orden tragen den neutralen Rahmen, die zwei Spezialisten ihre Seite.</p><div class="grid" data-f="klasse"></div></section>
+  <section class="sec"><h2>Gegenstände · Sanctum <span class="n">18</span></h2><p>Ordnung und Kontrolle: Gold, Creme, Licht.</p><div class="grid" data-f="gegenstand:sanctum"></div></section>
+  <section class="sec"><h2>Gegenstände · Aequilibrium <span class="n">15</span></h2><p>Werkstatt der Zwischenwelt: Eisen, Messing, Holz, Salbei.</p><div class="grid" data-f="gegenstand:aequi"></div></section>
+  <section class="sec"><h2>Gegenstände · Inferno <span class="n">19</span></h2><p>Chaos, Opfer und Glücksspiel: Knochen, Blut, Glut.</p><div class="grid" data-f="gegenstand:inferno"></div></section>
+  <section class="sec"><h2>Grundwaffen <span class="n">20</span></h2><p>Alle im Aequilibrium, 13 bisherige mit neuem Aussehen und 7 neue.</p><div class="grid" data-f="waffe:aequi:grund"></div></section>
+  <section class="sec"><h2>Spezialwaffen <span class="n">14</span></h2><p>Im Rahmen ihres Pfads. Zwielichtklinge und Eiserne Waage gehören zur Mitte.</p><div class="grid" data-f="waffe:spezial"></div></section>
+
+  <section class="sec">
+    <h2>Lesbarkeit nach Größe</h2>
+    <p>Eine Auswahl in 96 px für Auswahl und Shop-Detail, 48 px für die Shop-Karte, 32 und 24 px für Inventar und HUD im Spiel.</p>
+    <div class="sizes" id="sizes"></div>
+  </section>
+
+  <section class="sec">
+    <h2>So im Reliquiarium</h2>
+    <p>Beispiel für Shop-Karten mit Icon, Name, Wirkung und Team-Effekt.</p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="sec">
+    <h2>Technik fürs Spiel</h2>
+    <div class="notes">
+      <div><b>Eine Datei, keine Bilder</b><span>Alle Icons stecken in blob-icons.js als SVG-Text. Neue Icons sind ein paar Zeilen Zeichenbefehle.</span></div>
+      <div><b>Einmal rastern, dann stempeln</b><span>BlobIcons.image(id, größe) macht beim ersten Aufruf ein Canvas, danach kostet ein Icon nur ein drawImage, genau wie die Blobs.</span></div>
+      <div><b>Pfad zweifach codiert</b><span>Farbe und Eckzier (Raute, Niete, Dorn), damit man den Pfad auch ohne Farbsehen erkennt.</span></div>
+      <div><b>Waage kann mitlaufen</b><span>Weil der Rahmen getrennt gezeichnet wird, kann ein Gegenstand später auch je nach Stufe einen helleren oder dunkleren Rahmen bekommen.</span></div>
+    </div>
+  </section>
+
+  <footer>Entwurf für Blob Brigade · prozedural gezeichnet, keine fremden Grafiken.</footer>
+</div>
+
+<script>
+/*ICONS*/
+</script>
+<script>
+(() => {
+const I = window.BlobIcons;
+const PN = {sanctum:'Sanctum', aequi:'Aequilibrium', inferno:'Inferno'};
+const CARDS = [
+  ['lorica', '+3 Panzerung', 'Mitspieler in der Nähe +1 Panzerung', 38],
+  ['rota', '+15 % Angriffstempo, −5 % Schaden', null, 27],
+  ['calix', '+Lebensraub', 'Überheilung fließt zum nächsten verletzten Mitspieler', 44]
+];
+let frame = 'A';
+function render(){
+  const SPEZ = new Set(['ensis','libra']);
+  const pick = f => { const [cat, path, kind] = f.split(':');
+    return I.list.filter(o => o.cat === cat && (cat === 'klasse' || path === 'spezial' ? (cat !== 'waffe' || o.path !== 'aequi' || SPEZ.has(o.id)) : o.path === path && (kind !== 'grund' || !SPEZ.has(o.id)))); };
+  document.querySelectorAll('[data-f]').forEach(el => { el.innerHTML = pick(el.dataset.f).map(o =>
+      `<div class="tile">${I.svg(o.id, {frame})}<b>${o.name}</b><span>${o.sub}</span><em class="p-${o.path}">${PN[o.path]}</em></div>`).join(''); });
+  const SAMPLE = ['monachus','custos','sanguinarius','lorica','glacies','pennae','rota','magnes','alea','phoenix','gladius','luxmachina','campana','falx','libra'];
+  document.getElementById('sizes').innerHTML = [96, 48, 32, 24].map(s =>
+    `<div class="row"><label>${s} px</label>${SAMPLE.map(id => I.svg(id, {frame, size:s})).join('')}</div>`).join('');
+  document.getElementById('cards').innerHTML = CARDS.map(([id, eff, team, price]) => { const o = I.list.find(x => x.id === id);
+    return `<div class="card">${I.svg(id, {frame})}<b>${o.name}</b><span class="sub">${o.sub}</span><em class="p-${o.path}" style="font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase">${PN[o.path]}</em>
+      <p>${eff}</p>${team ? `<p class="team">Team: ${team}</p>` : '<p class="team">Kein Team-Effekt, 15 % günstiger</p>'}
+      <div class="price"><span>Stufe I</span><span>${price} Obolus</span></div></div>`; }).join('');
+}
+render();
+})();
+</script>
