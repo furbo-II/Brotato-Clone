@@ -443,6 +443,36 @@ mercator: k => blob(k, 'aequi', {
   eyeY: 39
 }),
 legio: k => miniBlob(k, 'aequi', 18, 33, .55) + miniBlob(k, 'aequi', 46, 33, .55) + miniBlob(k, 'aequi', 32, 42, .72),
+clepsydra: k =>
+  p('M16,8 L48,8 L48,13 L16,13Z', M.wood) + p('M16,51 L48,51 L48,56 L16,56Z', M.wood) +
+  p('M20,13 L44,13 C44,24 36,28 34,32 C36,36 44,40 44,51 L20,51 C20,40 28,36 30,32 C28,28 20,24 20,13Z', 'rgba(200,215,220,.28)') +
+  p('M24,20 L40,20 C38,25 34,28 32,30 C30,28 26,25 24,20Z', M.bone) + p('M23,51 C24,45 29,42 32,41 C35,42 40,45 41,51Z', M.bone) +
+  `<path d="M32,31 L32,41" stroke="${M.bone}" stroke-width="1.6"/>` + p('M18,13 L20,13 L20,51 L18,51Z', M.bronze) + p('M44,13 L46,13 L46,51 L44,51Z', M.bronze),
+carnifex: k => blob(k, 'aequi', {
+  under: p('M46,24 L58,12 L61,15 L50,28Z', M.wood) + p('M53,7 C61,7 64,15 61,22 L54,15Z', M.steel),
+  over: p('M12,47 C11,30 19,14 32,7 C45,14 53,30 52,47 C46,44 40,43 32,43 C24,43 18,44 12,47Z', '#2b2422') +
+        p('M20,33 L29,33 L28,37 L21,37Z', '#0b0908') + p('M35,33 L44,33 L43,37 L36,37Z', '#0b0908') +
+        `<circle cx="25" cy="35" r="1.2" fill="${M.bloodL}"/><circle cx="39" cy="35" r="1.2" fill="${M.bloodL}"/>` + hl('M18,30 C20,22 25,15 30,11', .3),
+  eyes: false
+}),
+eremita: k => blob(k, 'aequi', {
+  under: p('M9,52 C7,31 17,15 32,15 C47,15 57,31 55,52Z', M.leather),
+  over: p('M14,40 C15,28 22,22 32,22 C42,22 49,28 50,40 C45,33 39,30 32,30 C25,30 19,33 14,40Z', M.leatherL) +
+        p('M22,45 C26,47 38,47 42,45 C41,51 36,56 32,61 C28,56 23,51 22,45Z', M.cream) +
+        p('M8,56 L12,20 L14,20 L11,56Z', M.wood),
+  eyeY: 39
+}),
+funditor: k => blob(k, 'aequi', {
+  under: p('M44,30 C52,24 58,26 60,32 C58,38 52,40 46,36Z', M.leather) + c(56, 31, 3.4, M.steel),
+  over: p('M12,35 C20,31 44,31 52,35 L52,39 C44,35 20,35 12,39Z', M.leatherL) + p('M14,37 L8,46 L11,47 L16,39Z', M.leather) +
+        `<circle cx="32" cy="35" r="1.8" fill="${M.bronze}"/>`,
+  eyeY: 43
+}),
+horologiarius: k => blob(k, 'aequi', {
+  under: c(32, 16, 11, M.bronze) + c(32, 16, 7, M.cream) + `<path d="M32,16 L32,11 M32,16 L36,18" stroke="${O}" stroke-width="1.8" stroke-linecap="round"/>`,
+  over: `<circle cx="37" cy="40" r="5.2" fill="none" stroke="${O}" stroke-width="3.6"/><circle cx="37" cy="40" r="5.2" fill="none" stroke="${M.gold}" stroke-width="1.8"/>` +
+        `<path d="M42,42 C46,46 46,51 43,54" stroke="${M.goldD}" stroke-width="1.4" fill="none"/>`
+}),
 
 /* ===== Sanctum-Gegenstände ===== */
 fons: k =>
@@ -814,6 +844,10 @@ const LIST = [
   ['peregrinus','Peregrinus','Pilgerschleim','klasse','aequi'],
   ['mercator','Mercator','Händlerschleim','klasse','aequi'],
   ['legio','Legio','Schwarmschleim','klasse','aequi'],
+  ['carnifex','Carnifex','Henkerschleim','klasse','aequi'],
+  ['eremita','Eremita','Einsiedlerschleim','klasse','aequi'],
+  ['funditor','Funditor','Schleuderschleim','klasse','aequi'],
+  ['horologiarius','Horologiarius','Uhrwerkschleim','klasse','aequi'],
   ['custos','Custos Animarum','Schutzengelschleim','klasse','sanctum'],
   ['sanguinarius','Sanguinarius','Blutschleim','klasse','inferno'],
   // Sanctum
@@ -847,6 +881,7 @@ const LIST = [
   ['ocularium','Ocularium','Messingmonokel','gegenstand','aequi'],
   ['rota','Rota Dentata','Zahnrad','gegenstand','aequi'],
   ['pondus','Pondus','Bleigewicht','gegenstand','aequi'],
+  ['clepsydra','Clepsydra','Sanduhr','gegenstand','aequi'],
   ['follis','Follis','Blasebalg','gegenstand','aequi'],
   ['saccus','Saccus Pecuniae','Zinsbeutel','gegenstand','aequi'],
   ['mappa','Mappa Mundi','Weltkarte','gegenstand','aequi'],
@@ -1015,7 +1050,7 @@ const WD = {
   shotgun:{n:'Organum',    de:'Orgelbüchse', ic:'organum', s:'ORG', d:'Sechs Pfeifen feuern eine Fächersalve: kurze Reichweite, starker Rückstoß. Jede Kugel kann abprallen und splittern.', kb:6, price:20, dmg:6, cd:.95, range:250, sp:650, r:4, pellets:6, spread:.36},
   hammer: {n:'Malleus',    de:'Schmiedehammer', ic:'malleus', s:'MAL', d:'Langsamer Schlag vor dir mit Schockwelle: trifft alles im Umkreis und betäubt kleine Gegner kurz.', kb:10, price:20, dmg:26, cd:1.4, range:110, aoeR:80},
   whip:   {n:'Flagellum',  de:'Geißel', ic:'flagellum', s:'FLA', d:'Lange Kettenpeitsche in Zielrichtung, trifft alle Gegner auf der Linie.', kb:3, price:16, dmg:15, cd:.7, range:240},
-  turret: {n:'Custos',     de:'Wächterschrein', ic:'custosw', s:'CUS', d:'Zu Beginn jeder Welle wird eine mechanische Heiligenfigur neben dir aufgestellt. Sie bleibt die ganze Welle stehen und schießt selbstständig. Angriffstempo erhöht ihre Feuerrate, Abpraller und Splitter gelten auch für ihre Kugeln.', kb:1, price:22, dmg:7, cd:7, range:420, rate:5},
+  turret: {n:'Custos',     de:'Wächterschrein', ic:'custosw', s:'CUS', d:'Zu Beginn jeder Welle wird eine mechanische Heiligenfigur neben dir aufgestellt. Sie bleibt die ganze Welle stehen und schießt selbstständig. Jede Stufe schießt anders: I Kugel, II Doppelkugel (je 70 %), III Weihbolzen (80 %, durchschlägt 1), IV Himmelsfeuer (75 %, durchschlägt 1, Feuerstoß mit 40 % beim ersten Treffer). Angriffstempo erhöht ihre Feuerrate, Abpraller und Splitter gelten auch für ihre Kugeln.', kb:1, price:22, dmg:7, cd:7, range:420, rate:5},
   grav:   {n:'Vortex',     de:'Strudelglocke', ic:'vortex', s:'VOR', d:'Der Glockenton fliegt langsam los, saugt Gegner unterwegs an und implodiert am Fadenkreuz.', kb:0, price:24, dmg:16, cd:1.8, range:380, sp:230, r:12, pullR:150, aoeR:115},
   balista:{n:'Balista Manualis', de:'Handarmbrust', ic:'arcus', s:'BAL', d:'Schwere Bolzen durchschlagen 3 Gegner und stoßen sie weit zurück. Langsam, aber jeder Treffer sitzt.', kb:16, price:20, dmg:30, cd:1.15, range:460, sp:950, r:6, pierce:3},
   columba:{n:'Columba Machinae', de:'Uhrwerktaube', ic:'columba', s:'COL', d:'Die Uhrwerktaube stößt auf den nächsten Gegner herab und trifft alles im Umkreis von 60 Schritt. Zählt als Gerät.', kb:6, price:20, dmg:16, cd:1, range:300, aoeR:60},
@@ -1040,7 +1075,7 @@ const TCOL = ['', '#d8d0c4', '#7fa7c9', '#a98bc7', '#c96a6a'], TN = ['', 'I', 'I
 const PATHN = {s:'Sanctum', a:'Aequilibrium', i:'Inferno'};
 const ALP = [0, 3, 5, 8, 12];          // so weit verschiebt ein Gegenstand bzw. eine Spezialwaffe die Waage je Stufe
 const NEAR = 220;                       // "in der Nähe" für Team-Effekte
-const ORDK = ['monachus', 'eques', 'fabricator', 'alchemista', 'sagittarius', 'peregrinus', 'mercator', 'legio', 'custos', 'sanguinarius'];
+const ORDK = ['monachus', 'eques', 'fabricator', 'alchemista', 'sagittarius', 'peregrinus', 'mercator', 'legio', 'carnifex', 'eremita', 'funditor', 'horologiarius', 'custos', 'sanguinarius'];
 const ORD = {
   monachus:  {n:'Monachus', de:'Mönchsschleim', ic:'monachus', fsN:'Abt', fiN:'Ketzer',
     d:'Jeder 4. Angriff jeder Waffe ist ein Krit, Krits machen +50 % Schaden. Exorzismus: Krits gegen Bosse und Elites machen weitere +80 % Schaden. −5 % Lauftempo.',
@@ -1066,6 +1101,18 @@ const ORD = {
   legio:{n:'Legio', de:'Schwarmschleim', ic:'legio', fsN:'Heerschar', fiN:'Horde',
     d:'Hast du eine Waffe mehrfach, macht jede Kopie +12 % Schaden je Kopie. Schildwall: +1 Panzerung je Kopie deiner häufigsten Waffe. Klassenboni zählen eine Stufe höher, Meisterschaft schon ab 3 Waffen.',
     s:'Gleiche Waffen feuern im Gleichschritt. Alle 6 s gibt eine Salve dir und Mitspielern in der Nähe einen Schild gegen einen Treffer.', i:'Jeder Kill gibt 2 s lang +3 % Angriffstempo, stapelbar bis +30 %.'},
+  carnifex:{n:'Carnifex', de:'Henkerschleim', ic:'carnifex', fsN:'Richter', fiN:'Scharfrichter',
+    d:'Treffer auf Vacui unter 12 % LP richten sofort hin (Bosse und Elites: unter 5 %), eine Hinrichtung zählt als Krit-Kill. −20 % Schaden gegen Vacui über 70 % LP.',
+    s:'Jede Hinrichtung gibt dir 3 s lang +1 Panzerung (bis +3) und heilt dich und Mitspieler in der Nähe um 1 LP (höchstens einmal pro Sekunde).', i:'Schwelle 18 %. Hinrichtungen stoßen Vacui in der Nähe zurück. Richtest du einen Vacuus hin, den ein Mitspieler angeschlagen hat, bekommt ihr beide 1 Obolus.'},
+  eremita:{n:'Eremita', de:'Einsiedlerschleim', ic:'eremita', fsN:'Anachoret', fiN:'Besessener',
+    d:'Höchstens 3 Waffen. Fester Bonus nach Waffenzahl: 3 Waffen +25 % Schaden und +10 % Angriffstempo, 2 Waffen +40 % und +15 %, 1 Waffe +55 % und +20 %. Waffen erscheinen im Reliquiarium öfter eine Stufe höher.',
+    s:'Ist kein Vacuus näher als 120 Schritt, +20 % Schaden. Mitspieler in der Nähe machen mit ihrer höchststufigen Waffe +10 % Schaden.', i:'Mit nur einer Waffe +20 % Schaden. Elite- und Boss-Kills geben Mitspielern in der Nähe 4 s lang +15 % Angriffstempo.'},
+  funditor:{n:'Funditor', de:'Schleuderschleim', ic:'funditor', fsN:'Lichtbrecher', fiN:'Zerstreuer',
+    d:'+1 Abpraller. Abprallende Kugeln verlieren nur 8 % statt 15 % Schaden. −30 % Nahkampfschaden, der erste Treffer jeder Kugel macht −15 % Schaden.',
+    s:'Abgeprallte Kugeln lenken auf den nächsten Vacuus ein. Prallen sie nahe an einem Mitspieler ab, macht er 2 s lang +5 % Schaden.', i:'+1 Splitter, deine Splitter explodieren klein beim Treffer. Von Splittern getroffene Vacui bluten 2 s und nehmen von Mitspielern +5 % Schaden.'},
+  horologiarius:{n:'Horologiarius', de:'Uhrwerkschleim', ic:'horologiarius', fsN:'Zeitwächter', fiN:'Endzeitprediger',
+    d:'Zu Wellenbeginn +10 % Schaden, dann +1,5 % für jede Sekunde der laufenden Welle, bis +45 %. −15 % Angriffstempo in den ersten 10 s jeder Welle.',
+    s:'Jede Hüpfer-Landung hält Vacui im Umkreis 1 s an (nicht Bosse und Elites). Mitspieler in der Nähe bekommen die Hälfte deines Zeitbonus.', i:'In den letzten 10 s jeder Welle +15 % Schaden, Mitspieler in der Nähe sind dann 10 % schneller.'},
   custos:{n:'Custos Animarum', de:'Schutzengelschleim', ic:'custos', side:1, fsN:'Erzengel',
     d:'Spezialist, nur Sanctum. Startet mit Vinculum Fidei, +25 % Schaden. Jede Heilung, auch Regeneration, lädt einen Lichtstoß, der Vacui in der Nähe trifft; er lädt außerdem langsam von selbst (etwa alle 5 s). Kann nichts aus dem Inferno kaufen.',
     s:'Der Lichtstoß heilt auch dich und Mitspieler im Umkreis.'},
@@ -1144,6 +1191,10 @@ const ITEMS = {
   // v8: neue Reliquien für Builds, die an Bossen oder am frühen Spiel scheitern
   votum:    {n:'Votum', de:'Gelübde', path:'s', r:3, p:24, d:() => '+40 % Schaden gegen Bosse und Elites · −10 % Schaden gegen alle anderen Vacui', t:() => 'Mitspieler in der Nähe machen +10 % Schaden gegen Bosse und Elites', f:p => { p.votum = (p.votum || 0) + 1; }},
   sanguis:  {n:'Sanguis pro Sanguine', de:'Blut um Blut', path:'i', r:3, p:22, d:() => 'Lebensraub gegen Bosse und Elites wirkt doppelt: doppelte Chance und doppelt so schnell · −2 Panzerung', t:() => 'Heilt dich Lebensraub an Bossen oder Elites, heilt der nächste Mitspieler 1 LP mit', f:p => { p.sang = 1; p.armor -= 2; }},
+  securis:  {n:'Securis', de:'Henkersbeil', ic:'ensis', ord:'carnifex', path:'a', r:3, p:22, d:() => 'Treffer auf Vacui unter 8 % LP richten sofort hin (nicht Bosse und Elites). Carnifex: Seine Schwelle steigt um 5 % · −5 % Schaden', f:p => { if(p.ord === 'carnifex') p.sig = 1; p.secu = 1; p.dmgM -= .05; }},
+  cella:    {n:'Cella', de:'Klause', ic:'opus', ord:'eremita', path:'a', r:3, p:24, d:() => '+10 % Schaden mit deiner höchststufigen Waffe. Eremita: Sein Waffenbonus steigt um weitere 5 % Schaden · −5 % Lauftempo', f:p => { if(p.ord === 'eremita') p.sig = 1; p.cella = 1; p.speed *= .95; }},
+  funda:    {n:'Funda', de:'Schleuder', ic:'catapulta', ord:'funditor', path:'a', r:3, p:22, d:() => '+1 Abpraller für Rosarium, Organum und Wächterschrein. Funditor: Abpraller verlieren gar keinen Schaden · −5 % Projektiltempo', f:p => { if(p.ord === 'funditor') p.sig = 1; p.funda = 1; p.pspd -= .05; }},
+  clepsydra:{n:'Clepsydra', de:'Sanduhr', ic:'clepsydra', ord:'horologiarius', path:'a', r:3, p:22, d:() => '+10 % Schaden in der zweiten Hälfte jeder Welle, −10 % in der ersten. Horologiarius: Zeitbonus bis +60 % statt +45 %', f:p => { if(p.ord === 'horologiarius') p.sig = 1; p.clep = 1; }},
   amuletum: {n:'Amuletum Ferri', de:'Eisenamulett', path:'a', r:2, p:16, d:() => 'Die ersten 3 Treffer jeder Welle werden geblockt · −5 % Schaden', f:p => { p.amul = (p.amul || 0) + 3; p.dmgM -= .05; }}
 };
 // Icons (Rahmen A) als Bild-URLs für Shop, Lobby und HUD
@@ -1272,6 +1323,7 @@ function applyOrder(p){
   if(p.ord === 'eques'){ p.maxHp += 5; p.hp += 5; }
   if(p.ord === 'sanguinarius'){ p.maxHp += 15; p.hp += 15; }
   if(p.ord === 'custos' && !p.items.some(([k]) => k === 'vinculum')) giveItem(p, 'vinculum');
+  if(p.ord === 'funditor') p.bounce += 1;
 }
 // Waage aus der Ausrichtung aller Gegenstände und Spezialwaffen; die Verwandlung folgt der Ausrichtung
 function recalcLib(p){
@@ -1285,6 +1337,12 @@ function recalcLib(p){
   else if(old < 40 && a >= 40) notifyPlayer(p, `Waage bei ${p.lib > 0 ? '+' : ''}${p.lib}: ${formOf(p.lib, p.ord).t}`);
 }
 const fkS = p => p.fs > 0 ? p.fk : 0, fkI = p => p.fs < 0 ? p.fk : 0;
+// v9: Eremita darf nur 3 Waffen tragen; Bonus nach Waffenzahl
+const maxW = p => p.ord === 'eremita' ? 3 : 6;
+const eremB = p => { const n = p.weapons.length; return n <= 1 ? [.55, .2] : n === 2 ? [.4, .15] : [.25, .1]; };
+const topTier = p => p.weapons.reduce((m, w) => Math.max(m, w.t), 1);
+// v9: Zeit seit Wellenbeginn (Horologiarius, Clepsydra)
+const waveEl = () => Math.max(0, waveDur(S.wave) - S.t);
 // Spezialisten: Sanguinarius kauft nichts aus dem Sanctum, Custos Animarum nichts aus dem Inferno
 const banned = (p, path) => { const sd = p ? (ORD[p.ord] || {}).side : 0; return (sd === -1 && path === 's') || (sd === 1 && path === 'i'); };
 const nOffers = p => p.ord === 'mercator' ? 5 : 4;
@@ -1309,6 +1367,14 @@ function dmgMul(p){
   else if(p.mappa && p.ord !== 'peregrinus' && S.clk - p.lastMv < .2) m += Math.min(.15, p.moveT*.075);
   if(p.ord === 'sanguinarius') m += Math.max(0, 1 - p.hp/p.maxHp)*(p.sig ? 2 : 1.5);
   else if(p.pact) m += Math.max(0, 1 - p.hp/p.maxHp)/3;
+  if(S.phase === 'fight'){
+    if(p.ord === 'eremita'){ m += eremB(p)[0] + (p.sig ? .05 : 0) + (p.weapons.length === 1 ? .2*fkI(p) : 0);
+      if(fkS(p) > 0 && !S.enemies.some(e => e.hp > 0 && d2(e, p) < (120 + e.r)**2)) m += .2*fkS(p); }
+    if(p.ord === 'horologiarius'){ const el = waveEl(); m += Math.min(p.sig ? .6 : .45, .1 + el*.015); if(fkI(p) > 0 && S.t <= 10 && waveDur(S.wave) < 999) m += .15*fkI(p); }
+    else if(p.au.hor) m += p.au.hor;
+    if(p.clep) m += waveEl() >= waveDur(S.wave)/2 ? .1 : -.1;
+    if(p.fdT > S.clk) m += .05;
+  }
   return m;
 }
 const critCh = (p, w) => p.crit + (WD[w.k].cls === 'prec' ? .05*clsLvl(p, 'prec') : 0);
@@ -1486,7 +1552,8 @@ const specOk = (p, k) => p && !banned(p, WD[k].path) && (WD[k].path === 's' ? p.
 function weaponOffer(p){
   const owned = p ? [...new Set(p.weapons.map(w => w.k))].filter(k => !WD[k].path || specOk(p, k)) : [];
   const spec = WSPEC.filter(k => specOk(p, k));
-  const k = spec.length && Math.random() < .3 ? pickR(spec) : owned.length && Math.random() < .5 ? pickR(owned) : pickR(WK), t = rollTier(p);
+  const k = spec.length && Math.random() < .3 ? pickR(spec) : owned.length && Math.random() < .5 ? pickR(owned) : pickR(WK);
+  let t = rollTier(p); if(p && p.ord === 'eremita' && S.wave >= 2 && Math.random() < .3) t = Math.min(S.wave >= 8 ? 4 : 3, t + 1);
   return {ty:'w', k, t, price:weaponPrice(k, t), lk:false};
 }
 // v6: Die Seltenheit wird gewürfelt, dann eine Reliquie dieser Seltenheit gezogen (gibt es keine, eine Stufe tiefer).
@@ -1514,9 +1581,9 @@ function rollShop(p){
   for(let i = keep.length - 1; i > 0; i--){ const j = Math.random()*(i + 1)|0; [keep[i], keep[j]] = [keep[j], keep[i]]; }
   p.shop = keep;
 }
-function canAdd(p, k, t){ return p.weapons.length < 6 || p.weapons.some(w => w.k === k && w.t === t && t < 4); }
+function canAdd(p, k, t){ return p.weapons.length < maxW(p) || p.weapons.some(w => w.k === k && w.t === t && t < 4); }
 function addWeapon(p, k, t){
-  if(p.weapons.length < 6){ p.weapons.push(newWeapon(k, t)); return; }
+  if(p.weapons.length < maxW(p)){ p.weapons.push(newWeapon(k, t)); return; }
   const i = p.weapons.findIndex(w => w.k === k && w.t === t && t < 4);
   if(i >= 0){ p.weapons[i] = newWeapon(k, t + 1); notifyPlayer(p, `${WD[k].n} verschmolzen zu Stufe ${TN[t + 1]}!`); }
 }
@@ -1556,7 +1623,7 @@ function botShop(p){
     const i = p.shop.findIndex(o => effPrice(p, o) <= p.cr && (o.ty === 'i' || canAdd(p, o.k, o.t)));
     if(i < 0) break; act(p, {a:'buy', i});
   }
-  if(p.weapons.length >= 6) for(let i = 0; i < p.weapons.length; i++) if(mergeWeapon(p, i)) i = -1;   // erst verschmelzen, wenn alle Plätze voll sind
+  if(p.weapons.length >= maxW(p)) for(let i = 0; i < p.weapons.length; i++) if(mergeWeapon(p, i)) i = -1;   // erst verschmelzen, wenn alle Plätze voll sind
   recalcLib(p);
   p.ready = true;
 }
@@ -1579,7 +1646,9 @@ function dmgRoll(p, w, base){
   if(p.ord === 'fabricator') d *= c === 'gear' ? 1.35 : c === 'melee' ? .85 : 1;
   else if(p.ord === 'sagittarius' && c === 'melee') d *= .5;
   else if(p.ord === 'mercator' && S.wave <= 8) d *= .9;
+  else if(p.ord === 'funditor' && c === 'melee') d *= .7;
   else if(p.ord === 'legio'){ const n = p.weapons.filter(x => x.k === w.k).length; if(n >= 2) d *= 1 + (p.sig ? .2 : .15)*n; }
+  if((p.cella || p.au.erT) && w.t === topTier(p)) d *= 1 + (p.cella ? .1 : 0) + (p.au.erT || 0);
   const cx2 = (c === 'prec' && mast(p, 'prec') ? .5 : 0) + (p.ord === 'monachus' ? (p.sig ? 1 : .5) : p.psal ? .5 : 0);
   if(w.k3){ PCRIT = 2; return d*(2 + cx2); }
   if(w.fc || Math.random() < critCh(p, w)){ PCRIT = 1; return d*((p.alea ? rnd(2, 4) : 2) + cx2); }
@@ -1589,21 +1658,23 @@ function dmgRoll(p, w, base){
 function countAttack(p, w){ w.n++; w.fc = p.ord === 'monachus' && w.n % (p.sig ? 3 : 4) === 0; w.k3 = p.horo > 0 && w.n % p.horo === 0; }
 // Angriffstempo mit abnehmendem Nutzen, höchstens 12 Angriffe pro Sekunde
 const maxCopies = p => { const c = {}; let m = 0; for(const w of p.weapons){ c[w.k] = (c[w.k] || 0) + 1; m = Math.max(m, c[w.k]); } return m; };
-const rateEff = (p, w) => { const b = p.rateM - 1 + (w && p.rota && p.ord !== 'fabricator' && WD[w.k].cls === 'gear' && w.k !== 'turret' ? .2 : 0) + (p.corn && p.ord !== 'legio' ? .03*maxCopies(p) : 0) + (w && p.ord === 'legio' && p.sig ? .06*p.weapons.filter(x => x.k === w.k).length : 0) + (w && WD[w.k].cls === 'spray' ? .05*clsLvl(p, 'spray') : 0) + (p.adren && p.hp < p.maxHp*.3 ? p.adren : 0) + (p.rateT > 0 ? p.rateB : 0) + (p.hordeT > 0 ? p.hordeB : 0); return b > 0 ? 1 + b/(1 + b*.25) : Math.max(.2, 1 + b); };
+const rateEff = (p, w) => { const b = p.rateM - 1 + (w && p.rota && p.ord !== 'fabricator' && WD[w.k].cls === 'gear' && w.k !== 'turret' ? .2 : 0) + (p.corn && p.ord !== 'legio' ? .03*maxCopies(p) : 0) + (w && p.ord === 'legio' && p.sig ? .06*p.weapons.filter(x => x.k === w.k).length : 0) + (w && WD[w.k].cls === 'spray' ? .05*clsLvl(p, 'spray') : 0) + (p.adren && p.hp < p.maxHp*.3 ? p.adren : 0) + (p.rateT > 0 ? p.rateB : 0) + (p.hordeT > 0 ? p.hordeB : 0) + (p.ord === 'eremita' ? eremB(p)[1] : 0) - (p.ord === 'horologiarius' && S.phase === 'fight' && waveEl() < 10 ? .15 : 0); return b > 0 ? 1 + b/(1 + b*.25) : Math.max(.2, 1 + b); };
 function wcd(p, w){ return Math.max(1/12, WD[w.k].cd*(1 - .08*(w.t - 1))/rateEff(p, w)); }
 // Rüstung prozentual wie Brotato: jeder Punkt = 6,66 % mehr effektive LP
 const legioWall = p => p.ord === 'legio' ? Math.max(0, maxCopies(p) - 1) : 0;   // v8: Schildwall
-const armorEff = p => { const a = p.armor + legioWall(p) + (p.au ? p.au.armor : 0) + Math.max(0, (p.dodge || 0) - .6)*50;   // v5: Ausweichen über 60 % wird Panzerung
+const armorEff = p => { const a = p.armor + legioWall(p) + (p.au ? p.au.armor : 0) + (p.exT > S.clk ? p.exA || 0 : 0) + Math.max(0, (p.dodge || 0) - .6)*50;   // v5: Ausweichen über 60 % wird Panzerung
    return p.ord === 'eques' ? a + clamp(a, 0, p.sig ? 25 : 20) : p.scut ? a + clamp(a, 0, 10) : a; };   // Eques: bis 20 Punkte doppelt (Signatur: 25); Scutum Fidei für alle: bis 10
 const armorRed = p => { const a = armorEff(p); return a > 0 ? a/(a + 15) : 0; };
 function hurt(e, d, own, kb){
   if(e.hp <= 0){ PCRIT = 0; return; }
-  const crit = PCRIT; PCRIT = 0;
+  let crit = PCRIT; PCRIT = 0;
   // Team-Markierungen: Horologium, Glacies Iudicii, Oculus Vigil
   let mul = 1;
   if(e.markT > 0) mul += .1;
   if(crit){ const mo = S.players.get(own); if(mo && mo.ord === 'monachus' && (e.boss || e.ty === 3 || ET[e.ty].elite)) mul += .8; }
   if(e.slowT > 0) mul += .08;
+  { const co = S.players.get(own); if(co && co.ord === 'carnifex' && e.hp > e.mh*.7) mul -= .2; }
+  if(e.bleedT > S.clk && e.bleedO !== own) mul += .05;
   { const vo = S.players.get(own); if(vo){ const big = e.boss || e.ty === 3 || ET[e.ty].elite; if(vo.votum) mul += big ? .4*vo.votum : -.1*vo.votum;
     if(big) for(const q of S.players.values()) if(q !== vo && q.votum && !q.down && d2(q, vo) < NEAR*NEAR){ mul += .1; break; } } }
   { const so = S.players.get(own); if(so && so.ord === 'sagittarius') mul += Math.min(so.sig ? 1 : .6, Math.sqrt(d2(so, e))/600); else if(so && so.luc) mul += Math.min(.25, Math.sqrt(d2(so, e))/1000); }
@@ -1613,6 +1684,18 @@ function hurt(e, d, own, kb){
   if(e.bf > 0) d *= .75;
   e.hp -= d;
   const o = S.players.get(own);
+  if(e.lh !== own){ e.lh2 = e.lh; e.lh = own; }
+  // v9: Hinrichtung (Carnifex, Securis)
+  if(o && e.hp > 0 && (o.ord === 'carnifex' || o.secu)){
+    const big = e.boss || e.ty === 3 || ET[e.ty].elite;
+    const thr = o.ord === 'carnifex' ? (big ? .05 : .12 + .06*fkI(o)) + (o.sig ? .05 : 0) : big ? 0 : .08;
+    if(e.hp < e.mh*thr){ e.hp = 0; crit = crit || 1; fxEmit(['ex', e.x|0, e.y|0, 26]);
+      if(o.ord === 'carnifex'){
+        if(fkS(o) > 0){ o.exA = Math.min(3, (o.exT > S.clk ? o.exA : 0) + 1); o.exT = S.clk + 3;
+          if(!(o.exH > S.clk)){ o.exH = S.clk + 1; healP(o, fkS(o)); for(const q of allies(o, NEAR)) healP(q, fkS(o)); } }
+        if(fkI(o) > 0){ for(const x of S.enemies){ if(x === e || x.hp <= 0 || ET[x.ty].noKb || x.boss || ET[x.ty].elite) continue; const dx = x.x - e.x, dy = x.y - e.y, dd = Math.hypot(dx, dy); if(dd < 120 && dd > 1){ x.kvx = (x.kvx || 0) + dx/dd*300*fkI(o); x.kvy = (x.kvy || 0) + dy/dd*300*fkI(o); } }
+          const q = e.lh2 !== undefined && e.lh2 !== own ? S.players.get(e.lh2) : null; if(q && Math.random() < fkI(o)){ addCr(o, 1); addCr(q, 1); } }
+      } } }
   if(o){
     const ls = o.ls + .02*clsLvl(o, 'melee') + (o.ord === 'sanguinarius' ? .1*fkI(o) : 0);
     const sb = o.sang && (e.boss || e.ty === 3 || ET[e.ty].elite);
@@ -1635,19 +1718,31 @@ function hurt(e, d, own, kb){
       }
     }
   }
-  if(e.hp <= 0){ e.killer = own; e.kcrit = crit; if(o){ o.kills++; if(S.curSrc === 'falx') healP(o, 2); } }
+  if(e.hp <= 0){ e.killer = own; e.kcrit = crit; if(o){ o.kills++; if(S.curSrc === 'falx') healP(o, 2);
+    if(o.ord === 'eremita' && fkI(o) > 0 && (e.boss || e.ty === 3 || ET[e.ty].elite)) for(const q of allies(o, NEAR)){ q.rateB = Math.max(q.rateT > 0 ? q.rateB : 0, .15*fkI(o)); q.rateT = 4; } } }
 }
+// Wächterschrein: jede Stufe hat ihren eigenen Schuss
+// I Glans (Kugel) · II Geminus (Doppelkugel) · III Pilum Sacrum (Weihbolzen, durchschlägt 1) · IV Ignis Caelestis (Himmelsfeuer, durchschlägt 1, Feuerstoß beim ersten Treffer)
+const TURS = [null, {n:'Glans', k:0, m:1}, {n:'Geminus', k:0, m:.7, two:1}, {n:'Pilum Sacrum', k:8, m:.8, pierce:1, kb:5, sp:1.3, r:5}, {n:'Ignis Caelestis', k:10, m:.75, pierce:1, kb:3, sp:1.15, r:6, blast:.4, bR:75}];
+function turretShot(o, tu, a, sp, rng, dm, cr){
+  const T = TURS[Math.min(4, Math.max(1, tu.w.t || 1))], c = Math.cos(a), s = Math.sin(a), v = sp*(T.sp || 1);
+  const mk = (ox, oy, crit) => ({kind:T.k, kb:T.kb || 1, x:tu.x + c*14 + ox, y:tu.y - 8 + s*14 + oy, vx:c*v, vy:s*v, life:99, rng, dist:0, pierce:T.pierce || 0, ph:0, hit:new Set(), own:o.id, r:T.r || 4, dmg:dm*T.m, cr:crit, aoe:0, aoeR:0, bnc:o.bounce + (o.funda ? 1 : 0), spl:o.split + funSpl(o), blast:T.blast ? dm*T.blast : 0, bR:T.bR || 0});
+  if(T.two){ S.bullets.push(mk(-s*7, c*7, cr), mk(s*7, -c*7, 0)); }
+  else S.bullets.push(mk(0, 0, cr));
+}
+const funSpl = p => p.ord === 'funditor' && fkI(p) >= .5 ? 1 : 0;
 function slotPos(p, i, n){ const ang = -Math.PI/2 + (i + .5)/n*Math.PI*2; return [p.x + Math.cos(ang)*44, p.y - 4 + Math.sin(ang)*34]; }
 function shoot(p, w, a, kind, range){
   const D = WD[w.k], sp = D.sp*p.pspd, dm = dmgRoll(p, w), cr = PCRIT, ao = D.aoe ? dmgRoll(p, w, D.aoe) : 0; PCRIT = 0;
   S.bullets.push({kind, kb:D.kb || 0, x:(w.ox ?? p.x) + Math.cos(a)*14, y:(w.oy ?? p.y) + Math.sin(a)*14, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, life:99, rng:range, dist:0, pierce:(D.pierce || 0) + p.pierce + (D.cls === 'spray' && mast(p, 'spray') ? 1 : 0), ph:0,
-    hit:new Set(), own:p.id, r:D.r, dmg:dm, cr, aoe:ao, aoeR:D.aoeR || 0, bnc:p.bounce, spl:p.split, hom:p.hom});
+    hit:new Set(), own:p.id, r:D.r, dmg:dm, cr, aoe:ao, aoeR:D.aoeR || 0, bnc:p.bounce + (p.funda && (w.k === 'mg' || w.k === 'shotgun') ? 1 : 0), spl:p.split + funSpl(p), hom:p.hom});
 }
 function splitFrom(b, e){
   const n = b.spl, sp = Math.max(420, Math.hypot(b.vx, b.vy)*.8), a0 = Math.random()*6.283;
   for(let i = 0; i < n; i++){
     const a = a0 + i/n*6.283;
-    S.bullets.push({kind:4, frag:1, heal:(S.players.get(b.own) || {}).semen ? 1 : 0, look:b.look ?? b.kind, x:e.x, y:e.y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, life:160/sp, pierce:0, ph:0, hit:new Set([e.id]), own:b.own, r:4, dmg:(b.dmg + b.aoe)*.4, aoe:0, aoeR:0, bnc:0, spl:0});
+    const fo = S.players.get(b.own), zs = fo && fo.ord === 'funditor' ? fkI(fo) : 0;
+    S.bullets.push({kind:4, frag:1, heal:(fo || {}).semen ? 1 : 0, look:b.look ?? b.kind, x:e.x, y:e.y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, life:160/sp, pierce:0, ph:0, hit:new Set([e.id]), own:b.own, r:4, dmg:(b.dmg + b.aoe)*.4, aoe:0, aoeR:0, bnc:0, spl:0, blast:zs ? (b.dmg + b.aoe)*.2*zs : 0, bR:40, bleed:zs > 0 ? 1 : 0});
   }
 }
 function reflect(b, e){
@@ -1655,7 +1750,9 @@ function reflect(b, e){
   const dot = b.vx*nx + b.vy*ny;
   if(dot < 0){ b.vx -= 2*dot*nx; b.vy -= 2*dot*ny; }
   b.x = e.x + nx*(e.r + b.r + 1); b.y = e.y + ny*(e.r + b.r + 1);
-  b.bnc--; b.ph = 0; b.done = false; b.bounced = 1; b.dmg *= .85; b.aoe *= .85;
+  b.bnc--; b.ph = 0; b.done = false; b.bounced = 1;
+  { const fo = S.players.get(b.own), lf = fo && fo.ord === 'funditor' ? (fo.sig ? 1 : .92) : .85; b.dmg *= lf; b.aoe *= lf;
+    if(fo && fo.ord === 'funditor' && fkS(fo) > 0){ if(Math.random() < fkS(fo)) b.hom = 1; for(const q of allies(fo, NEAR)) if(d2(q, b) < 140*140) q.fdT = S.clk + 2; } }
   { const o = S.players.get(b.own); if(o && o.pila && allies(o).some(q => d2(q, e) < 140*140)){ b.dmg *= 1.2; b.aoe *= 1.2; } }
   fxEmit(['bn', b.x|0, b.y|0, +Math.atan2(b.vy, b.vx).toFixed(2)]);
   return true;
@@ -1895,6 +1992,7 @@ function hostJump(p){
 function jumpLand(p){
   const dmg = (6 + 1.6*S.wave)*dmgMul(p)*(p.ord === 'eques' ? 1 + .08*armorEff(p) : 1);
   for(const e of S.enemies) if(e.hp > 0 && d2(e, p) < (JUMP.r + e.r)**2) hurt(e, dmg, p.id, 9);
+  if(p.ord === 'horologiarius' && fkS(p) > 0) for(const e of S.enemies) if(e.hp > 0 && !e.boss && e.ty !== 3 && !ET[e.ty].elite && d2(e, p) < 150*150) e.stun = Math.max(e.stun || 0, fkS(p));
   p.inv = Math.max(p.inv, .15);
   // Paladin: Schild für dich und Mitspieler in der Nähe (Vorstufe: 50 % Chance)
   if(p.ord === 'eques' && fkS(p) > 0 && Math.random() < fkS(p)){ p.shield = 1; for(const q of allies(p, 170)) q.shield = 1; fxEmit(['sh', p.x|0, p.y|0, 170]); }
@@ -2011,9 +2109,14 @@ function hostStep(dt){
     const alive = ps.filter(p => !p.down);
     // Team-Auren (Lorica Sacra, Fons Vitae, Furor) und kurze Buffs
     S.ocul = ps.some(p => p.ocul);
-    for(const p of ps){ p.au.armor = 0; p.au.regen = 0; p.au.dmg = 0; p.au.rng = 0; p.rateT -= dt; p.spdT -= dt; p.semT -= dt; p.hordeT = (p.hordeT || 0) - dt; p.legT = (p.legT || 0) - dt; }
+    for(const p of ps){ p.au.armor = 0; p.au.regen = 0; p.au.dmg = 0; p.au.rng = 0; p.au.erT = 0; p.au.hor = 0; p.rateT -= dt; p.spdT -= dt; p.semT -= dt; p.hordeT = (p.hordeT || 0) - dt; p.legT = (p.legT || 0) - dt; }
     // Turmwächter (Sagittarius, Sanctum): wer 1 s stillsteht, bekommt mehr Reichweite – du und Mitspieler in der Nähe
     for(const q of alive) if(q.ord === 'sagittarius' && fkS(q) > 0) for(const p of alive) if((p === q || d2(p, q) < NEAR*NEAR) && S.clk - p.lastMv > 1) p.au.rng = Math.max(p.au.rng, .3*fkS(q));
+    // v9: Anachoret (Eremita) und Zeitwächter (Horologiarius) wirken auf Mitspieler in der Nähe, Endzeitprediger macht sie schneller
+    for(const q of alive){
+      if(q.ord === 'eremita' && fkS(q) > 0) for(const p of alive) if(p !== q && d2(p, q) < NEAR*NEAR) p.au.erT = Math.max(p.au.erT, .1*fkS(q));
+      if(q.ord === 'horologiarius'){ const hb = Math.min(q.sig ? .6 : .45, .1 + waveEl()*.015)*.5*fkS(q), endT = fkI(q) > 0 && S.t <= 10 && waveDur(S.wave) < 999;
+        for(const p of alive) if(p !== q && d2(p, q) < NEAR*NEAR){ if(hb > 0 && p.ord !== 'horologiarius') p.au.hor = Math.max(p.au.hor, hb); if(endT) p.spdT = Math.max(p.spdT, .1); } } }
     for(const q of alive){ const fu = q.adren > 0 && q.hp < q.maxHp*.3;
       for(const p of alive){ if(p === q) continue; if(fu) p.au.dmg += .1; if(d2(p, q) < NEAR*NEAR){ p.au.armor += q.tArm; p.au.regen += .25*q.fons; } } }
     // Bewegung (Peregrinus) und Laufspuren
@@ -2086,7 +2189,7 @@ function hostStep(dt){
       }
       if(tu.cd <= 0){ const rng = WD.turret.range + o.rangeB*.5, t = nearest(E, tu, rng); if(t){ tu.cd = 1/(WD.turret.rate*rateEff(o, tu.w)*(mast(o, 'gear') ? 1.2 : 1)*(o.ord === 'fabricator' && o.sig ? 1.4 : o.rota && o.ord !== 'fabricator' ? 1.2 : 1)); const a = Math.atan2(t.y - tu.y, t.x - tu.x); tu.a = a; const sp = 700*o.pspd;
         countAttack(o, tu.w); const dm = dmgRoll(o, tu.w), cr = PCRIT; PCRIT = 0;
-        S.bullets.push({kind:0, kb:1, x:tu.x + Math.cos(a)*14, y:tu.y - 8 + Math.sin(a)*14, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, life:99, rng:rng, dist:0, pierce:0, ph:0, hit:new Set(), own:o.id, r:4, dmg:dm, cr, aoe:0, aoeR:0, bnc:o.bounce, spl:o.split}); } }
+        turretShot(o, tu, a, sp, rng, dm, cr); } }
     }
     S.turrets = S.turrets.filter(tu => tu.life > 0);
     for(const p of ps){
@@ -2181,9 +2284,11 @@ function hostStep(dt){
       if(b.frag && b.heal){ for(const q of alive) if(q.id !== b.own && q.semT <= 0 && d2(q, b) < 28*28){ q.semT = .34; healP(q, 1); b.heal = 0; break; } }
       for(const e of E){
         if(e.hp > 0 && !b.hit.has(e.id) && d2(b, e) < (e.r + b.r)**2){
-          PCRIT = b.cr || 0; { const po = b.ph > 0 && S.players.get(b.own); hurt(e, b.dmg*(po && po.pen && allies(po).some(q => d2(q, e) < 140*140) ? 1.1 : 1), b.own, b.bounced ? 0 : b.kb); } b.hit.add(e.id); b.ph++;
+          PCRIT = b.cr || 0; { const po = b.ph > 0 && S.players.get(b.own), fo = b.ph === 0 && !b.bounced && !b.frag && S.players.get(b.own); hurt(e, b.dmg*(po && po.pen && allies(po).some(q => d2(q, e) < 140*140) ? 1.1 : 1)*(fo && fo.ord === 'funditor' ? .85 : 1), b.own, b.bounced ? 0 : b.kb); } b.hit.add(e.id); b.ph++;
+          if(b.bleed){ e.bleedT = S.clk + 2; e.bleedO = b.own; }
           if(b.kind === 6 && !ET[e.ty].noKb){ const o = S.players.get(b.own); if(o){ const dx = o.x - e.x, dy = o.y - e.y, dd = Math.hypot(dx, dy) || 1, pull = Math.max(0, dd - 100)*9*.85; e.kvx = dx/dd*pull; e.kvy = dy/dd*pull; e.stun = Math.max(e.stun || 0, .4); } }
           if(b.spl > 0) splitFrom(b, e);
+          if(b.blast > 0){ const bd = b.blast; b.blast = 0; for(const x of E) if(x !== e && x.hp > 0 && d2(x, e) < (b.bR + x.r)**2) hurt(x, bd, b.own); fxEmit(['ex', e.x|0, e.y|0, b.bR]); }
           if(b.kind === 2){ b.x = e.x; b.y = e.y; explode(b); if(!(b.bnc > 0 && reflect(b, e))) b.life = 0; break; }
           if(b.ph > b.pierce){ if(!(b.bnc > 0 && reflect(b, e))) b.life = 0; break; }
         }
@@ -2265,8 +2370,8 @@ function makeSnap(){
     ef: snapN % 2 === 0 ? packEnemies() : undefined,
     tl: teleMarks(),
     q: (S.eshots || []).map(q => [q.x|0, q.y|0, q.vx|0, q.vy|0]), hd: S.horde ? 1 : S.elite ? 2 : 0,
-    fr: S.fruits.map(f => [f.id, f.x|0, f.y|0]), tu: S.turrets.filter(t => !(t.rb > 0)).map(t => [t.id, t.x|0, t.y|0, t.own, Math.round((t.a || 0)*100)]), ct: S.crates.map(c => [c.id, c.x|0, c.y|0]), bg: S.bag || 0,
-    b: S.bullets.map(b => [b.x|0, b.y|0, b.vx|0, b.vy|0, b.frag ? 10 + (b.look ?? 4) : b.kind]),
+    fr: S.fruits.map(f => [f.id, f.x|0, f.y|0]), tu: S.turrets.filter(t => !(t.rb > 0)).map(t => [t.id, t.x|0, t.y|0, t.own, Math.round((t.a || 0)*100), t.w ? t.w.t : 1]), ct: S.crates.map(c => [c.id, c.x|0, c.y|0]), bg: S.bag || 0,
+    b: S.bullets.map(b => [b.x|0, b.y|0, b.vx|0, b.vy|0, b.frag ? 20 + (b.look ?? 4) : b.kind]),
     g: S.gems.map(g => [g.id, g.x|0, g.y|0]),
     f: pendingFx};
   return s;
@@ -2328,10 +2433,10 @@ function clientView(dt){
   const age = (performance.now() - snapAt)/1000;
   return {phase:lastSnap.ph, wave:lastSnap.w, tm:lastSnap.tm,
     players:[...R.p.values()].map(p => p.id === myId ? Object.assign({}, p, {x:me.x, y:me.y}) : p),
-    enemies:[...R.e.values()].map(e => ({id:e.id, x:e.x, y:e.y, ty:e.ty_, hpPct:e.hpPct, st:e.st, a:e.a, fz:e.fz, bf:e.bf, cu:e.cu})), tele:lastSnap.tl || [], zones:lastSnap.zn || [], turrets:(lastSnap.tu || []).map(t => ({id:t[0], x:t[1], y:t[2], own:t[3], a:t[4]/100})),
+    enemies:[...R.e.values()].map(e => ({id:e.id, x:e.x, y:e.y, ty:e.ty_, hpPct:e.hpPct, st:e.st, a:e.a, fz:e.fz, bf:e.bf, cu:e.cu})), tele:lastSnap.tl || [], zones:lastSnap.zn || [], turrets:(lastSnap.tu || []).map(t => ({id:t[0], x:t[1], y:t[2], own:t[3], a:t[4]/100, t:t[5] || 1})),
     eshots:(lastSnap.q || []).map(q => ({x:q[0] + q[2]*age, y:q[1] + q[3]*age, vx:q[2], vy:q[3]})), horde:lastSnap.hd === 1, elite:lastSnap.hd === 2,
     fruits:(lastSnap.fr || []).map(f => ({id:f[0], x:f[1], y:f[2]})), crates:(lastSnap.ct || []).map(c => ({id:c[0], x:c[1], y:c[2]})), bag:lastSnap.bg || 0,
-    bullets:lastSnap.b.map(b => ({x:b[0] + b[2]*age, y:b[1] + b[3]*age, vx:b[2], vy:b[3], kind:b[4] >= 10 ? 4 : b[4], frag:b[4] >= 10 ? 1 : 0, look:b[4] >= 10 ? b[4] - 10 : undefined})),
+    bullets:lastSnap.b.map(b => ({x:b[0] + b[2]*age, y:b[1] + b[3]*age, vx:b[2], vy:b[3], kind:b[4] >= 20 ? 4 : b[4], frag:b[4] >= 20 ? 1 : 0, look:b[4] >= 20 ? b[4] - 20 : undefined})),
     gems:[...R.g.values()]};
 }
 // Hüpfer: lokal sofort (flüssige Bewegung), der Host entscheidet über Unverwundbarkeit und Landeschaden
@@ -3424,8 +3529,14 @@ function render(v, dt){
     cx.fillStyle = '#00000050'; cx.beginPath(); cx.ellipse(tu.x, tu.y + 12, 16, 5, 0, 0, 7); cx.fill();
     cx.fillStyle = '#5e5852'; cx.strokeStyle = OL; cx.lineWidth = 3; cx.beginPath(); cx.roundRect(tu.x - 13, tu.y - 2, 26, 14, 3); cx.fill(); cx.stroke();
     cx.fillStyle = '#a37a42'; cx.beginPath(); cx.roundRect(tu.x - 8, tu.y - 22, 16, 22, 6); cx.fill(); cx.stroke();
-    cx.save(); cx.translate(tu.x, tu.y - 10); cx.rotate(tu.a || 0); cx.fillStyle = '#36312e'; cx.beginPath(); cx.roundRect(4, -3, 16, 6, 2); cx.fill(); cx.stroke(); cx.restore();
-    cx.strokeStyle = '#ecd08a'; cx.lineWidth = 2.5; cx.beginPath(); cx.ellipse(tu.x, tu.y - 26, 7, 2.5, 0, 0, 7); cx.stroke();
+    const tt = tu.t || (tu.w && tu.w.t) || 1;
+    cx.save(); cx.translate(tu.x, tu.y - 10); cx.rotate(tu.a || 0); cx.fillStyle = tt >= 4 ? '#a37a42' : '#36312e';
+    if(tt === 2){ cx.beginPath(); cx.roundRect(4, -6, 16, 5, 2); cx.fill(); cx.stroke(); cx.beginPath(); cx.roundRect(4, 1, 16, 5, 2); cx.fill(); cx.stroke(); }
+    else { cx.beginPath(); cx.roundRect(4, -3, tt >= 3 ? 22 : 16, 6, 2); cx.fill(); cx.stroke(); }
+    if(tt >= 4){ cx.fillStyle = '#ffe2a0'; cx.beginPath(); cx.arc(26, 0, 3, 0, 7); cx.fill(); }
+    cx.restore();
+    cx.strokeStyle = TCOL[tt] || '#ecd08a'; cx.lineWidth = 2.5; cx.beginPath(); cx.ellipse(tu.x, tu.y - 26, 7, 2.5, 0, 0, 7); cx.stroke();
+    if(tt >= 3){ cx.beginPath(); cx.ellipse(tu.x, tu.y - 26, 11, 4, 0, 0, 7); cx.stroke(); }
     cx.fillStyle = col; cx.beginPath(); cx.arc(tu.x, tu.y - 16, 3.5, 0, 7); cx.fill();
   }
   // Ankündigung neuer Trupps: Leerrisse statt roter Kreuze
@@ -3537,6 +3648,7 @@ function render(v, dt){
     if(b.kind === 0) trail(b, a, Math.min(40, spd*.05), 5, 'rgba(236,215,158,.75)');
     else if(b.kind === 1) trail(b, a, Math.min(70, spd*.08), 11, 'rgba(224,120,40,.85)');
     else if(b.kind === 4) trail(b, a, Math.min(30, spd*.05), 5, 'rgba(224,86,30,.9)');
+    else if(b.kind === 10) trail(b, a, Math.min(60, spd*.07), 9, 'rgba(255,214,140,.8)');
     cx.save(); cx.translate(b.x, b.y); cx.strokeStyle = OL; if(b.frag) cx.scale(.75, .75);
     if(b.kind === 0){ cx.fillStyle = '#e4dac0'; cx.lineWidth = 2; cx.beginPath(); cx.arc(0, 0, 5.5, 0, 7); cx.fill(); cx.stroke(); cx.fillStyle = '#fffaea'; cx.beginPath(); cx.arc(-1.5, -1.5, 2, 0, 7); cx.fill(); }
     else if(b.kind === 1){ cx.rotate(a); cx.fillStyle = '#5e5852'; cx.lineWidth = 3; cx.beginPath(); cx.arc(0, 0, 9, 0, 7); cx.fill(); cx.stroke(); cx.fillStyle = '#ffb057'; cx.beginPath(); cx.arc(-3, 0, 3, 0, 7); cx.fill(); }
@@ -3547,6 +3659,9 @@ function render(v, dt){
       if(Math.random() < .5) fx.push({x:b.x - Math.cos(a)*9, y:b.y - Math.sin(a)*9, vx:rnd(-30, 30), vy:rnd(-30, 30), r:3 + Math.random()*3, col:'#6e5f58', life:.35, t:0});
     }
     else if(b.kind === 4){ cx.rotate(a); cx.fillStyle = '#e0561e'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(9, 0); cx.lineTo(-5, -5); cx.lineTo(-2, 0); cx.lineTo(-5, 5); cx.closePath(); cx.fill(); cx.stroke(); }
+    else if(b.kind === 10){ cx.rotate(a); cx.globalCompositeOperation = 'lighter'; cx.fillStyle = 'rgba(255,200,110,.35)'; cx.beginPath(); cx.arc(0, 0, 14, 0, 7); cx.fill(); cx.globalCompositeOperation = 'source-over';
+      cx.fillStyle = '#ecd08a'; cx.lineWidth = 2.5; cx.beginPath(); cx.moveTo(12, 0); cx.lineTo(-2, -7); cx.lineTo(-7, 0); cx.lineTo(-2, 7); cx.closePath(); cx.fill(); cx.stroke();
+      cx.fillStyle = '#fffaea'; cx.beginPath(); cx.arc(2, 0, 3, 0, 7); cx.fill(); }
     else if(b.kind === 6){ cx.rotate(a); cx.strokeStyle = '#5e5852'; cx.lineWidth = 3; cx.setLineDash([4, 3]); cx.beginPath(); cx.moveTo(-30, 0); cx.lineTo(6, 0); cx.stroke(); cx.setLineDash([]);
       cx.fillStyle = '#a7a298'; cx.strokeStyle = OL; cx.lineWidth = 2.5; cx.beginPath(); cx.moveTo(16, 0); cx.lineTo(4, -7); cx.lineTo(7, 0); cx.lineTo(4, 7); cx.closePath(); cx.fill(); cx.stroke(); }
     else if(b.kind === 8){ cx.rotate(a); cx.strokeStyle = '#6b4a30'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(-16, 0); cx.lineTo(8, 0); cx.stroke();
@@ -3849,7 +3964,7 @@ const SND = (() => {
     else if(t === 'ch' || t === 'lz' || t === 'ls') play(FXK[t], {x:e[1], y:e[2]});
     else if(FXK[t]) play(FXK[t], {x:e[1], y:e[2], v:t === 'ex' ? Math.min(1, .5 + (e[3] || 60)/160) : 1});
   }
-  const SHOTK = ['shot', 'cannon', 'launch', 'whirl', 'ember', 'whirl', 'hook', 'orb', 'hook'];
+  const SHOTK = ['shot', 'cannon', 'launch', 'whirl', 'ember', 'whirl', 'hook', 'orb', 'hook', 'shot', 'cannon'];
   function shot(kind, x, y, mine){ if(kind === 9) play('eshot', {x, y}); else play(SHOTK[kind] || 'shot', {x, y, v:mine ? 1 : .5}); }
   // Host: neue Kugeln markieren und fürs Netz sammeln (je Art und Schütze höchstens eine pro Paket)
   let net = [];
