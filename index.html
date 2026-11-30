@@ -1015,7 +1015,7 @@ const WD = {
   shotgun:{n:'Organum',    de:'Orgelbüchse', ic:'organum', s:'ORG', d:'Sechs Pfeifen feuern eine Fächersalve: kurze Reichweite, starker Rückstoß. Jede Kugel kann abprallen und splittern.', kb:6, price:20, dmg:6, cd:.95, range:250, sp:650, r:4, pellets:6, spread:.36},
   hammer: {n:'Malleus',    de:'Schmiedehammer', ic:'malleus', s:'MAL', d:'Langsamer Schlag vor dir mit Schockwelle: trifft alles im Umkreis und betäubt kleine Gegner kurz.', kb:10, price:20, dmg:26, cd:1.4, range:110, aoeR:80},
   whip:   {n:'Flagellum',  de:'Geißel', ic:'flagellum', s:'FLA', d:'Lange Kettenpeitsche in Zielrichtung, trifft alle Gegner auf der Linie.', kb:3, price:16, dmg:15, cd:.7, range:240},
-  turret: {n:'Custos',     de:'Wächterschrein', ic:'custosw', s:'CUS', d:'Zu Beginn jeder Welle wird eine mechanische Heiligenfigur neben dir aufgestellt. Sie bleibt die ganze Welle stehen und schießt selbstständig. Angriffstempo erhöht ihre Feuerrate, Abpraller und Splitter gelten auch für ihre Kugeln.', kb:1, price:22, dmg:7, cd:7, range:420, rate:5},
+  turret: {n:'Custos',     de:'Wächterschrein', ic:'custosw', s:'CUS', d:'Zu Beginn jeder Welle wird eine mechanische Heiligenfigur neben dir aufgestellt. Sie bleibt die ganze Welle stehen und schießt selbstständig. Jede Stufe schießt anders: I Kugel, II Doppelkugel (je 60 %), III Weihbolzen (80 %, durchschlägt 2), IV Himmelsfeuer (75 %, durchschlägt 1, Feuerstoß mit 40 % beim ersten Treffer). Angriffstempo erhöht ihre Feuerrate, Abpraller und Splitter gelten auch für ihre Kugeln.', kb:1, price:22, dmg:7, cd:7, range:420, rate:5},
   grav:   {n:'Vortex',     de:'Strudelglocke', ic:'vortex', s:'VOR', d:'Der Glockenton fliegt langsam los, saugt Gegner unterwegs an und implodiert am Fadenkreuz.', kb:0, price:24, dmg:16, cd:1.8, range:380, sp:230, r:12, pullR:150, aoeR:115},
   balista:{n:'Balista Manualis', de:'Handarmbrust', ic:'arcus', s:'BAL', d:'Schwere Bolzen durchschlagen 3 Gegner und stoßen sie weit zurück. Langsam, aber jeder Treffer sitzt.', kb:16, price:20, dmg:30, cd:1.15, range:460, sp:950, r:6, pierce:3},
   columba:{n:'Columba Machinae', de:'Uhrwerktaube', ic:'columba', s:'COL', d:'Die Uhrwerktaube stößt auf den nächsten Gegner herab und trifft alles im Umkreis von 60 Schritt. Zählt als Gerät.', kb:6, price:20, dmg:16, cd:1, range:300, aoeR:60},
@@ -1637,6 +1637,15 @@ function hurt(e, d, own, kb){
   }
   if(e.hp <= 0){ e.killer = own; e.kcrit = crit; if(o){ o.kills++; if(S.curSrc === 'falx') healP(o, 2); } }
 }
+// Wächterschrein: jede Stufe hat ihren eigenen Schuss
+// I Glans (Kugel) · II Geminus (Doppelkugel) · III Pilum Sacrum (Weihbolzen, durchschlägt 2) · IV Ignis Caelestis (Himmelsfeuer, durchschlägt 1, Feuerstoß beim ersten Treffer)
+const TURS = [null, {n:'Glans', k:0, m:1}, {n:'Geminus', k:0, m:.6, two:1}, {n:'Pilum Sacrum', k:8, m:.8, pierce:2, kb:5, sp:1.3, r:5}, {n:'Ignis Caelestis', k:10, m:.75, pierce:1, kb:3, sp:1.15, r:6, blast:.4, bR:75}];
+function turretShot(o, tu, a, sp, rng, dm, cr){
+  const T = TURS[Math.min(4, Math.max(1, tu.w.t || 1))], c = Math.cos(a), s = Math.sin(a), v = sp*(T.sp || 1);
+  const mk = (ox, oy, crit) => ({kind:T.k, kb:T.kb || 1, x:tu.x + c*14 + ox, y:tu.y - 8 + s*14 + oy, vx:c*v, vy:s*v, life:99, rng, dist:0, pierce:T.pierce || 0, ph:0, hit:new Set(), own:o.id, r:T.r || 4, dmg:dm*T.m, cr:crit, aoe:0, aoeR:0, bnc:o.bounce, spl:o.split, blast:T.blast ? dm*T.blast : 0, bR:T.bR || 0});
+  if(T.two){ S.bullets.push(mk(-s*7, c*7, cr), mk(s*7, -c*7, 0)); }
+  else S.bullets.push(mk(0, 0, cr));
+}
 function slotPos(p, i, n){ const ang = -Math.PI/2 + (i + .5)/n*Math.PI*2; return [p.x + Math.cos(ang)*44, p.y - 4 + Math.sin(ang)*34]; }
 function shoot(p, w, a, kind, range){
   const D = WD[w.k], sp = D.sp*p.pspd, dm = dmgRoll(p, w), cr = PCRIT, ao = D.aoe ? dmgRoll(p, w, D.aoe) : 0; PCRIT = 0;
@@ -2086,7 +2095,7 @@ function hostStep(dt){
       }
       if(tu.cd <= 0){ const rng = WD.turret.range + o.rangeB*.5, t = nearest(E, tu, rng); if(t){ tu.cd = 1/(WD.turret.rate*rateEff(o, tu.w)*(mast(o, 'gear') ? 1.2 : 1)*(o.ord === 'fabricator' && o.sig ? 1.4 : o.rota && o.ord !== 'fabricator' ? 1.2 : 1)); const a = Math.atan2(t.y - tu.y, t.x - tu.x); tu.a = a; const sp = 700*o.pspd;
         countAttack(o, tu.w); const dm = dmgRoll(o, tu.w), cr = PCRIT; PCRIT = 0;
-        S.bullets.push({kind:0, kb:1, x:tu.x + Math.cos(a)*14, y:tu.y - 8 + Math.sin(a)*14, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, life:99, rng:rng, dist:0, pierce:0, ph:0, hit:new Set(), own:o.id, r:4, dmg:dm, cr, aoe:0, aoeR:0, bnc:o.bounce, spl:o.split}); } }
+        turretShot(o, tu, a, sp, rng, dm, cr); } }
     }
     S.turrets = S.turrets.filter(tu => tu.life > 0);
     for(const p of ps){
@@ -2184,6 +2193,7 @@ function hostStep(dt){
           PCRIT = b.cr || 0; { const po = b.ph > 0 && S.players.get(b.own); hurt(e, b.dmg*(po && po.pen && allies(po).some(q => d2(q, e) < 140*140) ? 1.1 : 1), b.own, b.bounced ? 0 : b.kb); } b.hit.add(e.id); b.ph++;
           if(b.kind === 6 && !ET[e.ty].noKb){ const o = S.players.get(b.own); if(o){ const dx = o.x - e.x, dy = o.y - e.y, dd = Math.hypot(dx, dy) || 1, pull = Math.max(0, dd - 100)*9*.85; e.kvx = dx/dd*pull; e.kvy = dy/dd*pull; e.stun = Math.max(e.stun || 0, .4); } }
           if(b.spl > 0) splitFrom(b, e);
+          if(b.blast > 0){ const bd = b.blast; b.blast = 0; for(const x of E) if(x !== e && x.hp > 0 && d2(x, e) < (b.bR + x.r)**2) hurt(x, bd, b.own); fxEmit(['ex', e.x|0, e.y|0, b.bR]); }
           if(b.kind === 2){ b.x = e.x; b.y = e.y; explode(b); if(!(b.bnc > 0 && reflect(b, e))) b.life = 0; break; }
           if(b.ph > b.pierce){ if(!(b.bnc > 0 && reflect(b, e))) b.life = 0; break; }
         }
@@ -2265,8 +2275,8 @@ function makeSnap(){
     ef: snapN % 2 === 0 ? packEnemies() : undefined,
     tl: teleMarks(),
     q: (S.eshots || []).map(q => [q.x|0, q.y|0, q.vx|0, q.vy|0]), hd: S.horde ? 1 : S.elite ? 2 : 0,
-    fr: S.fruits.map(f => [f.id, f.x|0, f.y|0]), tu: S.turrets.filter(t => !(t.rb > 0)).map(t => [t.id, t.x|0, t.y|0, t.own, Math.round((t.a || 0)*100)]), ct: S.crates.map(c => [c.id, c.x|0, c.y|0]), bg: S.bag || 0,
-    b: S.bullets.map(b => [b.x|0, b.y|0, b.vx|0, b.vy|0, b.frag ? 10 + (b.look ?? 4) : b.kind]),
+    fr: S.fruits.map(f => [f.id, f.x|0, f.y|0]), tu: S.turrets.filter(t => !(t.rb > 0)).map(t => [t.id, t.x|0, t.y|0, t.own, Math.round((t.a || 0)*100), t.w ? t.w.t : 1]), ct: S.crates.map(c => [c.id, c.x|0, c.y|0]), bg: S.bag || 0,
+    b: S.bullets.map(b => [b.x|0, b.y|0, b.vx|0, b.vy|0, b.frag ? 20 + (b.look ?? 4) : b.kind]),
     g: S.gems.map(g => [g.id, g.x|0, g.y|0]),
     f: pendingFx};
   return s;
@@ -2328,10 +2338,10 @@ function clientView(dt){
   const age = (performance.now() - snapAt)/1000;
   return {phase:lastSnap.ph, wave:lastSnap.w, tm:lastSnap.tm,
     players:[...R.p.values()].map(p => p.id === myId ? Object.assign({}, p, {x:me.x, y:me.y}) : p),
-    enemies:[...R.e.values()].map(e => ({id:e.id, x:e.x, y:e.y, ty:e.ty_, hpPct:e.hpPct, st:e.st, a:e.a, fz:e.fz, bf:e.bf, cu:e.cu})), tele:lastSnap.tl || [], zones:lastSnap.zn || [], turrets:(lastSnap.tu || []).map(t => ({id:t[0], x:t[1], y:t[2], own:t[3], a:t[4]/100})),
+    enemies:[...R.e.values()].map(e => ({id:e.id, x:e.x, y:e.y, ty:e.ty_, hpPct:e.hpPct, st:e.st, a:e.a, fz:e.fz, bf:e.bf, cu:e.cu})), tele:lastSnap.tl || [], zones:lastSnap.zn || [], turrets:(lastSnap.tu || []).map(t => ({id:t[0], x:t[1], y:t[2], own:t[3], a:t[4]/100, t:t[5] || 1})),
     eshots:(lastSnap.q || []).map(q => ({x:q[0] + q[2]*age, y:q[1] + q[3]*age, vx:q[2], vy:q[3]})), horde:lastSnap.hd === 1, elite:lastSnap.hd === 2,
     fruits:(lastSnap.fr || []).map(f => ({id:f[0], x:f[1], y:f[2]})), crates:(lastSnap.ct || []).map(c => ({id:c[0], x:c[1], y:c[2]})), bag:lastSnap.bg || 0,
-    bullets:lastSnap.b.map(b => ({x:b[0] + b[2]*age, y:b[1] + b[3]*age, vx:b[2], vy:b[3], kind:b[4] >= 10 ? 4 : b[4], frag:b[4] >= 10 ? 1 : 0, look:b[4] >= 10 ? b[4] - 10 : undefined})),
+    bullets:lastSnap.b.map(b => ({x:b[0] + b[2]*age, y:b[1] + b[3]*age, vx:b[2], vy:b[3], kind:b[4] >= 20 ? 4 : b[4], frag:b[4] >= 20 ? 1 : 0, look:b[4] >= 20 ? b[4] - 20 : undefined})),
     gems:[...R.g.values()]};
 }
 // Hüpfer: lokal sofort (flüssige Bewegung), der Host entscheidet über Unverwundbarkeit und Landeschaden
@@ -3424,8 +3434,14 @@ function render(v, dt){
     cx.fillStyle = '#00000050'; cx.beginPath(); cx.ellipse(tu.x, tu.y + 12, 16, 5, 0, 0, 7); cx.fill();
     cx.fillStyle = '#5e5852'; cx.strokeStyle = OL; cx.lineWidth = 3; cx.beginPath(); cx.roundRect(tu.x - 13, tu.y - 2, 26, 14, 3); cx.fill(); cx.stroke();
     cx.fillStyle = '#a37a42'; cx.beginPath(); cx.roundRect(tu.x - 8, tu.y - 22, 16, 22, 6); cx.fill(); cx.stroke();
-    cx.save(); cx.translate(tu.x, tu.y - 10); cx.rotate(tu.a || 0); cx.fillStyle = '#36312e'; cx.beginPath(); cx.roundRect(4, -3, 16, 6, 2); cx.fill(); cx.stroke(); cx.restore();
-    cx.strokeStyle = '#ecd08a'; cx.lineWidth = 2.5; cx.beginPath(); cx.ellipse(tu.x, tu.y - 26, 7, 2.5, 0, 0, 7); cx.stroke();
+    const tt = tu.t || (tu.w && tu.w.t) || 1;
+    cx.save(); cx.translate(tu.x, tu.y - 10); cx.rotate(tu.a || 0); cx.fillStyle = tt >= 4 ? '#a37a42' : '#36312e';
+    if(tt === 2){ cx.beginPath(); cx.roundRect(4, -6, 16, 5, 2); cx.fill(); cx.stroke(); cx.beginPath(); cx.roundRect(4, 1, 16, 5, 2); cx.fill(); cx.stroke(); }
+    else { cx.beginPath(); cx.roundRect(4, -3, tt >= 3 ? 22 : 16, 6, 2); cx.fill(); cx.stroke(); }
+    if(tt >= 4){ cx.fillStyle = '#ffe2a0'; cx.beginPath(); cx.arc(26, 0, 3, 0, 7); cx.fill(); }
+    cx.restore();
+    cx.strokeStyle = TCOL[tt] || '#ecd08a'; cx.lineWidth = 2.5; cx.beginPath(); cx.ellipse(tu.x, tu.y - 26, 7, 2.5, 0, 0, 7); cx.stroke();
+    if(tt >= 3){ cx.beginPath(); cx.ellipse(tu.x, tu.y - 26, 11, 4, 0, 0, 7); cx.stroke(); }
     cx.fillStyle = col; cx.beginPath(); cx.arc(tu.x, tu.y - 16, 3.5, 0, 7); cx.fill();
   }
   // Ankündigung neuer Trupps: Leerrisse statt roter Kreuze
@@ -3537,6 +3553,7 @@ function render(v, dt){
     if(b.kind === 0) trail(b, a, Math.min(40, spd*.05), 5, 'rgba(236,215,158,.75)');
     else if(b.kind === 1) trail(b, a, Math.min(70, spd*.08), 11, 'rgba(224,120,40,.85)');
     else if(b.kind === 4) trail(b, a, Math.min(30, spd*.05), 5, 'rgba(224,86,30,.9)');
+    else if(b.kind === 10) trail(b, a, Math.min(60, spd*.07), 9, 'rgba(255,214,140,.8)');
     cx.save(); cx.translate(b.x, b.y); cx.strokeStyle = OL; if(b.frag) cx.scale(.75, .75);
     if(b.kind === 0){ cx.fillStyle = '#e4dac0'; cx.lineWidth = 2; cx.beginPath(); cx.arc(0, 0, 5.5, 0, 7); cx.fill(); cx.stroke(); cx.fillStyle = '#fffaea'; cx.beginPath(); cx.arc(-1.5, -1.5, 2, 0, 7); cx.fill(); }
     else if(b.kind === 1){ cx.rotate(a); cx.fillStyle = '#5e5852'; cx.lineWidth = 3; cx.beginPath(); cx.arc(0, 0, 9, 0, 7); cx.fill(); cx.stroke(); cx.fillStyle = '#ffb057'; cx.beginPath(); cx.arc(-3, 0, 3, 0, 7); cx.fill(); }
@@ -3547,6 +3564,9 @@ function render(v, dt){
       if(Math.random() < .5) fx.push({x:b.x - Math.cos(a)*9, y:b.y - Math.sin(a)*9, vx:rnd(-30, 30), vy:rnd(-30, 30), r:3 + Math.random()*3, col:'#6e5f58', life:.35, t:0});
     }
     else if(b.kind === 4){ cx.rotate(a); cx.fillStyle = '#e0561e'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(9, 0); cx.lineTo(-5, -5); cx.lineTo(-2, 0); cx.lineTo(-5, 5); cx.closePath(); cx.fill(); cx.stroke(); }
+    else if(b.kind === 10){ cx.rotate(a); cx.globalCompositeOperation = 'lighter'; cx.fillStyle = 'rgba(255,200,110,.35)'; cx.beginPath(); cx.arc(0, 0, 14, 0, 7); cx.fill(); cx.globalCompositeOperation = 'source-over';
+      cx.fillStyle = '#ecd08a'; cx.lineWidth = 2.5; cx.beginPath(); cx.moveTo(12, 0); cx.lineTo(-2, -7); cx.lineTo(-7, 0); cx.lineTo(-2, 7); cx.closePath(); cx.fill(); cx.stroke();
+      cx.fillStyle = '#fffaea'; cx.beginPath(); cx.arc(2, 0, 3, 0, 7); cx.fill(); }
     else if(b.kind === 6){ cx.rotate(a); cx.strokeStyle = '#5e5852'; cx.lineWidth = 3; cx.setLineDash([4, 3]); cx.beginPath(); cx.moveTo(-30, 0); cx.lineTo(6, 0); cx.stroke(); cx.setLineDash([]);
       cx.fillStyle = '#a7a298'; cx.strokeStyle = OL; cx.lineWidth = 2.5; cx.beginPath(); cx.moveTo(16, 0); cx.lineTo(4, -7); cx.lineTo(7, 0); cx.lineTo(4, 7); cx.closePath(); cx.fill(); cx.stroke(); }
     else if(b.kind === 8){ cx.rotate(a); cx.strokeStyle = '#6b4a30'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(-16, 0); cx.lineTo(8, 0); cx.stroke();
@@ -3849,7 +3869,7 @@ const SND = (() => {
     else if(t === 'ch' || t === 'lz' || t === 'ls') play(FXK[t], {x:e[1], y:e[2]});
     else if(FXK[t]) play(FXK[t], {x:e[1], y:e[2], v:t === 'ex' ? Math.min(1, .5 + (e[3] || 60)/160) : 1});
   }
-  const SHOTK = ['shot', 'cannon', 'launch', 'whirl', 'ember', 'whirl', 'hook', 'orb', 'hook'];
+  const SHOTK = ['shot', 'cannon', 'launch', 'whirl', 'ember', 'whirl', 'hook', 'orb', 'hook', 'shot', 'cannon'];
   function shot(kind, x, y, mine){ if(kind === 9) play('eshot', {x, y}); else play(SHOTK[kind] || 'shot', {x, y, v:mine ? 1 : .5}); }
   // Host: neue Kugeln markieren und fürs Netz sammeln (je Art und Schütze höchstens eine pro Paket)
   let net = [];
