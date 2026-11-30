@@ -15,7 +15,7 @@ const OUT = __dirname, IMG = path.join(OUT, 'img');
 
 const HOOK = 'window.__bb = {';
 const EXPORT = `window.__wiki = {WK, WSPEC, WALL, WD, CLS, TM, TP, TCOL, TN, PATHN, ALP, NEAR, ORDK, ORD, UPG, TIM, TIP, ITEMS, ET, VID, ECOST, SQUADS, HSQ, EFIRST,
-  JUMP, CFG, MAXP, AW, AH, ICON, VAC, VBY, waveDur, need, weaponPrice, itemPrice, rerollCost, spawnEnemy, newPlayer, newWeapon, applyOrder, wcd, S,
+  JUMP, CFG, DIFF, RARN, MAXP, AW, AH, ICON, VAC, VBY, waveDur, need, weaponPrice, itemPrice, rerollCost, spawnEnemy, newPlayer, newWeapon, applyOrder, wcd, S,
   drawVacuus, drawInst, newInst, formOf, SP};\n`;
 
 (async () => {
@@ -55,13 +55,15 @@ const EXPORT = `window.__wiki = {WK, WSPEC, WALL, WD, CLS, TM, TP, TCOL, TN, PAT
         tiers: tiers.map(t => { const w = W.newWeapon(k, t); return { t, dmg: +(D.dmg * W.TM[t]).toFixed(2), cd: +W.wcd(p, w).toFixed(3), price1: atWave(1, () => W.weaponPrice(k, t)), price10: atWave(10, () => W.weaponPrice(k, t)) }; })
       };
     });
-    const classes = Object.entries(W.CLS).map(([k, c]) => ({ k, n: c.n, w: c.w, b: c.b }));
+    const classes = Object.entries(W.CLS).map(([k, c]) => ({ k, n: c.n, w: c.w, b: c.b, mb: c.mb || null }));
 
+    // v6: feste Seltenheit pro Reliquie, Signatur-Reliquien gehören zu einem Orden
     const items = Object.entries(W.ITEMS).map(([k, I]) => ({
-      k, n: I.n, de: I.de, ic: ic(k), path: I.path, p: I.p,
-      tiers: tiers.map(t => ({ t, m: W.TIM[t], d: I.d(W.TIM[t]), team: I.t ? I.t(W.TIM[t]) : null, lib: I.path === 'a' ? 0 : (I.path === 's' ? 1 : -1) * W.ALP[t],
-        price1: atWave(1, () => W.itemPrice(k, t)), price10: atWave(10, () => W.itemPrice(k, t)) }))
+      k, n: I.n, de: I.de, ic: ic(k), path: I.path, p: I.p, r: I.r, rn: W.RARN[I.r], ord: I.ord || null,
+      d: I.d(1), team: I.t ? I.t(1) : null, lib: I.path === 'a' ? 0 : (I.path === 's' ? 1 : -1) * W.ALP[I.r],
+      price1: atWave(1, () => W.itemPrice(k)), price10: atWave(10, () => W.itemPrice(k))
     }));
+    const diffs = Object.entries(W.DIFF).map(([k, D]) => ({ k, n: D.n, d: D.d, m0: D.m0, m1: D.m1 }));
 
     const orders = W.ORDK.map(k => { const O = W.ORD[k]; return { k, n: O.n, de: O.de, ic: ic(O.ic), d: O.d, s: O.s || null, i: O.i || null, fsN: O.fsN || null, fiN: O.fiN || null, side: O.side || 0 }; });
     // Grundwerte je Orden mit dem echten applyOrder
@@ -85,8 +87,8 @@ const EXPORT = `window.__wiki = {WK, WSPEC, WALL, WD, CLS, TM, TP, TCOL, TN, PAT
     const xpNeed = Array.from({ length: 20 }, (_, l) => W.need(l));
     const reroll = [1, 5, 10, 15, 20].map(w => atWave(w, () => ({ w, c: W.rerollCost({ rerolls: 0 }) })));
 
-    return { weapons, classes, items, orders, upgrades, enemies, rex: rex ? { n: rex.la, de: rex.de, role: rex.role, look: rex.d } : null, squads, waves, xpNeed, reroll,
-      tierMul: W.TM.slice(1), tierPrice: W.TP.slice(1), itemTierMul: W.TIM.slice(1), itemTierPrice: W.TIP.slice(1), tierCol: W.TCOL.slice(1), tierN: W.TN.slice(1), libStep: W.ALP.slice(1),
+    return { weapons, classes, items, diffs, orders, upgrades, enemies, rex: rex ? { n: rex.la, de: rex.de, role: rex.role, look: rex.d } : null, squads, waves, xpNeed, reroll,
+      tierMul: W.TM.slice(1), tierPrice: W.TP.slice(1), tierCol: W.TCOL.slice(1), tierN: W.TN.slice(1), libStep: W.ALP.slice(1),
       jump: W.JUMP, near: W.NEAR, maxP: W.MAXP, player: { hp: p.maxHp, speed: p.speed, crit: p.crit, magnet: p.magnet }, icons };
   });
 
