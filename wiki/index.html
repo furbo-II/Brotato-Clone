@@ -240,7 +240,7 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13px;text-align:center}
 
 <section id="reliquiarium">
   <h2>Der Laden <span class="la">Reliquiarium</span></h2>
-  <p class="lead">Nach jeder Welle bekommt jeder Blob vier eigene Angebote, mindestens eine Waffe ist immer dabei. Sonst ist jedes Angebot zu 35 % eine Waffe und zu 65 % eine Reliquie.</p>
+  <p class="lead">Nach jeder Welle bekommt jeder Blob vier eigene Angebote (der Mercator fünf), mindestens eine Waffe ist immer dabei. Sonst ist jedes Angebot zu 35 % eine Waffe und zu 65 % eine Reliquie.</p>
   <div class="cols">
     <div class="box entry" data-s="halten neu würfeln reroll preis kosten">
       <h3 style="margin-top:0">Halten und Neu würfeln</h3>
@@ -267,9 +267,10 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13px;text-align:center}
       <h3 style="margin-top:0">Verkaufen</h3>
       <p class="small">Eine Waffe bringt beim Verkauf 25 % ihres aktuellen Preises zurück. Die letzte Waffe kann man nicht verkaufen.</p>
     </div>
-    <div class="box entry" data-s="sanguinarius blut lp bezahlen blutschuld">
-      <h3 style="margin-top:0">Blutschuld</h3>
-      <p class="small">Der Sanguinarius kann mit LP statt Obolus bezahlen (♥-Knopf). Diese LP fehlen ihm zu Beginn der nächsten Welle. Sanctum-Waren sieht er gar nicht.</p>
+    <div class="box entry" data-s="sanguinarius blut lp bezahlen blutschuld mercator wucherer kredit custos spezialist">
+      <h3 style="margin-top:0">Blutschuld und Spezialisten</h3>
+      <p class="small">Der Sanguinarius kann mit LP statt Obolus bezahlen (♥-Knopf). Diese LP fehlen ihm zu Beginn der nächsten Welle. Ein Mercator in Inferno-Form (Wucherer) darf das auch, bis zur Hälfte seiner Max-LP.</p>
+      <p class="small">Spezialisten sehen nur ihre Seite: Der Sanguinarius bekommt keine Sanctum-Waren, Custos Animarum keine Inferno-Waren.</p>
     </div>
   </div>
 </section>
@@ -355,11 +356,11 @@ $('#near').textContent = W.near;
 $('#jumpTxt').innerHTML = `Mit der <kbd>Leertaste</kbd> springt dein Blob ${num(W.jump.dur, 2)} s lang durch die Luft. In der Zeit trifft ihn nichts, weder Vacui noch Geschosse, und er ist ${num((W.jump.spd - 1)*100)} % schneller. Bei der Landung platscht er: Schaden und Rückstoß im Umkreis von ${W.jump.r}, der mit Welle und Schadensbonus wächst. Danach braucht der Hüpfer ${num(W.jump.cd, 1)} s zum Aufladen.`;
 
 /* Orden */
-$('#orders').innerHTML = W.orders.map(o => `<div class="card ${o.side < 0 ? 'pi' : 'pn'} entry" id="orden-${o.k}" data-s="${esc(o.n + ' ' + o.de + ' ' + o.d + ' ' + (o.s || '') + ' ' + o.i + ' ' + (o.fsN || '') + ' ' + o.fiN)}">
-  <div class="hd"><img class="ic" src="${ic(o.ic)}" alt=""><div><h4>${esc(o.n)}${o.side < 0 ? ' <span class="tag i">nur Inferno</span>' : ''}</h4><div class="de">${esc(o.de)} · ${o.base.hp} LP · Tempo ${o.base.speed}${o.base.jumps > 1 ? ' · ' + o.base.jumps + ' Hüpfer' : ''}</div></div></div>
+$('#orders').innerHTML = W.orders.map(o => `<div class="card ${o.side < 0 ? 'pi' : o.side > 0 ? 'ps' : 'pn'} entry" id="orden-${o.k}" data-s="${esc(o.n + ' ' + o.de + ' ' + o.d + ' ' + (o.s || '') + ' ' + (o.i || '') + ' ' + (o.fsN || '') + ' ' + (o.fiN || ''))}">
+  <div class="hd"><img class="ic" src="${ic(o.ic)}" alt=""><div><h4>${esc(o.n)}${o.side < 0 ? ' <span class="tag i">nur Inferno</span>' : o.side > 0 ? ' <span class="tag s">nur Sanctum</span>' : ''}</h4><div class="de">${esc(o.de)} · ${o.base.hp} LP · Tempo ${o.base.speed}${o.base.jumps > 1 ? ' · ' + o.base.jumps + ' Hüpfer' : ''}</div></div></div>
   <p>${esc(o.d)}</p>
   ${o.s ? `<div class="team"><b class="fs">Sanctum · ${esc(o.fsN)}:</b> ${esc(o.s)}</div>` : ''}
-  <div class="team"><b class="fi">Inferno · ${esc(o.fiN)}:</b> ${esc(o.i)}</div></div>`).join('');
+  ${o.i ? `<div class="team"><b class="fi">Inferno · ${esc(o.fiN)}:</b> ${esc(o.i)}</div>` : ''}</div>`).join('');
 
 /* Waffen */
 const wstat = w => {
@@ -415,7 +416,7 @@ $('#libraBar').innerHTML = [[-100, 'Daemon', 'b'], [-50, 'Vorstufe', ''], [-25, 
   .map(([v, n, b]) => `<i class="mk" style="left:calc(${(v + 100)/2}% - 1px)"></i><span class="lb ${b}" style="left:${Math.min(96, Math.max(4, (v + 100)/2))}%">${v > 0 ? '+' : ''}${v} ${n}</span>`).join('');
 $('#libTbl').innerHTML = `<tr><th>Stufe</th>${[1,2,3,4].map(t => `<th>${tier(t)}</th>`).join('')}</tr><tr><td>Waage</td>${W.libStep.map(v => `<td>±${v}</td>`).join('')}</tr>`;
 $('#formTbl').innerHTML = '<tr><th>Orden</th><th style="text-align:left">Seraph (Sanctum)</th><th style="text-align:left">Daemon (Inferno)</th></tr>' + W.orders.map(o =>
-  `<tr><td><b>${esc(o.n)}</b></td><td style="text-align:left;white-space:normal">${o.s ? `<b class="fs">${esc(o.fsN)}</b><br><span class="small">${esc(o.s)}</span>` : '<span class="muted small">nicht möglich</span>'}</td><td style="text-align:left;white-space:normal"><b class="fi">${esc(o.fiN)}</b><br><span class="small">${esc(o.i)}</span></td></tr>`).join('');
+  `<tr><td><b>${esc(o.n)}</b></td><td style="text-align:left;white-space:normal">${o.s ? `<b class="fs">${esc(o.fsN)}</b><br><span class="small">${esc(o.s)}</span>` : '<span class="muted small">nicht möglich</span>'}</td><td style="text-align:left;white-space:normal">${o.i ? `<b class="fi">${esc(o.fiN)}</b><br><span class="small">${esc(o.i)}</span>` : '<span class="muted small">nicht möglich</span>'}</td></tr>`).join('');
 
 /* Gradus */
 $('#upgrades').innerHTML = W.upgrades.map(u => `<div class="card pn entry" data-s="${esc(u.n + ' ' + u.d)}"><h4>${esc(u.n)}</h4><p>${esc(u.d)}</p></div>`).join('');

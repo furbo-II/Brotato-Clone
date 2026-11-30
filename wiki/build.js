@@ -63,7 +63,7 @@ const EXPORT = `window.__wiki = {WK, WSPEC, WALL, WD, CLS, TM, TP, TCOL, TN, PAT
         price1: atWave(1, () => W.itemPrice(k, t)), price10: atWave(10, () => W.itemPrice(k, t)) }))
     }));
 
-    const orders = W.ORDK.map(k => { const O = W.ORD[k]; return { k, n: O.n, de: O.de, ic: ic(O.ic), d: O.d, s: O.s || null, i: O.i, fsN: O.fsN || null, fiN: O.fiN, side: O.side || 0 }; });
+    const orders = W.ORDK.map(k => { const O = W.ORD[k]; return { k, n: O.n, de: O.de, ic: ic(O.ic), d: O.d, s: O.s || null, i: O.i || null, fsN: O.fsN || null, fiN: O.fiN || null, side: O.side || 0 }; });
     // Grundwerte je Orden mit dem echten applyOrder
     for (const o of orders) { const q = W.newPlayer(9, 'x', '#fff', false, 'mg'); q.ord = o.k; W.applyOrder(q); o.base = { hp: q.maxHp, speed: Math.round(q.speed), crit: q.crit, jumps: q.jmax }; }
 
