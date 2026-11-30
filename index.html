@@ -145,6 +145,7 @@ ul.pl li{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px
   <ul class="pl" id="lplayers"></ul>
   <div id="hostCtl">
     <label class="small" style="display:block;margin:8px 0"><input type="checkbox" id="shareCr" checked>Obolus teilen (jeder bekommt jeden eingesammelten Obolus, Menge an Spielerzahl angepasst)</label>
+    <label class="small" style="display:block;margin:8px 0">Schwierigkeit: <select id="diffSel" style="font:inherit;background:#1a1416;color:inherit;border:1px solid #4a3f44;border-radius:6px;padding:2px 6px"><option value="peregrinatio">Peregrinatio – leichter</option><option value="bellum" selected>Bellum Sacrum – Standard</option><option value="apocalypsis">Apocalypsis – Weltende</option></select></label>
     <label class="small" style="display:block;margin:8px 0"><input type="checkbox" id="testMode">Testmodus: jeder startet mit 400 Obolus, damit ihr Verwandlung und Gegenstände schnell ausprobieren könnt</label>
     <div class="row"><button class="sec" id="bBot">+ Bot</button><button id="bStart">Spiel starten</button></div></div>
   <div id="waitMsg" class="small hidden">Warte, bis der Host startet. Du kannst schon herumhüpfen (WASD).</div>
@@ -1003,21 +1004,21 @@ const WK = ['laser','mg','sword','magnum','wand','boom','chain','harpoon','shotg
 const WSPEC = ['lancea','falx'];
 const WALL = WK.concat(WSPEC);
 const WD = {
-  laser: {n:'Lux Machina', de:'Strahlmonstranz', ic:'luxmachina', s:'LUX', d:'Sammelt Licht, dann ein Strahl über die ganze Arena. Trifft alles in der Linie. Angriffstempo verkürzt das Aufladen.', kb:3, price:22, dmg:38, cd:.65, charge:.75},
+  laser: {n:'Lux Machina', de:'Strahlmonstranz', ic:'luxmachina', s:'LUX', d:'Sammelt Licht, dann ein Strahl über die ganze Arena. Trifft alles in der Linie. Angriffstempo verkürzt das Aufladen.', kb:3, price:22, dmg:50, cd:.65, charge:.75},
   mg:    {n:'Rosarium',    de:'Perlenrepetierer', ic:'rosarium', s:'ROS', d:'Verschießt Rosenkranzperlen im Dauerfeuer. Streut stark, wenig Schaden pro Perle.', kb:1, price:15, dmg:3.6, cd:.11, spread:.15, range:320, sp:720, r:4},
   sword: {n:'Gladius',     de:'Ordensschwert', ic:'gladius', s:'GLA', d:'Schlägt in weitem Bogen vor dir zu und trifft alle Gegner darin.', kb:12, price:18, dmg:12, cd:.85, range:150, arc:2.2},
-  magnum:{n:'Tormentum',   de:'Handbombarde', ic:'tormentum', s:'TOR', d:'Große Kugel, hoher Schaden, durchschlägt 1 Gegner. Nachladen nach 6 Schuss.', kb:8, price:22, dmg:13, cd:.4, mag:6, reload:1.7, range:470, sp:850, r:8, pierce:1},
+  magnum:{n:'Tormentum',   de:'Handbombarde', ic:'tormentum', s:'TOR', d:'Große Kugel, hoher Schaden, durchschlägt 1 Gegner. Nachladen nach 6 Schuss.', kb:8, price:22, dmg:17, cd:.4, mag:6, reload:1.7, range:470, sp:850, r:8, pierce:1},
   wand:  {n:'Turibulum',   de:'Weihrauchkessel', ic:'turibulum', s:'TUR', d:'Schwenkt langsame Glutkugeln, die mit Flächenschaden explodieren.', kb:0, price:22, dmg:8, aoe:13, aoeR:85, cd:1.25, range:400, sp:290, r:9},
   boom:  {n:'Discus Rotans', de:'Kreiselscheibe', ic:'discus', s:'DIS', d:'Fliegt eine flache Schleife Richtung Fadenkreuz und zurück, die Bahn wandert mit dir mit. Bis zu 3 Treffer pro Wurf. Mehr Angriffstempo = mehr Scheiben gleichzeitig in der Luft.', kb:4, price:18, dmg:19, cd:1.15, range:290, dur:1.2, hits:3},
   chain: {n:'Fulgur',      de:'Blitzreliquie', ic:'fulgur', s:'FUL', d:'Ein Blitz trifft den Gegner nahe der Zielrichtung und springt auf bis zu 4 weitere. Abpraller: +1 Sprung. Splitter: zusätzliche Blitzäste.', kb:0, price:22, dmg:7.5, cd:.9, range:380},
   harpoon:{n:'Hamus',      de:'Seelenhaken', ic:'hamus', s:'HAM', d:'Durchbohrt den ersten Gegner und zieht ihn zu dir heran (nicht Bosse, Elites und Leerritter).', kb:0, price:20, dmg:36, cd:.9, range:430, sp:760, r:7, pull:1},
   shotgun:{n:'Organum',    de:'Orgelbüchse', ic:'organum', s:'ORG', d:'Sechs Pfeifen feuern eine Fächersalve: kurze Reichweite, starker Rückstoß. Jede Kugel kann abprallen und splittern.', kb:6, price:20, dmg:6, cd:.95, range:250, sp:650, r:4, pellets:6, spread:.36},
   hammer: {n:'Malleus',    de:'Schmiedehammer', ic:'malleus', s:'MAL', d:'Langsamer Schlag vor dir mit Schockwelle: trifft alles im Umkreis und betäubt kleine Gegner kurz.', kb:10, price:20, dmg:26, cd:1.4, range:110, aoeR:80},
-  whip:   {n:'Flagellum',  de:'Geißel', ic:'flagellum', s:'FLA', d:'Lange Kettenpeitsche in Zielrichtung, trifft alle Gegner auf der Linie.', kb:3, price:16, dmg:10, cd:.7, range:240},
+  whip:   {n:'Flagellum',  de:'Geißel', ic:'flagellum', s:'FLA', d:'Lange Kettenpeitsche in Zielrichtung, trifft alle Gegner auf der Linie.', kb:3, price:16, dmg:15, cd:.7, range:240},
   turret: {n:'Custos',     de:'Wächterschrein', ic:'custosw', s:'CUS', d:'Zu Beginn jeder Welle wird eine mechanische Heiligenfigur neben dir aufgestellt. Sie bleibt die ganze Welle stehen und schießt selbstständig. Angriffstempo erhöht ihre Feuerrate, Abpraller und Splitter gelten auch für ihre Kugeln.', kb:1, price:22, dmg:7, cd:7, range:420, rate:5},
   grav:   {n:'Vortex',     de:'Strudelglocke', ic:'vortex', s:'VOR', d:'Der Glockenton fliegt langsam los, saugt Gegner unterwegs an und implodiert am Fadenkreuz.', kb:0, price:24, dmg:16, cd:1.8, range:380, sp:230, r:12, pullR:150, aoeR:115},
   lancea: {n:'Lancea Solis', de:'Sonnenlanze', ic:'lancea', s:'LAN', path:'s', d:'Dauerstrahl auf den Gegner nahe deiner Zielrichtung. Bleibt der Strahl auf demselben Ziel, steigt sein Schaden um 60 % pro Sekunde, bis zum Dreifachen.', kb:0, price:30, dmg:3.2, cd:.1, range:360},
-  falx:   {n:'Falx Sanguinea', de:'Blutsense', ic:'falx', s:'FAL', path:'i', d:'Riesiger Sensenbogen mit sehr hohem Schaden. Jeder Schlag kostet 1 LP, jeder Kill heilt 2 LP.', kb:10, price:30, dmg:30, cd:1.25, range:175, arc:3.6}
+  falx:   {n:'Falx Sanguinea', de:'Blutsense', ic:'falx', s:'FAL', path:'i', d:'Riesiger Sensenbogen mit sehr hohem Schaden. Jeder Schlag kostet 1 LP, jeder Kill heilt 2 LP.', kb:10, price:30, dmg:18, cd:1.25, range:175, arc:3.6}
 };
 // Waffenklassen mit Set-Bonus ab 2, 3, 4, 5, 6 Waffen derselben Klasse (gilt für die Waffen dieser Klasse; Nahkampf: Lebensraub für den Blob)
 const CLS = {
@@ -1050,7 +1051,7 @@ const ORD = {
     d:'Stellt zu Beginn jeder Welle einen eigenen Wächterschrein auf (belegt keinen Waffenplatz). Gerät-Waffen machen +30 % Schaden, Waffen zum Verschmelzen kosten 25 % weniger. −15 % Nahkampfschaden.',
     s:'Deine Schreine heilen dich und Mitspieler, die daneben stehen.', i:'Berührt ein Vacuus einen deiner Schreine, explodiert der Schrein und baut sich nach 5 s neu auf.'},
   alchemista:{n:'Alchemista', de:'Alchimistenschleim', ic:'alchemista', fsN:'Weiße Kunst', fiN:'Schwarze Kunst',
-    d:'Turibulum, Fulgur und Vortex hinterlassen Brandpfützen. Brand, Frost und Fluch wirken bei dir doppelt stark. −15 % Max-LP.',
+    d:'Turibulum, Fulgur und Vortex hinterlassen Brandpfützen. Brand, Frost und Fluch wirken bei dir 1,5-fach. −15 % Max-LP.',
     s:'Deine Pfützen verlangsamen Vacui und heilen dich und Mitspieler, die darin stehen.', i:'Platzt ein brennender oder verfluchter Vacuus, springt ein Fluch auf bis zu drei Nachbarn über.'},
   sagittarius:{n:'Sagittarius', de:'Schützenschleim', ic:'sagittarius', fsN:'Turmwächter', fiN:'Kopfgeldjäger',
     d:'+1 % Schaden je 10 Schritt Abstand zum Ziel (bis +60 %). −50 % Nahkampfschaden.',
@@ -1062,14 +1063,14 @@ const ORD = {
     d:'Hast du eine Waffe mehrfach, macht jede Kopie +5 % Schaden je Kopie. Klassenboni zählen eine Stufe höher. −10 % Max-LP.',
     s:'Gleiche Waffen feuern im Gleichschritt. Alle 6 s gibt eine Salve dir und Mitspielern in der Nähe einen Schild gegen einen Treffer.', i:'Jeder Kill gibt 2 s lang +3 % Angriffstempo, stapelbar bis +30 %.'},
   custos:{n:'Custos Animarum', de:'Schutzengelschleim', ic:'custos', side:1, fsN:'Erzengel',
-    d:'Spezialist, nur Sanctum. Startet mit Vinculum Fidei. Jede Heilung, auch Regeneration, lädt einen Lichtstoß, der Vacui in der Nähe trifft. Kann nichts aus dem Inferno kaufen.',
+    d:'Spezialist, nur Sanctum. Startet mit Vinculum Fidei, +25 % Schaden. Jede Heilung, auch Regeneration, lädt einen Lichtstoß, der Vacui in der Nähe trifft; er lädt außerdem langsam von selbst (etwa alle 5 s). Kann nichts aus dem Inferno kaufen.',
     s:'Der Lichtstoß heilt auch dich und Mitspieler im Umkreis.'},
   sanguinarius:{n:'Sanguinarius', de:'Blutschleim', ic:'sanguinarius', side:-1, fiN:'Blutfürst',
     d:'Spezialist, nur Inferno. Zahlt im Reliquiarium wahlweise mit LP statt Obolus (die LP fehlen dir zu Beginn der nächsten Welle). +1 % Schaden pro fehlendem LP-Prozent. Kann nichts aus dem Sanctum kaufen.',
     i:'+10 % Lebensraub, Kills heilen 1 LP.'}
 };
 const formOf = (lib, ord) => { const a = Math.abs(lib), O = ORD[ord] || ORD.monachus, nm = lib > 0 ? O.fsN : O.fiN;
-  return a >= 100 ? {t:(lib > 0 ? 'Seraph · ' : 'Daemon · ') + nm, c:lib > 0 ? 's' : 'i'} : a >= 50 ? {t:'Vorstufe: ' + nm, c:lib > 0 ? 's' : 'i'} : {t:'Aequilibrium', c:'a'}; };
+  return a >= 80 ? {t:(lib > 0 ? 'Seraph · ' : 'Daemon · ') + nm, c:lib > 0 ? 's' : 'i'} : a >= 40 ? {t:'Vorstufe: ' + nm, c:lib > 0 ? 's' : 'i'} : {t:'Aequilibrium', c:'a'}; };
 /* ---- Werte-Upgrades (Level-up) und Gegenstände (Reliquiarium) ---- */
 const UPG = {
   dmg:   {n:'Härterer Schleim', d:'+10 % Schaden',        f:p=>p.dmgM += .1},
@@ -1081,7 +1082,7 @@ const UPG = {
   armor: {n:'Zähe Haut',        d:'+1 Panzerung',         f:p=>p.armor += 1},
   crit:  {n:'Glückstropfen',    d:'+4 % Krit-Chance',     f:p=>p.crit += .04},
   pspd:  {n:'Schwungschleim',   d:'+10 % Projektiltempo (nicht Lux Machina)', f:p=>p.pspd += .1},
-  dodge: {n:'Glibberig',        d:'+3 % Ausweichen',      f:p=>p.dodge += .03},
+  dodge: {n:'Glibberig',        d:'+3 % Ausweichen (über 60 % wird es Panzerung)',      f:p=>p.dodge += .03},
   ls:    {n:'Saugnäpfe',        d:'+2 % Lebensraub',      f:p=>p.ls += .02},
   harv:  {n:'Gärtnerblob',      d:'+3 Ernte',             f:p=>p.harv += 3},
   luck:  {n:'Glücksblase',      d:'+5 Glück',             f:p=>p.luck += 5},
@@ -1101,20 +1102,20 @@ const ITEMS = {
   aries:    {n:'Aries Pacis', de:'Friedensramme', path:'s', p:12, d:m => `+${RD(3*m)} Rückstoß`, t:() => 'Der Rückstoß stößt Gegner auch von Mitspielern in der Nähe weg', f:(p, m) => { p.kb += RD(3*m); p.aries = 1; }},
   glacies:  {n:'Glacies Iudicii', de:'Eis des Gerichts', path:'s', p:18, d:m => `Treffer verlangsamen Gegner um ${pct(.15*m)} für 1 s (stapelbar bis 60 %, Bosse und Elites halb so stark)`, t:() => 'Verlangsamte Gegner nehmen von allen +8 % Schaden', f:(p, m) => p.frost += .15*m},
   vinculum: {n:'Vinculum Fidei', de:'Glaubenskette', path:'s', p:20, d:m => `Eine Lichtkette zum nächsten Mitspieler (bis 450 px), ohne Mitspieler zu deinem Fadenkreuz. Gegner an der Kette nehmen ${RD(8*m)} Schaden, 4× pro Sekunde.`, t:() => 'Mit Mitspieler: Die Kette heilt euch beide um 1 LP/s', f:(p, m) => p.band += 8*m},
-  horologium:{n:'Horologium', de:'Gebetsuhr', path:'s', p:20, d:m => `Jeder ${Math.max(2, 6 - Math.ceil(m))}. Angriff einer Waffe ist ein dreifacher Krit (nicht Lancea Solis)`, t:() => 'Das getroffene Ziel nimmt 2 s lang +10 % Schaden von allen', f:(p, m) => { const n = Math.max(2, 6 - Math.ceil(m)); p.horo = p.horo ? Math.min(p.horo, n) : n; }},
-  // Aequilibrium: Werkstatt der Zwischenwelt, 15 % günstiger, kein Team-Effekt, verschiebt die Waage nicht
-  gelum:    {n:'Gelum Durum', de:'Gehärteter Schleim', path:'a', p:18, d:m => `+${pct(.2*m)} Schaden`, f:(p, m) => p.dmgM += .2*m},
-  pulsus:   {n:'Pulsus Machinae', de:'Uhrwerkpuls', path:'a', p:18, d:m => `+${pct(.15*m)} Angriffstempo`, f:(p, m) => p.rateM += .15*m},
-  cor:      {n:'Cor Ferreum', de:'Eisenherz', path:'a', p:16, d:m => `+${RD(20*m)} Max-LP`, f:(p, m) => { p.maxHp += RD(20*m); p.hp += RD(20*m); }},
-  calcaria: {n:'Calcaria', de:'Dampfsporen', path:'a', p:12, d:m => `+${pct(.1*m)} Lauftempo`, f:(p, m) => p.speed *= 1 + .1*m},
-  magnes:   {n:'Magnes Reliquiae', de:'Reliquienmagnet', path:'a', p:10, d:m => `+${pct(.6*m)} Sammelradius für Obolus`, f:(p, m) => p.magnet *= 1 + .6*m},
-  pulvis:   {n:'Pulvis Celer', de:'Schnelles Pulver', path:'a', p:8, d:m => `+${pct(.25*m)} Projektiltempo (nicht Lux Machina)`, f:(p, m) => p.pspd += .25*m},
+  horologium:{n:'Horologium', de:'Gebetsuhr', path:'s', p:20, d:m => `Jeder ${Math.max(3, 6 - Math.ceil(m))}. Angriff einer Waffe ist ein doppelter Krit (nicht Lancea Solis)`, t:() => 'Das getroffene Ziel nimmt 2 s lang +10 % Schaden von allen', f:(p, m) => { const n = Math.max(3, 6 - Math.ceil(m)); p.horo = p.horo ? Math.min(p.horo, n) : n; }},
+  // Aequilibrium: Werkstatt der Zwischenwelt, kein Team-Effekt, verschiebt die Waage nicht
+  gelum:    {n:'Gelum Durum', de:'Gehärteter Schleim', path:'a', p:18, d:m => `+${pct(.12*m)} Schaden`, f:(p, m) => p.dmgM += .12*m},
+  pulsus:   {n:'Pulsus Machinae', de:'Uhrwerkpuls', path:'a', p:18, d:m => `+${pct(.1*m)} Angriffstempo`, f:(p, m) => p.rateM += .1*m},
+  cor:      {n:'Cor Ferreum', de:'Eisenherz', path:'a', p:16, d:m => `+${RD(12*m)} Max-LP`, f:(p, m) => { p.maxHp += RD(12*m); p.hp += RD(12*m); }},
+  calcaria: {n:'Calcaria', de:'Dampfsporen', path:'a', p:12, d:m => `+${pct(.1*m)} Lauftempo und +${pct(.03*m)} Ausweichen`, f:(p, m) => { p.speed *= 1 + .1*m; p.dodge += .03*m; }},
+  magnes:   {n:'Magnes Reliquiae', de:'Reliquienmagnet', path:'a', p:10, d:m => `+${pct(.6*m)} Sammelradius für Obolus und +${RD(2*m)} Ernte`, f:(p, m) => { p.magnet *= 1 + .6*m; p.harv += RD(2*m); }},
+  pulvis:   {n:'Pulvis Celer', de:'Schnelles Pulver', path:'a', p:8, d:m => `+${pct(.25*m)} Projektiltempo (nicht Lux Machina) und +${pct(.04*m)} Schaden`, f:(p, m) => { p.pspd += .25*m; p.dmgM += .04*m; }},
   manus:    {n:'Manus Mendici', de:'Bettlerhand', path:'a', p:16, d:m => `${pct(Math.min(1, .25*m))} Chance, dass ein Obolus sofort zu dir fliegt · +${20*m} Reichweite`, f:(p, m) => { p.gecko = Math.min(1, p.gecko + .25*m); p.rangeB += 20*m; }},
   ocularium:{n:'Ocularium', de:'Messingmonokel', path:'a', p:14, d:m => `+${RD(30*m)} Reichweite und +${pct(.03*m)} Krit-Chance`, f:(p, m) => { p.rangeB += RD(30*m); p.crit += .03*m; }},
   // Inferno: Chaos, Opfer, Glücksspiel
-  alea:     {n:'Alea Diaboli', de:'Teufelswürfel', path:'i', p:16, d:m => `+${pct(.1*m)} Krit-Chance. Krits machen zufällig zwei- bis vierfachen Schaden`, t:() => 'Krit-Kills geben Mitspielern in der Nähe 2 s lang +5 % Angriffstempo', f:(p, m) => { p.crit += .1*m; p.alea = 1; }},
+  alea:     {n:'Alea Diaboli', de:'Teufelswürfel', path:'i', p:16, d:m => `+${pct(.06*m)} Krit-Chance. Krits machen zufällig zwei- bis vierfachen Schaden`, t:() => 'Krit-Kills geben Mitspielern in der Nähe 2 s lang +5 % Angriffstempo', f:(p, m) => { p.crit += .06*m; p.alea = 1; }},
   trifolium:{n:'Trifolium Nigrum', de:'Schwarzer Klee', path:'i', p:14, d:m => `+${RD(10*m)} Glück (mehr Früchte, seltenere Stufen im Reliquiarium)`, t:() => 'Früchte, die du aufsammelst, heilen Mitspieler in der Nähe mit', f:(p, m) => { p.luck += RD(10*m); p.trif = 1; }},
-  velum:    {n:'Velum Umbrae', de:'Schattenschleier', path:'i', p:16, d:m => `+${pct(.06*m)} Ausweichen (max. 60 %)`, t:() => 'Ausgewichene Treffer platzen als Schattenfunke, der Gegner in der Nähe trifft', f:(p, m) => { p.dodge += .06*m; p.velum = 1; }},
+  velum:    {n:'Velum Umbrae', de:'Schattenschleier', path:'i', p:16, d:m => `+${pct(.06*m)} Ausweichen (max. 60 %, darüber je 2 % = 1 Panzerung)`, t:() => 'Ausgewichene Treffer platzen als Schattenfunke, der Gegner in der Nähe trifft', f:(p, m) => { p.dodge += .06*m; p.velum = 1; }},
   calix:    {n:'Calix Sanguinis', de:'Blutkelch', path:'i', p:18, d:m => `+${pct(.04*m)} Lebensraub (Chance pro Treffer auf 1 LP, max. 10 LP/s)`, t:() => 'Überheilung fließt zum nächsten verletzten Mitspieler', f:(p, m) => { p.ls += .04*m; p.calix = 1; }},
   pila:     {n:'Pila Furiosa', de:'Rasende Kugel', path:'i', p:24, d:m => `+${Math.max(1, Math.floor(m))} Abpraller: Kugeln prallen vom Gegner ab (−15 % Schaden je Abprall). Lux Machina: Strahl wird an der Wand reflektiert. Discus: umkreist einen getroffenen Gegner.`, t:() => 'Abpraller nahe an einem Mitspieler machen +20 % Schaden', f:(p, m) => { p.bounce += Math.max(1, Math.floor(m)); p.pila = 1; }},
   semen:    {n:'Semen Discordiae', de:'Zwietrachtkern', path:'i', p:22, d:m => `+${2*Math.max(1, Math.floor(m))} Splitter: Kugeln zerplatzen beim Treffer in Splitter mit 40 % Schaden. Lux Machina: Strahl gabelt sich. Discus: kleine Scheiben (20 % Schaden).`, t:() => 'Splitter, die einen Mitspieler streifen, heilen ihn um 1 LP (max. 3 LP/s)', f:(p, m) => { p.split += 2*Math.max(1, Math.floor(m)); p.semen = 1; }},
@@ -1131,7 +1132,10 @@ const pickR = arr => arr[Math.random()*arr.length|0];
 const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
 const d2 = (a,b) => (a.x-b.x)**2 + (a.y-b.y)**2;
 // Stellschrauben fürs Balancing (per Simulation abgestimmt)
-const CFG = {mat:1, xp:1, price:1, hp:.8, count:3, dmg:1, dmgW:.14};
+const CFG = {mat:1, xp:1, price:1, hp:.8, count:3, dmg:1, dmgW:.14, dmgW2:.2, hpLin:.6, hpQ:.09, coopHp:.25, bossCoop:.55, spB:.15, spP:.6, bossMul:3, finalMul:5};
+// Schwierigkeitsstufen (v5): LP- und Schadensfaktor der Gegner; Apocalypsis: nur eine Wiederbelebung pro Spieler und Welle
+const DIFF = {peregrinatio:{n:'Peregrinatio', d:'Pilgerfahrt – leichter, zum Kennenlernen', m:.7}, bellum:{n:'Bellum Sacrum', d:'Heiliger Krieg – so ist das Spiel gedacht', m:1}, apocalypsis:{n:'Apocalypsis', d:'Weltende – +40 % Gegner-LP und Schaden, nur eine Wiederbelebung pro Welle', m:1.4}};
+const diffM = () => (DIFF[S.diff] || DIFF.bellum).m;
 // Gegnermenge steigt in den ersten Wellen langsam an: Welle 1 = 50 %, dann +12,5 % pro Welle bis 100 % ab Welle 5
 const countMul = () => CFG.count*Math.min(1, .5 + (S.wave - 1)*.125);
 const need = l => Math.ceil((l + 4)*(l + 4)/2);   // quadratisch wie Brotato, aber halbiert (kürzere Wellen, weniger Gegner): 8, 13, 18, 25 …
@@ -1247,10 +1251,10 @@ function recalcLib(p){
   for(const [k, t] of p.items){ const P = ITEMS[k].path; if(P === 's') v += ALP[t]; else if(P === 'i') v -= ALP[t]; }
   for(const w of p.weapons){ const P = WD[w.k].path; if(P === 's') v += ALP[w.t]; else if(P === 'i') v -= ALP[w.t]; }
   const old = Math.abs(p.lib); p.lib = clamp(v, -100, 100);
-  const a = Math.abs(p.lib); p.fk = a >= 100 ? 1 : a >= 50 ? .5 : 0; p.fs = Math.sign(p.lib);
-  if(old < 100 && a >= 100) broadcast(`${p.name} verwandelt sich: ${formOf(p.lib, p.ord).t}!`);
-  else if(old >= 100 && a < 100) notifyPlayer(p, 'Die Verwandlung ist verblasst – die Waage steht wieder unter 100.');
-  else if(old < 50 && a >= 50) notifyPlayer(p, `Waage bei ${p.lib > 0 ? '+' : ''}${p.lib}: ${formOf(p.lib, p.ord).t}`);
+  const a = Math.abs(p.lib); p.fk = a >= 80 ? 1 : a >= 40 ? .5 : 0; p.fs = Math.sign(p.lib);
+  if(old < 80 && a >= 80) broadcast(`${p.name} verwandelt sich: ${formOf(p.lib, p.ord).t}!`);
+  else if(old >= 80 && a < 80) notifyPlayer(p, 'Die Verwandlung ist verblasst – die Waage steht wieder unter 80.');
+  else if(old < 40 && a >= 40) notifyPlayer(p, `Waage bei ${p.lib > 0 ? '+' : ''}${p.lib}: ${formOf(p.lib, p.ord).t}`);
 }
 const fkS = p => p.fs > 0 ? p.fk : 0, fkI = p => p.fs < 0 ? p.fk : 0;
 // Spezialisten: Sanguinarius kauft nichts aus dem Sanctum, Custos Animarum nichts aus dem Inferno
@@ -1272,7 +1276,7 @@ function luxAdd(p, v){
   S.inLux = 0; fxEmit(['sh', p.x|0, p.y|0, R]);
 }
 function dmgMul(p){
-  let m = p.dmgM + p.au.dmg;
+  let m = p.dmgM + p.au.dmg + .2*fkI(p) + (p.ord === 'custos' ? .25 : 0);   // v5: Daemon-Form +20 %, Custos +25 %
   if(p.ord === 'peregrinus' && S.clk - p.lastMv < .2) m += Math.min(.25, p.moveT*.125);
   if(p.ord === 'sanguinarius') m += Math.max(0, 1 - p.hp/p.maxHp);
   return m;
@@ -1287,11 +1291,11 @@ function pickType(pool){
   return 0;
 }
 // Lebenspunkte wachsen linear wie bei Brotato: Grundwert + fester Zuwachs pro Welle nach der ersten
-const hpScale = () => 1 + .67*(S.wave - 1);
+const hpScale = () => { const w = S.wave - 1; return 1 + CFG.hpLin*w + CFG.hpQ*w*w; };   // v5: quadratisch statt linear
 function addEnemy(ty, x, y, hpMul){
   const T = ET[ty], n = S.players.size;
-  const mh = T.hp*hpScale()*CFG.hp*(ty === 3 || T.elite ? 0.6 + 0.4*n : 1)*(T.elite && S.wave <= 12 ? .75 : 1)*(hpMul || 1);
-  const e = {id:S.nextId++, ty, x, y, hp:mh, mh, r:T.r, sp:T.sp*rnd(.9, 1.1), dmg:T.dmg*(1 + CFG.dmgW*(S.wave - 1))*CFG.dmg,   /* Schaden wächst pro Welle wie bei Brotato */ xp:T.xp, st:0, tm:rnd(1, 2.5), a:0, ph:Math.random()*6.28};
+  const mh = T.hp*hpScale()*CFG.hp*diffM()*(ty === 3 || T.elite ? (1 - CFG.bossCoop) + CFG.bossCoop*n : 1 + CFG.coopHp*(n - 1))*(T.elite && S.wave <= 12 ? .75 : 1)*(hpMul || 1);
+  const e = {id:S.nextId++, ty, x, y, hp:mh, mh, r:T.r, sp:T.sp*rnd(.9, 1.1), dmg:T.dmg*(1 + CFG.dmgW*(Math.min(S.wave, 8) - 1) + CFG.dmgW2*Math.max(0, S.wave - 8))*CFG.dmg*diffM(),   /* Schaden wächst pro Welle wie bei Brotato */ xp:T.xp, st:0, tm:rnd(1, 2.5), a:0, ph:Math.random()*6.28};
   S.enemies.push(e); return e;
 }
 function spawnEnemy(ty){
@@ -1364,7 +1368,8 @@ function planSpecials(){
   const sp = {};
   sp[pickR([6, 7, 8, 9])] = 'horde';                                  // zusätzliche frühe Horde (eigener Wunsch)
   sp[pickR([11, 12])] = Math.random() < .4 ? 'horde' : 'elite';     // wie Brotato
-  sp[pickR([14, 15])] = Math.random() < .4 ? 'horde' : 'elite';
+  sp[pickR([13, 14])] = Math.random() < .4 ? 'horde' : 'elite';
+  sp[10] = 'boss'; sp[15] = 'boss';                                   // v5: Zwischenbosse
   sp[pickR([17, 18])] = 'elite';
   sp[20] = 'final';
   for(let w = 21; w < 300; w++) if(w % 10 === 0) sp[w] = 'boss'; else if(w % 3 === 0) sp[w] = Math.random() < .5 ? 'horde' : 'elite';   // Endlos-Modus
@@ -1375,7 +1380,7 @@ function nextSpecial(){ return S.specials[S.wave + 1] || ''; }
 const waveDur = w => w === 20 ? 9999 : Math.min(60, 15 + 5*w);
 function broadcast(text){ toast(text); for(const c of conns.values()) c.send({t:'msg', m:text}); }
 function startWave(){
-  for(const p of S.players.values()){ p.down = false; p.hp = Math.max(1, p.maxHp - (p.debt || 0)); p.debt = 0; p.jumpT = 0; p.jcd = 0; p.jch = p.jmax; p.shield = 0; }  // Blutschuld des Sanguinarius wird hier fällig
+  for(const p of S.players.values()){ p.down = false; p.revN = 0; p.hp = Math.max(1, p.maxHp - (p.debt || 0)); p.debt = 0; p.jumpT = 0; p.jcd = 0; p.jch = p.jmax; p.shield = 0; }  // Blutschuld des Sanguinarius wird hier fällig
   S.wave++; S.phase = 'fight'; S.t = waveDur(S.wave); S.boss = false; S.spawnAcc = 0; S.eshots = []; S.turrets = []; S.zones = [];
   if(!S.specials || !Object.keys(S.specials).length) planSpecials();
   S.horde = S.specials[S.wave] === 'horde'; S.elite = S.specials[S.wave] === 'elite';
@@ -1421,7 +1426,7 @@ function endWave(){
   }
 }
 function startGame(){
-  { const cb = document.getElementById('shareCr'); S.shared = cb ? cb.checked : true; const tm = document.getElementById('testMode'); S.test = !!(tm && tm.checked); }
+  { const cb = document.getElementById('shareCr'); S.shared = cb ? cb.checked : true; const tm = document.getElementById('testMode'); S.test = !!(tm && tm.checked); const ds = document.getElementById('diffSel'); S.diff = ds && DIFF[ds.value] ? ds.value : 'bellum'; broadcast('Schwierigkeit: ' + DIFF[S.diff].n + ' – ' + DIFF[S.diff].d); }
   for(const p of S.players.values()){
     const q = newPlayer(p.id, p.name, p.color, p.bot, p.startW); q.ping = p.ping; q.ord = p.ord; applyOrder(q);
     if(S.test) q.cr = 400;
@@ -1434,11 +1439,11 @@ function nearest(list, o, maxD){ let b = null, bd = maxD ? maxD*maxD : Infinity;
 
 /* ---------------- Host: Shop ---------------- */
 // Preise wie Brotato: (Basis + Welle + Basis × 0,1 × Welle)
-const priceOf = base => Math.max(1, Math.floor((base + S.wave + base*.1*S.wave)*CFG.price));
+const priceOf = base => Math.max(1, Math.floor((base + S.wave + base*.2*S.wave)*CFG.price));   // v5: 20 % statt 10 % pro Welle
 const weaponPrice = (k, t) => priceOf(WD[k].price*TP[t]);
-const itemPrice = (k, t) => priceOf(ITEMS[k].p*TIP[t]*(ITEMS[k].path === 'a' ? .85 : 1));
+const itemPrice = (k, t) => priceOf(ITEMS[k].p*TIP[t]*1);
 const rerollInc = () => Math.max(1, Math.floor(.4*S.wave));
-const rerollCost = p => Math.floor(.75*S.wave) + rerollInc()*(1 + p.rerolls);
+const rerollCost = p => 2*(Math.floor(.75*S.wave) + rerollInc()*(1 + p.rerolls));   // v5: doppelt so teuer
 // Seltenheit wie Brotato: Stufe II ab Welle 2 (+6 %/Welle, max. 60 %), III ab 4 (+2 %, max. 25 %), IV ab 8 (+0,23 %, max. 8 %); Glück verstärkt
 function rollTier(p){
   const L = 1 + Math.max(-.99, (p ? p.luck : 0)/100), w = S.wave;
@@ -1536,17 +1541,18 @@ function dmgRoll(p, w, base){
   else if(p.ord === 'sagittarius' && c === 'melee') d *= .5;
   else if(p.ord === 'mercator' && S.wave <= 5) d *= .85;
   else if(p.ord === 'legio'){ const n = p.weapons.filter(x => x.k === w.k).length; if(n >= 2) d *= 1 + .05*n; }
-  if(w.k3){ PCRIT = 2; return d*3; }
+  if(w.k3){ PCRIT = 2; return d*2; }
   if(w.fc || Math.random() < critCh(p, w)){ PCRIT = 1; return d*(p.alea ? rnd(2, 4) : 2); }
   PCRIT = 0; return d;
 }
-// Zähler pro Waffe: Monachus (jeder 4. Angriff Krit) und Horologium (jeder n. Angriff dreifacher Krit)
+// Zähler pro Waffe: Monachus (jeder 4. Angriff Krit) und Horologium (jeder n. Angriff doppelter Krit)
 function countAttack(p, w){ w.n++; w.fc = p.ord === 'monachus' && w.n % 4 === 0; w.k3 = p.horo > 0 && w.n % p.horo === 0; }
 // Angriffstempo mit abnehmendem Nutzen, höchstens 12 Angriffe pro Sekunde
 const rateEff = (p, w) => { const b = p.rateM - 1 + (w && WD[w.k].cls === 'spray' ? .05*clsLvl(p, 'spray') : 0) + (p.adren && p.hp < p.maxHp*.3 ? p.adren : 0) + (p.rateT > 0 ? p.rateB : 0) + (p.hordeT > 0 ? p.hordeB : 0); return b > 0 ? 1 + b/(1 + b*.25) : Math.max(.2, 1 + b); };
 function wcd(p, w){ return Math.max(1/12, WD[w.k].cd*(1 - .08*(w.t - 1))/rateEff(p, w)); }
 // Rüstung prozentual wie Brotato: jeder Punkt = 6,66 % mehr effektive LP
-const armorEff = p => { const a = p.armor + (p.au ? p.au.armor : 0); return p.ord === 'eques' ? a + clamp(a, 0, 10) : a; };   // Eques: bis 10 Punkte doppelt
+const armorEff = p => { const a = p.armor + (p.au ? p.au.armor : 0) + Math.max(0, (p.dodge || 0) - .6)*50;   // v5: Ausweichen über 60 % wird Panzerung
+   return p.ord === 'eques' ? a + clamp(a, 0, 10) : a; };   // Eques: bis 10 Punkte doppelt
 const armorRed = p => { const a = armorEff(p); return a > 0 ? a/(a + 15) : 0; };
 function hurt(e, d, own, kb){
   if(e.hp <= 0){ PCRIT = 0; return; }
@@ -1566,7 +1572,7 @@ function hurt(e, d, own, kb){
     const ls = o.ls + .02*clsLvl(o, 'melee') + (o.ord === 'sanguinarius' ? .1*fkI(o) : 0);
     if(ls > 0 && o.lsT <= 0 && !o.down && Math.random() < ls){ o.lsT = .1; const over = healP(o, 1);
       if(over > 0 && o.calix){ const q = allies(o, 500).filter(q => q.hp < q.maxHp).sort((a, b) => d2(a, o) - d2(b, o))[0]; if(q) healP(q, over); } }
-    if(o.frost > 0){ e.slow = Math.min(.6, (e.slow || 0) + o.frost*(ET[e.ty].noKb ? .5 : 1)*(o.ord === 'alchemista' ? 2 : 1)); e.slowT = 1; }
+    if(o.frost > 0){ e.slow = Math.min(.6, (e.slow || 0) + o.frost*(ET[e.ty].noKb ? .5 : 1)*(o.ord === 'alchemista' ? 1.5 : 1)); e.slowT = 1; }
     // Rückstoß vom Spieler weg (Aries Pacis: vom nächsten Blob weg); Bosse, Leerritter und Elites sind immun
     const k = (kb || 0) > 0 ? kb + o.kb : 0;
     if(k > 0 && !ET[e.ty].noKb){ const src = o.aries ? nearest([...S.players.values()].filter(q => !q.down), e) || o : o;
@@ -1619,7 +1625,7 @@ function beam(p, w, x, y, a, dmg, hitSet, tier){
   }
   hits.sort((u, v) => u[0] - v[0]);
   for(const [, e] of hits){ hitSet.add(e.id); let m = 1; PCRIT = 0;
-    if(w.k3){ m = 3; PCRIT = 2; } else if(w.fc || Math.random() < critCh(p, w)){ m = p.alea ? rnd(2, 4) : 2; PCRIT = 1; }
+    if(w.k3){ m = 2; PCRIT = 2; } else if(w.fc || Math.random() < critCh(p, w)){ m = p.alea ? rnd(2, 4) : 2; PCRIT = 1; }
     hurt(e, dmg*m, p.id, WD.laser.kb); }
   fxEmit(['lz', x|0, y|0, (x + c*L)|0, (y + s*L)|0, tier]);
   return hits.map(h => h[1]);
@@ -1646,7 +1652,7 @@ function fireLaser(p, w, a){
 function alchPuddle(o, x, y, r){
   if(!o || o.ord !== 'alchemista') return;
   const white = fkS(o) > 0;
-  S.zones.push({x, y, r, ty:white ? 'white' : 'fire', own:o.id, life:2.5, ml:2.5, v:(3 + 1.1*S.wave)*dmgMul(o)*2, hv:white ? 2.5*fkS(o) : 0});
+  S.zones.push({x, y, r, ty:white ? 'white' : 'fire', own:o.id, life:2.5, ml:2.5, v:(3 + 1.1*S.wave)*dmgMul(o)*1.5, hv:white ? 2.5*fkS(o) : 0});
 }
 function explode(b){
   if(b.done) return; b.done = true;
@@ -1788,9 +1794,9 @@ function botMove(p, dt){
   if(l > .2){ const js = p.jumpT > 0 ? JUMP.spd : 1; p.x = clamp(p.x + vx/l*p.speed*0.85*js*dt, 16, AW-16); p.y = clamp(p.y + vy/l*p.speed*0.85*js*dt, 16, AH-16); }
 }
 function openCrate(p){
-  const k = pickR(Object.keys(ITEMS).filter(k => !banned(p, ITEMS[k].path))); giveItem(p, k, 4); p.hp = Math.min(p.maxHp, p.hp + 100);
-  fxEmit(['hl', p.x|0, p.y|0, 100]);
-  broadcast(`${p.name} öffnet einen Reliquienschrein: ${ITEMS[k].n} IV!`);
+  const k = pickR(Object.keys(ITEMS).filter(k => !banned(p, ITEMS[k].path))); giveItem(p, k, 3); p.hp = Math.min(p.maxHp, p.hp + 30);
+  fxEmit(['hl', p.x|0, p.y|0, 30]);
+  broadcast(`${p.name} öffnet einen Reliquienschrein: ${ITEMS[k].n} III!`);
 }
 // Kristalle wie Brotato-Material: ab Welle 5 sinkende Drop-Chance (min. 50 %), in Horden ×0,65;
 // Restkristalle vom Wellenende liegen im Team-Beutel und kommen bei neuen Drops dazu; max. 50 auf der Karte
@@ -1855,7 +1861,7 @@ function hitPlayer(p, dmg, src){
     return; }
   // Todesritter: Dornen gegen Angreifer
   if(src && src.hp > 0 && p.ord === 'eques' && fkI(p) > 0) hurt(src, (4 + 2*armorEff(p))*(1 + .12*S.wave)*fkI(p), p.id, 0);
-  p.hp -= Math.max(1, dmg*(1 - armorRed(p))); p.inv = .6; fxEmit(['ph', p.x|0, p.y|0, p.id]);
+  p.hp -= Math.max(1, dmg*(1 - armorRed(p))*(1 - .2*fkS(p))); p.inv = .6;   // v5: Seraph-Form −20 % Schaden fxEmit(['ph', p.x|0, p.y|0, p.id]);
   if(p.hp <= 0){ p.hp = 0; p.down = true; p.rev = 0; p.jumpT = 0; for(const w of p.weapons) w.ch = 0; }
 }
 /* Gegnerverhalten. st: 0 normal, 1 kündigt an (Telegraph), 2 Aktion */
@@ -1932,10 +1938,13 @@ function enemyAI(e, t, dt){
   }
   else if(e.ty === 3){
     if(e.tm <= 0){
-      e.tm = 5;
-      if(e.final){ e.tm = 3.5; e.alt = !e.alt; }
-      if(e.final ? e.alt : S.wave >= 10){ for(let k = 0; k < (e.final ? 16 : 12); k++){ const a = k/12*6.283 + Math.random()*.3; S.eshots.push({x:e.x, y:e.y, vx:Math.cos(a)*200, vy:Math.sin(a)*200, life:4, dmg:Math.ceil(e.dmg*.6), r:10}); } fxEmit(['ex', e.x|0, e.y|0, 60]); }
-      else for(let k = 0; k < 3; k++){ const a = Math.random()*6.283; addEnemy(0, e.x + Math.cos(a)*70, e.y + Math.sin(a)*70, 1); }
+      // v5: Wut-Phase unter 50 % LP – schneller, mehr Kugeln, ruft zusätzlich Vacui
+      const rage = e.hp < e.mh*.5;
+      if(rage && !e.rage){ e.rage = 1; broadcast(e.final ? 'NIHIL REX TOBT – das Nichts bricht über euch herein!' : 'Os Vacui tobt!'); }
+      e.tm = (e.final ? 3.5 : 4.5)*(rage ? .6 : 1); e.alt = !e.alt;
+      const nShots = (e.final ? 16 : 12) + (rage ? 8 : 0), off = Math.random()*6.283;
+      if(e.alt || rage){ for(let k = 0; k < nShots; k++){ const a = off + k/nShots*6.283; S.eshots.push({x:e.x, y:e.y, vx:Math.cos(a)*(rage ? 240 : 200), vy:Math.sin(a)*(rage ? 240 : 200), life:4, dmg:Math.ceil(e.dmg*.6), r:10}); } fxEmit(['ex', e.x|0, e.y|0, 60]); }
+      if(!e.alt || rage){ const nAdd = (e.final ? 4 : 3) + (rage ? 2 : 0); for(let k = 0; k < nAdd && S.enemies.length < 110; k++){ const a = Math.random()*6.283; addEnemy(k % 3 === 2 && S.wave >= 10 ? 1 : 0, e.x + Math.cos(a)*70, e.y + Math.sin(a)*70, 1); } }
     }
   }
   e.x += mx/(Math.hypot(mx, my) || 1)*sp*dt; e.y += my/(Math.hypot(mx, my) || 1)*sp*dt;
@@ -1969,7 +1978,7 @@ function hostStep(dt){
     for(const p of alive){ let h = 0; for(const z of S.zones) if(((z.ty === 'heal' && z.own !== p.id) || z.ty === 'white') && d2(z, p) < (z.r + 16)**2) h = Math.max(h, z.ty === 'white' ? z.hv : z.v); if(h) healP(p, h*dt); }
     S.zones = S.zones.filter(z => z.life > 0);
     if(S.zones.length > 160) S.zones.splice(0, S.zones.length - 160);
-    S.spawnAcc += dt*(0.8 + S.wave*0.45)*(0.5 + 0.25*ps.length)*countMul()*(S.horde ? 3 : 1);
+    S.spawnAcc += dt*(0.8 + S.wave*0.45)*(CFG.spB + CFG.spP*ps.length)*countMul()*(S.horde ? 3 : 1);
     // Trupps aus dem Budget kaufen; höchstens 100 Gegner gleichzeitig (Horde 120) wie Brotato
     { const cap = S.horde ? 120 : 100; S.tele = S.tele || [];
       if(!S.nextSq) S.nextSq = rollSquad();
@@ -1984,7 +1993,7 @@ function hostStep(dt){
         if(S.lootT <= 0){ S.lootT = 15; if(Math.random() < .3 && !S.enemies.some(e => e.ty === 14)) teleSquad({k:'loot', us:[14]}); } } }
     const sw = S.specials[S.wave];
     if((sw === 'final' || sw === 'boss') && !S.boss){ S.boss = true; const nb = sw === 'final' && S.players.size >= 3 ? 2 : 1;
-      for(let i = 0; i < nb; i++){ spawnEnemy(3); const b = S.enemies[S.enemies.length - 1]; b.mh *= sw === 'final' ? 5 : 3; b.hp = b.mh; b.final = sw === 'final'; } }
+      for(let i = 0; i < nb; i++){ spawnEnemy(3); const b = S.enemies[S.enemies.length - 1]; b.mh *= sw === 'final' ? CFG.finalMul : CFG.bossMul; b.hp = b.mh; b.final = sw === 'final'; b.boss = 1; } }
     if(S.elite && S.eliteSpawn > 0){ S.eliteSpawn -= dt; if(S.eliteSpawn <= 0) spawnEnemy(S.eliteTy); }
     for(const e of S.enemies){
       if(e.markT > 0) e.markT -= dt;
@@ -2043,7 +2052,7 @@ function hostStep(dt){
     for(const p of ps){
       if(p.down) continue;
       p.jcd -= dt; if(p.jumpT > 0){ p.jumpT -= dt; if(p.jumpT <= 0){ p.jumpT = 0; jumpLand(p); } }
-      p.inv -= dt; p.lsT -= dt; { const hb = p.hp; p.hp = Math.min(p.maxHp, p.hp + (p.regen + p.au.regen)*dt); if(p.ord === 'custos') luxAdd(p, p.hp - hb); }
+      p.inv -= dt; p.lsT -= dt; { const hb = p.hp; p.hp = Math.min(p.maxHp, p.hp + (p.regen + p.au.regen)*dt); if(p.ord === 'custos'){ luxAdd(p, p.hp - hb); luxAdd(p, 1.6*dt); } }
       updWeapons(p, dt, E);
       if(p.inv <= 0 && !(p.jumpT > 0)) for(const e of E){
         if(d2(p, e) < (e.r + 15)**2){ if(e.ty === 8){ if(e.st === 0){ e.st = 1; e.tm = .5; } continue; } hitPlayer(p, e.dmg, e); break; }
@@ -2154,12 +2163,13 @@ function hostStep(dt){
     S.crates = S.crates.filter(c => !c.got);
     for(const p of ps) if(p.down){
       const helped = alive.some(q => q !== p && d2(q, p) < 55*55);
-      if(helped){ p.rev += dt; if(p.rev >= 2){ p.down = false; p.hp = p.maxHp*0.5; p.inv = 1.5; p.rev = 0; toast(p.name + ' wurde wiederbelebt!'); } }
+      if(S.diff === 'apocalypsis' && (p.revN || 0) >= 1){ p.rev = 0; }   // Apocalypsis: nur eine Wiederbelebung pro Welle
+      else if(helped){ p.rev += dt; if(p.rev >= 2){ p.down = false; p.revN = (p.revN || 0) + 1; p.hp = p.maxHp*0.5; p.inv = 1.5; p.rev = 0; toast(p.name + ' wurde wiederbelebt!'); } }
       else p.rev = Math.max(0, p.rev - dt*0.5);
     }
     if(ps.length && ps.every(p => p.down)) S.phase = 'over';
     else if(S.specials[S.wave] === 'final' && S.boss && !S.enemies.some(e => e.final)){ S.phase = 'won'; S.enemies = []; S.eshots = []; broadcast('VICTORIA! Nihil Rex ist geplatzt!'); }
-    else if(S.t <= 0) endWave();
+    else if(S.t <= 0 && !S.enemies.some(e => e.boss)) endWave();   // v5: Boss-Wellen enden erst, wenn der Boss geplatzt ist
   } else if(S.phase === 'shop'){
     S.t -= dt;
     if(ps.every(p => p.ready) || S.t <= 0) startWave();
@@ -2385,7 +2395,7 @@ function shopHTML(d, v){
   if(d.bag) h += `<div class="small">Im Team-Beutel: ◉ ${d.bag} (liegengebliebener Obolus, kommt nach und nach bei neuen Drops dazu)</div>`;
   h += `<div class="libbox"><div class="row" style="align-items:center"><div style="flex:0 0 auto;display:flex;gap:8px;align-items:center"><img class="ic" src="${ICON(O.ic)}" alt=""><div><b style="font:400 17px var(--display)">${O.n}</b><div class="small">${O.de}</div></div></div>
     <div><div class="small" style="display:flex;justify-content:space-between"><span class="fi">Inferno −100</span><span>Libra ${signed(d.lib)}</span><span class="fs">+100 Sanctum</span></div>${libraHTML(d.lib)}
-    <div class="small"><span class="f${F.c}" style="font:400 15px var(--display)">${F.t}</span> · Verwandlung bei ±100, Vorstufe ab ±50. Spezialwaffen ab ±25.</div></div></div></div>`;
+    <div class="small"><span class="f${F.c}" style="font:400 15px var(--display)">${F.t}</span> · Verwandlung bei ±80 (Seraph: −20 % erlittener Schaden, Daemon: +20 % Schaden), Vorstufe ab ±40 (halb so stark). Spezialwaffen ab ±25.</div></div></div></div>`;
   if(d.pk > 0){
     if(lvlFor !== d.pk || !lvlChoices.length){ rollLvl(); lvlFor = d.pk; }
     h += `<h3>Gradus! Wähle eine Verbesserung (${d.pk} übrig, Tasten 1–3)</h3><div class="lvl">` +
@@ -3308,7 +3318,7 @@ function drawWeapon(k, x, y, a, t){
   cx.restore();
 }
 const blobKind = lib => lib >= 25 ? 'angel' : lib <= -25 ? 'demon' : 'neutral';
-const blobStage = lib => { const a = Math.abs(lib); return a >= 100 ? 3 : a >= 50 ? 2 : a >= 25 ? 1 : 0; };
+const blobStage = lib => { const a = Math.abs(lib); return a >= 80 ? 3 : a >= 40 ? 2 : a >= 20 ? 1 : 0; };
 function render(v, dt){
   rt += dt; fpsN++; fpsT += dt; if(fpsT >= 1){ fpsNow = fpsN; fpsN = 0; fpsT = 0; }
   SND.frame(v);
@@ -3919,7 +3929,7 @@ try{
   tw.onmessage = () => { const n = performance.now(); if(document.hidden || n - lastRaf > 100) tick(n, false); };
 }catch(e){}
 window.__bb = {S, R, me, get view(){ return view; }, get role(){ return role; }, get myId(){ return myId; }, keys, get ping(){ return ping; }, get code(){ return roomCode; }, get myData(){ return myData; }, send, ev,
-  sim:{S, ORD, ORDK, recalcLib, giveItem, dmgMul, hostJump, JUMP, hostStep, newPlayer, newWeapon, WD, ET, UPG, ITEMS, TP, startWave, endWave, spawnEnemy, act, mergeWeapon, canAdd, botShop, rollShop, priceOf, CFG, rollTier, planSpecials, openCrate, gainXp, need, SQUADS, rollSquad, teleSquad, spawnTele}};
+  sim:{DIFF, S, ORD, ORDK, recalcLib, giveItem, dmgMul, hostJump, JUMP, hostStep, newPlayer, newWeapon, WD, ET, UPG, ITEMS, TP, startWave, endWave, spawnEnemy, act, mergeWeapon, canAdd, botShop, rollShop, priceOf, CFG, rollTier, planSpecials, openCrate, gainXp, need, SQUADS, rollSquad, teleSquad, spawnTele}};
 }
 </script>
 </body>

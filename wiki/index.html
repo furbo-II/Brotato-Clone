@@ -157,7 +157,7 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13px;text-align:center}
       <h3 style="margin-top:0">Leben und Platzen</h3>
       <ul class="plain small">
         <li>Jeder Blob startet mit <b id="baseHp"></b> LP und <span id="baseCrit"></span> Krit-Chance. Nach jeder Welle sind die LP wieder voll.</li>
-        <li>Ist ein Blob geplatzt, stellt euch 2 Sekunden neben ihn: Er steht mit 50 % LP wieder auf.</li>
+        <li>Ist ein Blob geplatzt, stellt euch 2 Sekunden neben ihn: Er steht mit 50 % LP wieder auf. Auf <i>Apocalypsis</i> geht das nur einmal pro Blob und Welle.</li>
         <li>Sind alle Blobs gleichzeitig geplatzt, ist die Runde verloren.</li>
         <li>Früchte, die manche Vacui fallen lassen, heilen 3 LP.</li>
       </ul>
@@ -191,7 +191,7 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13px;text-align:center}
 
 <section id="reliquien">
   <h2>Reliquien <span class="la">Reliquiae</span></h2>
-  <p class="lead">Gegenstände stärken vor allem deinen eigenen Blob. Sanctum- und Inferno-Reliquien haben nebenbei einen Effekt fürs Team und verschieben die Waage. Aequilibrium-Reliquien sind 15 % günstiger, haben keinen Team-Effekt und lassen die Waage in Ruhe.</p>
+  <p class="lead">Gegenstände stärken vor allem deinen eigenen Blob. Sanctum- und Inferno-Reliquien haben nebenbei einen Effekt fürs Team und verschieben die Waage. Aequilibrium-Reliquien haben keinen Team-Effekt und lassen die Waage in Ruhe.</p>
   <div class="chips" id="ichips"></div>
   <div class="chips" id="itier"></div>
   <div class="grid" id="items"></div>
@@ -203,22 +203,23 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13px;text-align:center}
   <div class="box">
     <div class="libra" id="libraBar"></div>
     <div class="forms">
-      <div><img src="img/b-demon3.png" alt="Daemon">Daemon<br><span class="fi">−100</span></div>
-      <div class="opt"><img src="img/b-demon2.png" alt="">Vorstufe<br><span class="fi">−50</span></div>
+      <div><img src="img/b-demon3.png" alt="Daemon">Daemon<br><span class="fi">−80</span></div>
+      <div class="opt"><img src="img/b-demon2.png" alt="">Vorstufe<br><span class="fi">−40</span></div>
       <div class="opt"><img src="img/b-demon1.png" alt="">erste Hörner<br><span class="fi">−25</span></div>
       <div><img src="img/b-neutral0.png" alt="Aequilibrium">Aequilibrium<br><span class="fa">0</span></div>
       <div class="opt"><img src="img/b-angel1.png" alt="">erster Schein<br><span class="fs">+25</span></div>
-      <div class="opt"><img src="img/b-angel2.png" alt="">Vorstufe<br><span class="fs">+50</span></div>
-      <div><img src="img/b-angel3.png" alt="Seraph">Seraph<br><span class="fs">+100</span></div>
+      <div class="opt"><img src="img/b-angel2.png" alt="">Vorstufe<br><span class="fs">+40</span></div>
+      <div><img src="img/b-angel3.png" alt="Seraph">Seraph<br><span class="fs">+80</span></div>
     </div>
   </div>
   <div class="cols" style="margin-top:14px">
     <div class="box entry" data-s="libra waage schwelle verwandlung vorstufe seraph daemon">
       <h3 style="margin-top:0">Schwellen</h3>
       <div class="stat"><span>ab ±25</span><b>Spezialwaffe der Seite im Laden</b></div>
-      <div class="stat"><span>ab ±50</span><b>Vorstufe: Ordenseffekt mit 50 %</b></div>
-      <div class="stat"><span>bei ±100</span><b>Verwandlung: Ordenseffekt mit 100 %</b></div>
-      <p class="small muted" style="margin-top:8px">Die Verwandlung bleibt über die Wellen erhalten, solange die Waage dort steht. Fällt sie unter 100, verblasst sie wieder.</p>
+      <div class="stat"><span>ab ±40</span><b>Vorstufe: Ordenseffekt und Formbonus mit 50 %</b></div>
+      <div class="stat"><span>ab ±80</span><b>Verwandlung: Ordenseffekt und Formbonus mit 100 %</b></div>
+      <div class="stat"><span>Formbonus</span><b><span class="fs">Seraph −20 % erlittener Schaden</span> · <span class="fi">Daemon +20 % Schaden</span></b></div>
+      <p class="small muted" style="margin-top:8px">Die Verwandlung bleibt über die Wellen erhalten, solange die Waage dort steht. Fällt sie unter 80, verblasst sie wieder.</p>
     </div>
     <div class="box entry" data-s="libra waage punkte stufe verschieben">
       <h3 style="margin-top:0">So weit verschiebt ein Kauf die Waage</h3>
@@ -249,7 +250,7 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13px;text-align:center}
     </div>
     <div class="box entry" data-s="preis preise kosten welle teurer">
       <h3 style="margin-top:0">Preise</h3>
-      <p class="small">Preis = Grundpreis + Welle + Grundpreis × 0,1 × Welle. Alles wird also jede Welle teurer. Höhere Stufen kosten ein Vielfaches des Grundpreises.</p>
+      <p class="small">Preis = Grundpreis + Welle + Grundpreis × 0,2 × Welle. Alles wird also jede Welle teurer. Höhere Stufen kosten ein Vielfaches des Grundpreises.</p>
       <div class="tbl"><table id="priceTbl"></table></div>
     </div>
     <div class="box entry" data-s="stufe seltenheit glück chance">
@@ -261,7 +262,7 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13px;text-align:center}
     </div>
     <div class="box entry" data-s="reliquienschrein elite schrein truhe">
       <h3 style="margin-top:0">Reliquienschrein</h3>
-      <p class="small">Jede besiegte Elite hinterlässt für jeden Blob einen Schrein. Wer ihn öffnet, bekommt eine zufällige Reliquie der Stufe <span class="tier" style="background:#c96a6a">IV</span> und wird um 100 LP geheilt. Nicht geöffnete Schreine werden am Wellenende verteilt.</p>
+      <p class="small">Jede besiegte Elite hinterlässt für jeden Blob einen Schrein. Wer ihn öffnet, bekommt eine zufällige Reliquie der Stufe <span class="tier" style="background:#a98bc7">III</span> und wird um 30 LP geheilt. Nicht geöffnete Schreine werden am Wellenende verteilt.</p>
     </div>
     <div class="box entry" data-s="verkaufen waffe plätze">
       <h3 style="margin-top:0">Verkaufen</h3>
@@ -277,7 +278,7 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13px;text-align:center}
 
 <section id="vacui">
   <h2>Die Hohlen <span class="la">Vacui</span></h2>
-  <p class="lead">Gefallene Schleimhüllen des Nihil. Die Werte gelten für ein Solo-Spiel. Leben und Schaden wachsen mit jeder Welle, Bosse und Eliten bekommen in Koop-Runden zusätzlich mehr Leben pro Spieler.</p>
+  <p class="lead">Gefallene Schleimhüllen des Nihil. Die Werte gelten für ein Solo-Spiel auf <i>Bellum Sacrum</i>. Das Leben wächst mit jeder Welle immer schneller, der Schaden ab Welle 8 um 20 % pro Welle. Im Koop hat jeder Vacuus +25 % Leben pro weiterem Blob, Bosse und Eliten +55 %.</p>
   <div class="chips" id="echips"></div>
   <div class="grid" id="enemies"></div>
   <h3>Trupps</h3>
@@ -287,12 +288,12 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13px;text-align:center}
 
 <section id="wellen">
   <h2>Wellen <span class="la">Undae</span></h2>
-  <p class="lead">20 Wellen bis zum Sieg. Alle fünf Wellen kommt ein Boss, dazwischen würfelt das Spiel Horden und Eliten aus. Wer Nihil Rex in Welle 20 besiegt, kann danach endlos weiterspielen.</p>
+  <p class="lead">20 Wellen bis zum Sieg. In Welle 10 und 15 wartet Os Vacui, in Welle 20 Nihil Rex. Dazwischen würfelt das Spiel Horden und Eliten aus. Wer Nihil Rex in Welle 20 besiegt, kann danach endlos weiterspielen.</p>
   <div class="waves" id="waves"></div>
   <div class="cols" style="margin-top:14px">
-    <div class="box entry" data-s="horde welle"><b style="font:400 18px var(--display)">Horde</b><p class="small">Scharen schwacher Vacui. Sie lassen 35 % weniger Obolus fallen. Eine Horde kommt sicher in einer der Wellen 6 bis 9, dazu mit 40 % Chance in Welle 11/12 und 14/15.</p></div>
-    <div class="box entry" data-s="elite welle colossus mater turbo"><b style="font:400 18px var(--display)">Elite</b><p class="small">Ein Mini-Boss (Colossus, Mater oder Turbo, jede Elite nur einmal pro Runde). Mit 60 % Chance in Welle 11/12 und 14/15, sicher in Welle 17 oder 18. Belohnung: ein Reliquienschrein für jeden.</p></div>
-    <div class="box entry" data-s="boss welle os vacui nihil rex endlos"><b style="font:400 18px var(--display)">Boss und Endlos</b><p class="small">Wellen 5, 10 und 15: Os Vacui mit dreifachem Leben. Welle 20: Nihil Rex mit fünffachem Leben, ab drei Spielern sogar zweimal. Im Endlos-Modus kommt alle 10 Wellen ein Boss und alle 3 Wellen eine Horde oder Elite.</p></div>
+    <div class="box entry" data-s="horde welle"><b style="font:400 18px var(--display)">Horde</b><p class="small">Scharen schwacher Vacui. Sie lassen 35 % weniger Obolus fallen. Eine Horde kommt sicher in einer der Wellen 6 bis 9, dazu mit 40 % Chance in Welle 11/12 und 13/14.</p></div>
+    <div class="box entry" data-s="elite welle colossus mater turbo"><b style="font:400 18px var(--display)">Elite</b><p class="small">Ein Mini-Boss (Colossus, Mater oder Turbo, jede Elite nur einmal pro Runde). Mit 60 % Chance in Welle 11/12 und 13/14, sicher in Welle 17 oder 18. Belohnung: ein Reliquienschrein für jeden.</p></div>
+    <div class="box entry" data-s="boss welle os vacui nihil rex endlos"><b style="font:400 18px var(--display)">Boss und Endlos</b><p class="small">Wellen 10 und 15: Os Vacui mit dreifachem Leben. Welle 20: Nihil Rex mit fünffachem Leben, ab drei Spielern sogar zweimal. Eine Boss-Welle endet erst, wenn der Boss geplatzt ist. Unter 50 % Leben tobt er: schneller, mehr Geschosse, neue Vacui. Im Endlos-Modus kommt alle 10 Wellen ein Boss und alle 3 Wellen eine Horde oder Elite.</p></div>
   </div>
 </section>
 
@@ -318,9 +319,19 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13px;text-align:center}
         <li><b>Testmodus</b>: Jeder startet mit 400 Obolus, um Verwandlungen schnell auszuprobieren.</li>
       </ul>
     </div>
+    <div class="box entry" data-s="schwierigkeit peregrinatio bellum sacrum apocalypsis koop spielerzahl">
+      <h3 style="margin-top:0">Schwierigkeit</h3>
+      <p class="small">Der Host wählt sie in der Lobby:</p>
+      <ul class="plain small">
+        <li><b>Peregrinatio</b>: Vacui haben 30 % weniger Leben und Schaden. Zum Kennenlernen.</li>
+        <li><b>Bellum Sacrum</b>: der Standard, so ist das Spiel gedacht.</li>
+        <li><b>Apocalypsis</b>: +40 % Leben und Schaden, jeder Blob kann pro Welle nur einmal wiederbelebt werden.</li>
+      </ul>
+      <p class="small muted" style="margin-top:8px">Mehr Blobs heißt mehr Gegner: Pro weiterem Spieler kommen mehr Trupps und jeder Vacuus hat +25 % Leben.</p>
+    </div>
     <div class="box entry" data-s="obolus teilen geteilt koop">
       <h3 style="margin-top:0">Obolus teilen</h3>
-      <p class="small">Standardmäßig an: Jeder bekommt jeden eingesammelten Obolus. Damit es fair bleibt, ist der Wert pro Stück an die Spielerzahl angepasst, pro Kopf kommt etwa so viel herein wie solo.</p>
+      <p class="small">Standardmäßig an: Jeder bekommt jeden eingesammelten Obolus. Damit es fair bleibt, ist der Wert pro Stück an die Spielerzahl angepasst, pro Kopf kommt etwas weniger herein als solo.</p>
       <p class="small">Team-Effekte von Reliquien wirken auf Mitspieler „in der Nähe“, also innerhalb von etwa <span id="near"></span> Punkten (die Arena ist 1800 × 1200 groß).</p>
     </div>
   </div>
@@ -412,7 +423,7 @@ $('#ichips').onclick = e => { const b = e.target.closest('.chip'); if (!b) retur
 $('#itier').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; $$('#itier .chip').forEach(x => x.classList.toggle('on', x === b)); curT = +b.dataset.t; drawItems(); };
 
 /* Libra */
-$('#libraBar').innerHTML = [[-100, 'Daemon', 'b'], [-50, 'Vorstufe', ''], [-25, 'Blutsense', 'b'], [0, 'Aequilibrium', ''], [25, 'Sonnenlanze', 'b'], [50, 'Vorstufe', ''], [100, 'Seraph', 'b']]
+$('#libraBar').innerHTML = [[-80, 'Daemon', 'b'], [-40, 'Vorstufe', ''], [-25, 'Blutsense', 'b'], [0, 'Aequilibrium', ''], [25, 'Sonnenlanze', 'b'], [40, 'Vorstufe', ''], [80, 'Seraph', 'b']]
   .map(([v, n, b]) => `<i class="mk" style="left:calc(${(v + 100)/2}% - 1px)"></i><span class="lb ${b}" style="left:${Math.min(96, Math.max(4, (v + 100)/2))}%">${v > 0 ? '+' : ''}${v} ${n}</span>`).join('');
 $('#libTbl').innerHTML = `<tr><th>Stufe</th>${[1,2,3,4].map(t => `<th>${tier(t)}</th>`).join('')}</tr><tr><td>Waage</td>${W.libStep.map(v => `<td>±${v}</td>`).join('')}</tr>`;
 $('#formTbl').innerHTML = '<tr><th>Orden</th><th style="text-align:left">Seraph (Sanctum)</th><th style="text-align:left">Daemon (Inferno)</th></tr>' + W.orders.map(o =>
@@ -432,8 +443,8 @@ const kind = e => e.ty === 3 ? 'boss' : e.elite ? 'elite' : 'normal';
 const ens = W.enemies.slice().sort((a, b) => (kind(a) === kind(b) ? (a.first ?? 99) - (b.first ?? 99) : ['normal', 'elite', 'boss'].indexOf(kind(a)) - ['normal', 'elite', 'boss'].indexOf(kind(b))));
 const enemyCard = (e, extra) => {
   const k = kind(e), mul = k === 'boss' ? 3 : 1;
-  const where = k === 'boss' ? 'Wellen 5, 10, 15' : k === 'elite' ? 'Elite-Wellen' : e.ty === 9 ? 'aus Fissoren und Horden' : e.loot ? 'ab Welle 3, flieht' : e.first ? 'ab Welle ' + e.first : '';
-  const vals = k === 'boss' ? e.vals.filter(v => [5, 10, 15].includes(v.w)) : e.vals;
+  const where = k === 'boss' ? 'Wellen 10, 15' : k === 'elite' ? 'Elite-Wellen' : e.ty === 9 ? 'aus Fissoren und Horden' : e.loot ? 'ab Welle 3, flieht' : e.first ? 'ab Welle ' + e.first : '';
+  const vals = k === 'boss' ? e.vals.filter(v => [10, 15].includes(v.w)) : e.vals;
   return `<div class="card pn enemy entry" id="vacuus-${e.id}" data-k="${k}" data-s="${esc(e.n + ' ' + e.de + ' ' + e.role + ' ' + e.d + ' ' + e.look + ' gegner vacui')}">
   <div class="hd"><img class="pt" src="img/v-${e.id}.png" alt=""><div style="flex:1;min-width:0"><h4>${esc(e.n)}${k === 'elite' ? ' <span class="badge el">Elite</span>' : k === 'boss' ? ' <span class="badge bo">Boss</span>' : ''}</h4>
   <div class="de">${esc(e.de)}${e.role ? ' · ' + esc(e.role) : ''}</div><div class="de">${where}</div></div></div>
@@ -457,7 +468,7 @@ $('#squadTbl').innerHTML = '<tr><th>Trupp</th><th>ab Welle</th><th style="text-a
 
 /* Wellen */
 const firstBy = {}; for (const e of W.enemies) if (e.first && !e.elite && e.ty !== 3) (firstBy[e.first] = firstBy[e.first] || []).push(e.n);
-const sp = w => w === 20 ? ['final', 'NIHIL REX'] : w % 5 === 0 ? ['boss', 'BOSS'] : [6, 7, 8, 9].includes(w) ? ['maybe', 'Horde?'] : [11, 12, 14, 15].includes(w) ? ['maybe', 'Horde/Elite?'] : [17, 18].includes(w) ? ['maybe', 'Elite?'] : ['', ''];
+const sp = w => w === 20 ? ['final', 'NIHIL REX'] : (w === 10 || w === 15) ? ['boss', 'BOSS'] : [6, 7, 8, 9].includes(w) ? ['maybe', 'Horde?'] : [11, 12, 13, 14].includes(w) ? ['maybe', 'Horde/Elite?'] : [17, 18].includes(w) ? ['maybe', 'Elite?'] : ['', ''];
 $('#waves').innerHTML = W.waves.map(({w, dur}) => { const [c, x] = sp(w);
   return `<div class="wv ${c}"><div class="n">${w}</div><div class="t">${dur > 999 ? 'bis zum Sieg' : dur + ' s'}</div>${firstBy[w] ? `<div class="new">neu: ${firstBy[w].join(', ')}</div>` : ''}${x ? `<div class="x">${x}</div>` : ''}</div>`; }).join('');
 
