@@ -15,8 +15,8 @@ Zum Testen geht es auch mit mehreren Tabs im selben Browser.
 
 | Pfad | Was |
 |---|---|
-| `index.html` | Aktuelle Version (v7: stärkere Signatur-Reliquien für Legio, Monachus und Sagittarius) |
-| `versionen/` | Ältere Stände: v6 (Reliquien-System, Builds), v5 (Zwischenbosse, Schwierigkeitsstufen), v4 (zehn Schleimorden), v3 (Sound und Musik), v2 (Sanctum & Inferno), v1 (Hüpfer), v0 (Original) |
+| `index.html` | Aktuelle Version (v8: alle Builds auf Apocalypsis näher an 50 % Siegen, Signatur-Reliquien für alle Orden, neue Waffen und Reliquien) |
+| `versionen/` | Ältere Stände: v7 (stärkere Signatur-Reliquien), v6 (Reliquien-System, Builds), v5 (Zwischenbosse, Schwierigkeitsstufen), v4 (zehn Schleimorden), v3 (Sound und Musik), v2 (Sanctum & Inferno), v1 (Hüpfer), v0 (Original) |
 | `studien/` | Design-Studien: Gegner, Grimdark-Blobs, Mockup der Spielszene |
 | `wiki/` | Codex: das Wiki zum Spiel (`/wiki/` auf der Pages-Seite) |
 | `icons/` | Die 96 Item- und Waffen-Icons als SVG (`blob-icons.js`) mit Vorschau |

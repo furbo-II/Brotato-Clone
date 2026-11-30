@@ -192,7 +192,7 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13px;text-align:center}
 <section id="reliquien">
   <h2>Reliquien <span class="la">Reliquiae</span></h2>
   <p class="lead">Gegenstände stärken vor allem deinen eigenen Blob. Sanctum- und Inferno-Reliquien haben nebenbei einen Effekt fürs Team und verschieben die Waage. Aequilibrium-Reliquien haben keinen Team-Effekt und lassen die Waage in Ruhe.</p>
-  <p class="small">Jede Reliquie hat eine feste <b>Seltenheit</b> (I gewöhnlich, II selten, III kostbar). Seltenere Reliquien erscheinen erst in späteren Wellen, mit Glück öfter. Mehrere Kopien stapeln sich. Fast jede Reliquie hat einen <b>Nachteil</b>: Sie gehört in einen passenden Build, nicht in jeden. <b>Signatur-Reliquien</b> gibt es nur für ihren Orden, einmal pro Run, ab Welle 3.</p>
+  <p class="small">Jede Reliquie hat eine feste <b>Seltenheit</b> (I gewöhnlich, II selten, III kostbar). Seltenere Reliquien erscheinen erst in späteren Wellen, mit Glück öfter. Mehrere Kopien stapeln sich. Fast jede Reliquie hat einen <b>Nachteil</b>: Sie gehört in einen passenden Build, nicht in jeden. <b>Signatur-Reliquien</b> kann jeder Orden kaufen, jede höchstens einmal. Sie haben eine kleine Grundwirkung für alle, ihr eigener Orden bekommt zusätzlich einen starken Bonus und sieht sie ab Welle 3 deutlich öfter.</p>
   <div class="chips" id="ichips"></div>
   <div class="grid" id="items"></div>
 </section>
@@ -300,7 +300,7 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13px;text-align:center}
   <div class="cols" style="margin-top:14px">
     <div class="box entry" data-s="horde welle"><b style="font:400 18px var(--display)">Horde</b><p class="small">Scharen schwacher Vacui. Sie lassen 35 % weniger Obolus fallen. Eine Horde kommt sicher in einer der Wellen 6 bis 9, dazu mit 40 % Chance in Welle 11/12 und 13/14.</p></div>
     <div class="box entry" data-s="elite welle colossus mater turbo"><b style="font:400 18px var(--display)">Elite</b><p class="small">Ein Mini-Boss (Colossus, Mater oder Turbo, jede Elite nur einmal pro Runde). Mit 60 % Chance in Welle 11/12 und 13/14, sicher in Welle 17 oder 18. Belohnung: ein Reliquienschrein für jeden.</p></div>
-    <div class="box entry" data-s="boss welle os vacui nihil rex endlos"><b style="font:400 18px var(--display)">Boss und Endlos</b><p class="small">Wellen 10 und 15: Os Vacui mit dreifachem Leben. Welle 20: Nihil Rex mit fünffachem Leben, ab drei Spielern sogar zweimal. Eine Boss-Welle endet erst, wenn der Boss geplatzt ist. Unter 50 % Leben tobt er: schneller, mehr Geschosse, neue Vacui. Im Endlos-Modus kommt alle 10 Wellen ein Boss und alle 3 Wellen eine Horde oder Elite.</p></div>
+    <div class="box entry" data-s="boss welle os vacui nihil rex endlos"><b style="font:400 18px var(--display)">Boss und Endlos</b><p class="small">Wellen 10 und 15: Os Vacui mit 2,6-fachem Leben. Läuft die Zeit ab, zieht er sich zurück, dann gibt es aber keine Beute; wer ihn besiegt, bekommt für jeden Blob einen Reliquienschrein. Welle 20: Nihil Rex mit 3,6-fachem Leben, ab drei Spielern sogar zweimal. Er muss platzen, sonst endet die Welle nicht. Unter 50 % Leben tobt er: schneller, mehr Geschosse, neue Vacui. Im Endlos-Modus kommt alle 10 Wellen ein Boss und alle 3 Wellen eine Horde oder Elite.</p></div>
   </div>
 </section>
 
@@ -330,9 +330,9 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13px;text-align:center}
       <h3 style="margin-top:0">Schwierigkeit</h3>
       <p class="small">Der Host wählt sie in der Lobby:</p>
       <ul class="plain small">
-        <li><b>Peregrinatio</b>: Vacui haben 35 % weniger Leben und Schaden, bis Welle 20 noch 20 % weniger. Zum Kennenlernen, auch ohne Plan gut zu schaffen.</li>
-        <li><b>Bellum Sacrum</b>: der Standard. Anfangs 15 % leichter, bis Welle 20 dann 15 % härter. Ohne Build fällt man hier zurück.</li>
-        <li><b>Apocalypsis</b>: Vacui wachsen bis Welle 20 auf +60 % Leben und Schaden, jeder Blob kann pro Welle nur einmal wiederbelebt werden. Nur mit Build, gutem Ausweichen und etwas Glück.</li>
+        <li><b>Peregrinatio</b>: Vacui haben anfangs 45 % weniger Leben und Schaden, bis Welle 20 noch 30 % weniger. Zum Kennenlernen, auch ohne Plan gut zu schaffen.</li>
+        <li><b>Bellum Sacrum</b>: der Standard. Anfangs 20 % leichter, bis Welle 20 dann 5 % härter. Ohne Build fällt man hier zurück.</li>
+        <li><b>Apocalypsis</b>: Anfangs 15 % leichter, bis Welle 20 wachsen die Vacui auf +30 % Leben und Schaden, Bosse sind 15 % schwächer. Jeder Blob kann pro Welle nur einmal wiederbelebt werden. Nur mit Build, gutem Ausweichen und etwas Glück.</li>
       </ul>
       <p class="small muted" style="margin-top:8px">Mehr Blobs heißt mehr Gegner: Pro weiterem Spieler kommen mehr Trupps und jeder Vacuus hat +25 % Leben.</p>
     </div>
@@ -432,14 +432,14 @@ $('#ichips').onclick = e => { const b = e.target.closest('.chip'); if (!b) retur
 const BUILDS = [
   ['alchemista', 'wand', ['wand', 'chain', 'grav'], ['sulphur', 'glacies', 'gelum', 'fons'], 'Schaden, Angriffstempo, LP', 'Vier Element-Waffen für die Meisterschaft, Turibulum doppelt.'],
   ['custos', 'magnum', ['lancea', 'magnum', 'harpoon'], ['aureola', 'fons', 'horologium', 'pennae'], 'Regeneration, Schaden, LP', 'Jede Heilung lädt den Lichtstoß, Regeneration ist dein Schaden.'],
-  ['fabricator', 'turret', ['turret', 'boom'], ['rota', 'pulsus', 'pila', 'semen'], 'Angriffstempo, Schaden, LP', 'Vier Gerät-Waffen: Schreine feuern dann deutlich schneller.'],
-  ['sagittarius', 'magnum', ['magnum', 'laser', 'harpoon'], ['lucerna', 'ocularium', 'pennae', 'sigillum'], 'Reichweite, Schaden, Krit', 'Abstand halten, Präzisions-Meisterschaft für +50 % Krit-Schaden.'],
+  ['fabricator', 'turret', ['turret', 'boom', 'columba'], ['rota', 'pulsus', 'pila', 'semen'], 'Angriffstempo, Schaden, LP', 'Vier Gerät-Waffen: Schreine feuern dann deutlich schneller.'],
+  ['sagittarius', 'balista', ['balista', 'magnum', 'laser', 'harpoon'], ['lucerna', 'amuletum', 'ocularium', 'horologium'], 'Reichweite, Schaden, Krit', 'Abstand halten, die Balista stößt Saltatoren zurück. Präzisions-Meisterschaft für +50 % Krit-Schaden.'],
   ['mercator', 'mg', ['mg', 'shotgun'], ['saccus', 'hortus', 'pulsus'], 'Ernte, Schaden, Angriffstempo', 'Früh sparen und Zinsen nehmen, ab Welle 6 aufrüsten.'],
-  ['peregrinus', 'boom', ['boom', 'sword'], ['mappa', 'alea', 'velum', 'catena'], 'Schaden, Angriffstempo, Lauftempo', 'Nie stehen bleiben, sonst ist der Laufbonus weg.'],
-  ['eques', 'sword', ['sword', 'hammer', 'whip'], ['scutum', 'lorica', 'cor', 'fons'], 'Panzerung, LP, Schaden', 'Nahkampf-Meisterschaft senkt den erlittenen Schaden um 15 %.'],
-  ['legio', 'mg', ['mg'], ['cornua', 'pulsus', 'gelum', 'semen'], 'Angriffstempo, Schaden, LP', 'Sechsmal dieselbe Waffe, Meisterschaft schon ab drei.'],
-  ['monachus', 'mg', ['mg', 'shotgun'], ['psalterium', 'horologium', 'pulsus', 'pila'], 'Angriffstempo, Schaden', 'Krit-Chance ist egal, deine Krits kommen aus dem Takt: Horologium passt.'],
-  ['sanguinarius', 'sword', ['falx', 'sword', 'hammer'], ['pactum', 'calix', 'furor', 'alea'], 'LP, Schaden, Lebensraub', 'Mit wenig LP kämpfen, Lebensraub hält dich am Leben.']
+  ['peregrinus', 'boom', ['boom', 'columba', 'sword'], ['mappa', 'alea', 'velum', 'catena'], 'Schaden, Angriffstempo, Lauftempo', 'Nie stehen bleiben, sonst ist der Laufbonus weg.'],
+  ['eques', 'sword', ['sword', 'hammer', 'whip'], ['scutum', 'votum', 'lorica', 'cor'], 'Panzerung, LP, Schaden', 'Nahkampf-Meisterschaft senkt den erlittenen Schaden um 15 %.'],
+  ['legio', 'mg', ['mg'], ['cornua', 'amuletum', 'pulsus', 'gelum'], 'Angriffstempo, Schaden, LP', 'Sechsmal dieselbe Waffe, Meisterschaft schon ab drei.'],
+  ['monachus', 'mg', ['mg', 'shotgun'], ['psalterium', 'votum', 'horologium', 'pulsus'], 'Angriffstempo, Schaden', 'Krit-Chance ist egal, deine Krits kommen aus dem Takt: Horologium passt.'],
+  ['sanguinarius', 'sword', ['falx', 'sword', 'hammer'], ['pactum', 'sanguis', 'calix', 'furor'], 'LP, Schaden, Lebensraub', 'Mit wenig LP kämpfen, Lebensraub hält dich am Leben.']
 ];
 { const inm = k => (W.items.find(i => i.k === k) || {}).n || k;
   const lnk = (h, n, icn) => `<a href="${h}" style="display:inline-flex;gap:4px;align-items:center;white-space:nowrap"><img src="${ic(icn)}" alt="" style="width:18px;height:18px">${esc(n)}</a>`;
@@ -483,7 +483,7 @@ let eh = ens.map(e => enemyCard(e)).join('');
 { const os = W.enemies.find(e => e.ty === 3), v20 = os.vals.find(v => v.w === 20);
   if (W.rex) eh += `<div class="card pi enemy entry" id="vacuus-rex" data-k="boss" data-s="${esc(W.rex.n + ' ' + W.rex.de + ' endboss boss nihil')}">
   <div class="hd"><img class="pt" src="img/v-rex.png" alt=""><div style="flex:1"><h4>${esc(W.rex.n)} <span class="badge bo">Endboss</span></h4><div class="de">${esc(W.rex.de)} · Welle 20</div></div></div>
-  <p>${esc(W.rex.look)} Kämpft wie Os Vacui, hat aber fünffaches Leben. Ab drei Spielern erscheinen zwei Könige. Die Welle endet erst, wenn er geplatzt ist.</p>
+  <p>${esc(W.rex.look)} Kämpft wie Os Vacui, hat aber 3,6-faches statt 2,6-faches Leben. Ab drei Spielern erscheinen zwei Könige. Die Welle endet erst, wenn er geplatzt ist.</p>
   <div class="tbl"><table><tr><th></th><th>Welle 20</th></tr><tr><td>Leben (solo)</td><td>${num(v20.hp*5)}</td></tr><tr><td>Schaden</td><td>${num(v20.dmg, 1)}</td></tr></table></div></div>`; }
 $('#enemies').innerHTML = eh;
 $('#echips').innerHTML = [['all', 'Alle'], ['normal', 'Gewöhnlich'], ['elite', 'Eliten'], ['boss', 'Bosse']].map(([k, n], i) => `<button class="chip${i ? '' : ' on'}" data-k="${k}">${n}</button>`).join('');
