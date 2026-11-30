@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Codex der Blob-Brigade</title>
+<meta name="description" content="Das Wiki zu Blob-Brigade – Sanctum & Inferno: Orden, Waffen, Reliquien, Vacui, Wellen und die Waage zwischen Himmel und Hölle.">
+<meta property="og:title" content="Codex der Blob-Brigade">
+<meta property="og:description" content="Wiki zu Blob-Brigade – Sanctum & Inferno: Orden, Waffen, Reliquien, Vacui und die Waage zwischen Himmel und Hölle.">
+<meta property="og:image" content="img/b-angel3.png">
+<link rel="icon" href="img/b-neutral0.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#0e0c0d;--bg2:#141011;--panel:#171314;--card:#1d1718;--line:#3a3032;--line2:#2a2224;--fg:#e6ddd2;--muted:#a49789;--dim:#7d7267;
+  --sanctum:#cfa54e;--sanctumL:#ecd79e;--aequi:#8fae98;--inferno:#c5525a;--infernoL:#e0857c;--gold:#cfa54e;
+  --display:'IM Fell English SC',Georgia,serif;--fell:'IM Fell English',Georgia,serif;--body:'Alegreya Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--body);
+  background-image:radial-gradient(1200px 500px at 50% -120px,#2a1f1a 0%,transparent 70%),radial-gradient(800px 600px at 110% 40%,#1a0d10 0%,transparent 60%),radial-gradient(800px 600px at -10% 70%,#191710 0%,transparent 60%)}
+a{color:var(--sanctumL)}
+img{display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+/* Kopf */
+header.hero{padding:44px 0 26px;text-align:center;border-bottom:1px solid var(--line2);position:relative}
+.hero .blobs{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin-bottom:10px}
+.hero .blobs img{height:74px;filter:drop-shadow(0 6px 10px #000a)}
+.hero .blobs img.mid{height:92px}
+.hero h1{margin:0;font:400 clamp(34px,6vw,58px)/1.05 var(--display);color:var(--gold);letter-spacing:.03em;text-shadow:0 2px 0 #000,0 0 30px #cfa54e33}
+.hero .sub{font:italic 400 clamp(16px,2.4vw,20px) var(--fell);color:var(--muted);margin:8px 0 18px}
+.hero .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 15px var(--body);padding:10px 18px;border-radius:8px;border:1px solid #0a0707;background:var(--gold);color:#140e0c;text-decoration:none;box-shadow:0 3px 0 #0a0707;cursor:pointer}
+.btn.sec{background:#3a3032;color:var(--fg)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #0a0707}
+.meta{font-size:12.5px;color:var(--dim);margin-top:14px}
+/* Navigation */
+nav.top{position:sticky;top:0;z-index:20;background:#0e0c0dee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line2)}
+nav.top .wrap{display:flex;gap:10px;align-items:center;padding-top:8px;padding-bottom:8px}
+nav.top .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+nav.top .links::-webkit-scrollbar{display:none}
+nav.top .links a{white-space:nowrap;text-decoration:none;color:var(--muted);font:400 15px var(--display);padding:6px 10px;border-radius:6px;letter-spacing:.02em}
+nav.top .links a:hover,nav.top .links a.on{color:var(--gold);background:#211b1c}
+#q{flex:0 0 210px;font:15px var(--body);padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0b090a;color:var(--fg)}
+#q::placeholder{color:var(--dim)}
+@media (max-width:700px){nav.top .wrap{flex-wrap:wrap}#q{flex:1 1 100%;order:-1}}
+/* Abschnitte */
+section{padding:42px 0 10px;border-bottom:1px solid var(--line2)}
+section:last-of-type{border-bottom:0}
+h2{font:400 clamp(26px,4vw,36px)/1.1 var(--display);color:var(--gold);margin:0 0 4px;letter-spacing:.02em}
+h2 .la{font:italic 400 .55em var(--fell);color:var(--dim);margin-left:10px;letter-spacing:0}
+.lead{color:#cfc4b6;max-width:760px;margin:6px 0 20px;font-size:17px}
+h3{font:400 21px var(--display);color:var(--fg);margin:26px 0 10px;letter-spacing:.02em}
+p{margin:0 0 10px}
+.muted{color:var(--muted)}.small{font-size:13.5px}
+.fs{color:var(--sanctum)}.fa{color:var(--aequi)}.fi{color:var(--infernoL)}
+kbd{font:700 13px ui-monospace,Consolas,monospace;background:#2a2224;border:1px solid #4a3e40;border-bottom-width:3px;border-radius:5px;padding:1px 7px;color:var(--fg)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.grid.sm{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--aequi);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.card.ps{border-top-color:var(--sanctum)}.card.pi{border-top-color:var(--inferno)}.card.pn{border-top-color:var(--line)}
+.card:target{outline:2px solid var(--gold);outline-offset:2px}
+.card .hd{display:flex;gap:10px;align-items:center}
+.card .hd img.ic{width:52px;height:52px;flex:none}
+.card h4{margin:0;font:400 19px/1.1 var(--display);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.card .de{font-size:13px;color:var(--muted)}
+.card p{margin:0;font-size:14.5px;color:#d8cdbf}
+.card .team{font-size:13.5px;color:#b9ad9e;border-top:1px dashed var(--line);padding-top:6px}
+.card .team b{color:var(--fg);font-weight:700}
+.tag{display:inline-block;font:700 11.5px var(--body);padding:1px 7px;border-radius:5px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag.s{color:var(--sanctum);border-color:#5a4a2a}.tag.i{color:var(--infernoL);border-color:#5a2a2e}.tag.a{color:var(--aequi);border-color:#34463a}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tier{font:800 11px var(--body);padding:1px 6px;border-radius:5px;color:#140e0c;border:1px solid #0a0707;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:4px 6px;text-align:right;border-bottom:1px solid var(--line2);white-space:nowrap}
+th{font-weight:700;color:var(--muted);font-size:12px}
+th:first-child,td:first-child{text-align:left}
+.tbl{overflow-x:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.chip{font:700 13.5px var(--body);padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:#171213;color:var(--muted);cursor:pointer}
+.chip.on{background:#3b3222;border-color:var(--gold);color:#f1e3c0}
+.chip.s.on{background:#3b3222}.chip.i.on{background:#3b1a1e;border-color:var(--inferno);color:#f3d0cc}.chip.a.on{background:#1f2a23;border-color:var(--aequi);color:#d5e6d9}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.cols{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+ul.plain{margin:0;padding-left:18px}ul.plain li{margin:3px 0}
+.stat{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line2);padding:4px 0;font-size:14.5px}
+.stat b{color:var(--fg)}
+/* Libra */
+.libra{position:relative;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--inferno),var(--aequi) 50%,var(--sanctum));margin:34px 0 34px}
+.libra .mk{position:absolute;top:-6px;bottom:-6px;width:2px;background:#0c0a0a;opacity:.85}
+.libra .lb{position:absolute;top:-28px;transform:translateX(-50%);font-size:12px;color:var(--muted);white-space:nowrap}
+.libra .lb.b{top:auto;bottom:-30px}
+.forms{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;text-align:center}
+.forms img{width:100%;max-width:120px;margin:0 auto}
+.forms div{font-size:12.5px;color:var(--muted)}
+@media (max-width:620px){.forms{grid-template-columns:repeat(4,1fr)}.forms .opt{display:none}}
+/* Gegner */
+.enemy .hd img.pt{width:84px;height:84px;flex:none;object-fit:contain}
+.badge{font:800 11px var(--body);padding:1px 7px;border-radius:5px;background:#2b2733;color:#c9c2d8;border:1px solid #4a4458}
+.badge.el{background:#3a2f4a}.badge.bo{background:#4a2030;color:#f0c8d0;border-color:#6a3040}
+/* Wellen */
+.waves{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+@media (max-width:760px){.waves{grid-template-columns:repeat(5,1fr)}}
+.wv{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 6px 7px;text-align:center;min-height:86px;display:flex;flex-direction:column;gap:2px}
+.wv .n{font:400 20px var(--display);color:var(--fg)}
+.wv .t{font-size:11.5px;color:var(--dim)}
+.wv .x{font:800 10.5px var(--body);letter-spacing:.04em;border-radius:4px;padding:1px 3px;margin-top:auto}
+.wv.boss{border-color:#6a3040}.wv.boss .x{background:#4a2030;color:#f0c8d0}
+.wv.final{border-color:var(--gold);background:#231d14}.wv.final .x{background:var(--gold);color:#140e0c}
+.wv.maybe .x{background:#2b2733;color:#c9c2d8}
+.wv .new{font-size:10.5px;color:var(--aequi);line-height:1.15}
+.empty{color:var(--dim);font-style:italic;display:none}
+.hidden{display:none!important}
+footer{padding:30px 0 50px;color:var(--dim);font-size:13px;text-align:center}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#211b1c;border:1px solid var(--gold);color:var(--sanctumL);padding:8px 16px;border-radius:8px;font-weight:700;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="blobs"><img src="img/b-demon3.png" alt=""><img src="img/b-neutral0.png" alt="" class="mid"><img src="img/b-angel3.png" alt=""></div>
+    <h1>Codex der Blob-Brigade</h1>
+    <div class="sub">Sanctum &amp; Inferno · Alles über Orden, Waffen, Reliquien und die Hohlen des Nihil</div>
+    <div class="cta"><a class="btn" href="../">▶ Spiel starten</a><button class="btn sec" id="share">Link teilen</button></div>
+    <div class="meta" id="meta"></div>
+  </div>
+</header>
+<nav class="top"><div class="wrap">
+  <div class="links" id="nav">
+    <a href="#grundlagen">Grundlagen</a><a href="#orden">Orden</a><a href="#waffen">Waffen</a><a href="#reliquien">Reliquien</a><a href="#libra">Libra</a><a href="#gradus">Gradus</a><a href="#reliquiarium">Reliquiarium</a><a href="#vacui">Vacui</a><a href="#wellen">Wellen</a><a href="#koop">Koop</a><a href="#glossar">Glossar</a>
+  </div>
+  <input id="q" type="search" placeholder="Suchen … z. B. Krit, Gladius" aria-label="Wiki durchsuchen">
+</div></nav>
+
+<main class="wrap">
+
+<section id="grundlagen">
+  <h2>Grundlagen <span class="la">Fundamenta</span></h2>
+  <p class="lead">Terra Media, die Welt zwischen Coelum und Abyssus, wird vom Nihil verschlungen. Seine Vacui, hohle graue Schleimhüllen, kriechen aus Leerrissen. Ihr seid die Blob-Brigade: bis zu fünf Schleime, die 20 Wellen überstehen und am Ende Nihil Rex, den König des Nichts, zum Platzen bringen müssen.</p>
+  <div class="cols">
+    <div class="box entry" data-s="steuerung tasten wasd maus hüpfer leertaste sprung stumm">
+      <h3 style="margin-top:0">Steuerung</h3>
+      <div class="stat"><span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> oder Pfeiltasten</span><b>laufen</b></div>
+      <div class="stat"><span>Maus</span><b>zielen</b></div>
+      <div class="stat"><span>Waffen</span><b>feuern automatisch</b></div>
+      <div class="stat"><span><kbd>Leertaste</kbd></span><b>Hüpfer</b></div>
+      <div class="stat"><span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> im Reliquiarium</span><b>Gradus wählen</b></div>
+      <div class="stat"><span><kbd>M</kbd> oder 🔊 unten rechts</span><b>Ton stumm / Lautstärke</b></div>
+    </div>
+    <div class="box entry" data-s="hüpfer sprung leertaste unverwundbar landung platscher">
+      <h3 style="margin-top:0">Der Hüpfer</h3>
+      <p id="jumpTxt"></p>
+      <p class="small muted">Eques macht mit Panzerung eine stärkere Landung, Peregrinus hat zwei Hüpfer-Ladungen.</p>
+    </div>
+    <div class="box entry" data-s="leben lp wiederbeleben geplatzt tod früchte heilen obolus">
+      <h3 style="margin-top:0">Leben und Platzen</h3>
+      <ul class="plain small">
+        <li>Jeder Blob startet mit <b id="baseHp"></b> LP und <span id="baseCrit"></span> Krit-Chance. Nach jeder Welle sind die LP wieder voll.</li>
+        <li>Ist ein Blob geplatzt, stellt euch 2 Sekunden neben ihn: Er steht mit 50 % LP wieder auf.</li>
+        <li>Sind alle Blobs gleichzeitig geplatzt, ist die Runde verloren.</li>
+        <li>Früchte, die manche Vacui fallen lassen, heilen 3 LP.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Ablauf einer Runde</h3>
+  <div class="cols">
+    <div class="box entry" data-s="welle unda ablauf"><b class="fs" style="font:400 18px var(--display)">1 · Unda</b><p class="small">Eine Welle dauert anfangs 20 Sekunden und wird jede Welle 5 Sekunden länger, bis maximal 60 Sekunden. Vacui kommen in Trupps aus Leerrissen, die sich vorher am Boden ankündigen.</p></div>
+    <div class="box entry" data-s="obolus sammeln erfahrung"><b class="fa" style="font:400 18px var(--display)">2 · Obolus sammeln</b><p class="small">Besiegte Vacui lassen Obolus fallen. Jeder eingesammelte Obolus zählt als Währung <i>und</i> als Erfahrung. Was am Wellenende liegen bleibt, wandert in den Team-Beutel und kommt bei späteren Drops nach und nach dazu.</p></div>
+    <div class="box entry" data-s="reliquiarium shop kaufen"><b class="fi" style="font:400 18px var(--display)">3 · Reliquiarium</b><p class="small">Nach jeder Welle öffnet der Laden: Waffen und Reliquien kaufen, Gradus-Verbesserungen wählen, Waffen verschmelzen. Wenn alle bereit sind (spätestens nach 75 Sekunden), geht es weiter.</p></div>
+  </div>
+</section>
+
+<section id="orden">
+  <h2>Schleimorden <span class="la">Ordines</span></h2>
+  <p class="lead">In der Lobby wählt jeder Blob einen Orden. Er bestimmt die Grundwerte und was passiert, wenn sich der Blob über die Waage (Libra) zum Seraph oder Daemon verwandelt.</p>
+  <div class="grid" id="orders"></div>
+</section>
+
+<section id="waffen">
+  <h2>Waffen <span class="la">Arma</span></h2>
+  <p class="lead">Bis zu sechs Waffen feuern gleichzeitig von selbst. Die meisten gehören zum Aequilibrium. Zwei Spezialwaffen sind an eine Seite der Waage gebunden: Sie tauchen erst ab einer Libra von ±25 im Laden auf und verschieben sie weiter.</p>
+  <div class="chips" id="wchips"></div>
+  <div class="grid" id="weapons"></div>
+  <h3>Waffenklassen und Set-Bonus</h3>
+  <p class="small muted">Ab zwei Waffen derselben Klasse gibt es einen Bonus, der mit jeder weiteren Waffe eine Stufe steigt (bis Stufe 5). Er gilt für die Waffen dieser Klasse.</p>
+  <div class="grid sm" id="classes"></div>
+  <h3>Stufen und Verschmelzen</h3>
+  <div class="box entry" data-s="stufe verschmelzen tier merge" id="tierBox"></div>
+</section>
+
+<section id="reliquien">
+  <h2>Reliquien <span class="la">Reliquiae</span></h2>
+  <p class="lead">Gegenstände stärken vor allem deinen eigenen Blob. Sanctum- und Inferno-Reliquien haben nebenbei einen Effekt fürs Team und verschieben die Waage. Aequilibrium-Reliquien sind 15 % günstiger, haben keinen Team-Effekt und lassen die Waage in Ruhe.</p>
+  <div class="chips" id="ichips"></div>
+  <div class="chips" id="itier"></div>
+  <div class="grid" id="items"></div>
+</section>
+
+<section id="libra">
+  <h2>Die Waage <span class="la">Libra</span></h2>
+  <p class="lead">Jede Sanctum-Reliquie und jede Sonnenlanze schiebt die Waage Richtung Himmel, jede Inferno-Reliquie und jede Blutsense Richtung Hölle. Je weiter außen, desto stärker die Verwandlung. Verkaufst du Spezialwaffen oder kaufst Gegengewicht, wandert die Waage zurück.</p>
+  <div class="box">
+    <div class="libra" id="libraBar"></div>
+    <div class="forms">
+      <div><img src="img/b-demon3.png" alt="Daemon">Daemon<br><span class="fi">−100</span></div>
+      <div class="opt"><img src="img/b-demon2.png" alt="">Vorstufe<br><span class="fi">−50</span></div>
+      <div class="opt"><img src="img/b-demon1.png" alt="">erste Hörner<br><span class="fi">−25</span></div>
+      <div><img src="img/b-neutral0.png" alt="Aequilibrium">Aequilibrium<br><span class="fa">0</span></div>
+      <div class="opt"><img src="img/b-angel1.png" alt="">erster Schein<br><span class="fs">+25</span></div>
+      <div class="opt"><img src="img/b-angel2.png" alt="">Vorstufe<br><span class="fs">+50</span></div>
+      <div><img src="img/b-angel3.png" alt="Seraph">Seraph<br><span class="fs">+100</span></div>
+    </div>
+  </div>
+  <div class="cols" style="margin-top:14px">
+    <div class="box entry" data-s="libra waage schwelle verwandlung vorstufe seraph daemon">
+      <h3 style="margin-top:0">Schwellen</h3>
+      <div class="stat"><span>ab ±25</span><b>Spezialwaffe der Seite im Laden</b></div>
+      <div class="stat"><span>ab ±50</span><b>Vorstufe: Ordenseffekt mit 50 %</b></div>
+      <div class="stat"><span>bei ±100</span><b>Verwandlung: Ordenseffekt mit 100 %</b></div>
+      <p class="small muted" style="margin-top:8px">Die Verwandlung bleibt über die Wellen erhalten, solange die Waage dort steht. Fällt sie unter 100, verblasst sie wieder.</p>
+    </div>
+    <div class="box entry" data-s="libra waage punkte stufe verschieben">
+      <h3 style="margin-top:0">So weit verschiebt ein Kauf die Waage</h3>
+      <div class="tbl"><table id="libTbl"></table></div>
+      <p class="small muted" style="margin-top:8px">Gilt für Reliquien und Spezialwaffen. Der Wert zählt, solange du den Gegenstand besitzt.</p>
+    </div>
+  </div>
+  <h3>Verwandlungen je Orden</h3>
+  <div class="tbl box"><table id="formTbl"></table></div>
+</section>
+
+<section id="gradus">
+  <h2>Stufenaufstieg <span class="la">Gradus</span></h2>
+  <p class="lead">Obolus ist auch Erfahrung. Bei jedem Stufenaufstieg bekommt der Blob +1 Max-LP und darf im Reliquiarium eine von drei zufälligen Verbesserungen wählen. Wer nicht wählt, bekommt zu Beginn der nächsten Welle eine zufällige.</p>
+  <div class="grid sm" id="upgrades"></div>
+  <h3>Benötigte Erfahrung</h3>
+  <div class="tbl box"><table id="xpTbl"></table></div>
+</section>
+
+<section id="reliquiarium">
+  <h2>Der Laden <span class="la">Reliquiarium</span></h2>
+  <p class="lead">Nach jeder Welle bekommt jeder Blob vier eigene Angebote (der Mercator fünf), mindestens eine Waffe ist immer dabei. Sonst ist jedes Angebot zu 35 % eine Waffe und zu 65 % eine Reliquie.</p>
+  <div class="cols">
+    <div class="box entry" data-s="halten neu würfeln reroll preis kosten">
+      <h3 style="margin-top:0">Halten und Neu würfeln</h3>
+      <p class="small">Mit <b>Halten</b> bleibt ein Angebot für die nächste Runde liegen. <b>Neu würfeln</b> kostet Obolus und wird mit jedem Wurf in derselben Pause teurer. Wer alles leer kauft, bekommt die nächsten vier Angebote gratis.</p>
+      <div class="tbl"><table id="rerollTbl"></table></div>
+    </div>
+    <div class="box entry" data-s="preis preise kosten welle teurer">
+      <h3 style="margin-top:0">Preise</h3>
+      <p class="small">Preis = Grundpreis + Welle + Grundpreis × 0,1 × Welle. Alles wird also jede Welle teurer. Höhere Stufen kosten ein Vielfaches des Grundpreises.</p>
+      <div class="tbl"><table id="priceTbl"></table></div>
+    </div>
+    <div class="box entry" data-s="stufe seltenheit glück chance">
+      <h3 style="margin-top:0">Seltenheit der Stufen</h3>
+      <div class="stat"><span><span class="tier" style="background:#7fa7c9">II</span> ab Welle 2</span><b>+6 % je Welle, max. 60 %</b></div>
+      <div class="stat"><span><span class="tier" style="background:#a98bc7">III</span> ab Welle 4</span><b>+2 % je Welle, max. 25 %</b></div>
+      <div class="stat"><span><span class="tier" style="background:#c96a6a">IV</span> ab Welle 8</span><b>+0,23 % je Welle, max. 8 %</b></div>
+      <p class="small muted" style="margin-top:8px">Glück erhöht diese Chancen (+10 Glück = +10 %).</p>
+    </div>
+    <div class="box entry" data-s="reliquienschrein elite schrein truhe">
+      <h3 style="margin-top:0">Reliquienschrein</h3>
+      <p class="small">Jede besiegte Elite hinterlässt für jeden Blob einen Schrein. Wer ihn öffnet, bekommt eine zufällige Reliquie der Stufe <span class="tier" style="background:#c96a6a">IV</span> und wird um 100 LP geheilt. Nicht geöffnete Schreine werden am Wellenende verteilt.</p>
+    </div>
+    <div class="box entry" data-s="verkaufen waffe plätze">
+      <h3 style="margin-top:0">Verkaufen</h3>
+      <p class="small">Eine Waffe bringt beim Verkauf 25 % ihres aktuellen Preises zurück. Die letzte Waffe kann man nicht verkaufen.</p>
+    </div>
+    <div class="box entry" data-s="sanguinarius blut lp bezahlen blutschuld mercator wucherer kredit custos spezialist">
+      <h3 style="margin-top:0">Blutschuld und Spezialisten</h3>
+      <p class="small">Der Sanguinarius kann mit LP statt Obolus bezahlen (♥-Knopf). Diese LP fehlen ihm zu Beginn der nächsten Welle. Ein Mercator in Inferno-Form (Wucherer) darf das auch, bis zur Hälfte seiner Max-LP.</p>
+      <p class="small">Spezialisten sehen nur ihre Seite: Der Sanguinarius bekommt keine Sanctum-Waren, Custos Animarum keine Inferno-Waren.</p>
+    </div>
+  </div>
+</section>
+
+<section id="vacui">
+  <h2>Die Hohlen <span class="la">Vacui</span></h2>
+  <p class="lead">Gefallene Schleimhüllen des Nihil. Die Werte gelten für ein Solo-Spiel. Leben und Schaden wachsen mit jeder Welle, Bosse und Eliten bekommen in Koop-Runden zusätzlich mehr Leben pro Spieler.</p>
+  <div class="chips" id="echips"></div>
+  <div class="grid" id="enemies"></div>
+  <h3>Trupps</h3>
+  <p class="small muted">Vacui kommen gemeinsam aus einem Leerriss. Ab der genannten Welle kann ein Trupp auftauchen.</p>
+  <div class="tbl box"><table id="squadTbl"></table></div>
+</section>
+
+<section id="wellen">
+  <h2>Wellen <span class="la">Undae</span></h2>
+  <p class="lead">20 Wellen bis zum Sieg. Alle fünf Wellen kommt ein Boss, dazwischen würfelt das Spiel Horden und Eliten aus. Wer Nihil Rex in Welle 20 besiegt, kann danach endlos weiterspielen.</p>
+  <div class="waves" id="waves"></div>
+  <div class="cols" style="margin-top:14px">
+    <div class="box entry" data-s="horde welle"><b style="font:400 18px var(--display)">Horde</b><p class="small">Scharen schwacher Vacui. Sie lassen 35 % weniger Obolus fallen. Eine Horde kommt sicher in einer der Wellen 6 bis 9, dazu mit 40 % Chance in Welle 11/12 und 14/15.</p></div>
+    <div class="box entry" data-s="elite welle colossus mater turbo"><b style="font:400 18px var(--display)">Elite</b><p class="small">Ein Mini-Boss (Colossus, Mater oder Turbo, jede Elite nur einmal pro Runde). Mit 60 % Chance in Welle 11/12 und 14/15, sicher in Welle 17 oder 18. Belohnung: ein Reliquienschrein für jeden.</p></div>
+    <div class="box entry" data-s="boss welle os vacui nihil rex endlos"><b style="font:400 18px var(--display)">Boss und Endlos</b><p class="small">Wellen 5, 10 und 15: Os Vacui mit dreifachem Leben. Welle 20: Nihil Rex mit fünffachem Leben, ab drei Spielern sogar zweimal. Im Endlos-Modus kommt alle 10 Wellen ein Boss und alle 3 Wellen eine Horde oder Elite.</p></div>
+  </div>
+</section>
+
+<section id="koop">
+  <h2>Gemeinsam spielen <span class="la">Fraternitas</span></h2>
+  <p class="lead">Bis zu <span id="maxP"></span> Blobs spielen zusammen. Einer erstellt die Runde, die anderen treten mit einem vierstelligen Raumcode bei.</p>
+  <div class="cols">
+    <div class="box entry" data-s="online koop raumcode beitreten host">
+      <h3 style="margin-top:0">Online</h3>
+      <ol class="small" style="padding-left:18px;margin:0">
+        <li>Spiel öffnen, Namen eingeben, Verbindung „Online (Peer-to-Peer)“.</li>
+        <li>„Neue Runde erstellen“. In der Lobby steht der Raumcode, z. B. <b>KXRT</b>.</li>
+        <li>Code an die anderen schicken. Sie geben ihn ein und klicken „Beitreten“.</li>
+        <li>Alle wählen Orden und Startwaffe, der Host klickt „Spiel starten“.</li>
+      </ol>
+      <p class="small muted" style="margin-top:8px">Der Host rechnet das Spiel. Wechselt er kurz das Fenster, läuft es trotzdem weiter.</p>
+    </div>
+    <div class="box entry" data-s="lokal solo tabs bot testmodus">
+      <h3 style="margin-top:0">Solo, Bots und Testmodus</h3>
+      <ul class="plain small">
+        <li><b>Lokal / Solo</b> braucht kein Internet. Mehrere Browser-Tabs können sich auch so verbinden.</li>
+        <li><b>+ Bot</b> füllt freie Plätze mit computergesteuerten Blobs, die selbst einkaufen.</li>
+        <li><b>Testmodus</b>: Jeder startet mit 400 Obolus, um Verwandlungen schnell auszuprobieren.</li>
+      </ul>
+    </div>
+    <div class="box entry" data-s="obolus teilen geteilt koop">
+      <h3 style="margin-top:0">Obolus teilen</h3>
+      <p class="small">Standardmäßig an: Jeder bekommt jeden eingesammelten Obolus. Damit es fair bleibt, ist der Wert pro Stück an die Spielerzahl angepasst, pro Kopf kommt etwa so viel herein wie solo.</p>
+      <p class="small">Team-Effekte von Reliquien wirken auf Mitspieler „in der Nähe“, also innerhalb von etwa <span id="near"></span> Punkten (die Arena ist 1800 × 1200 groß).</p>
+    </div>
+  </div>
+</section>
+
+<section id="glossar">
+  <h2>Glossar <span class="la">Verba</span></h2>
+  <div class="grid sm" id="gloss"></div>
+</section>
+<p class="empty" id="noHits">Nichts gefunden. Versuch es mit einem anderen Wort.</p>
+</main>
+<footer>Blob-Brigade ist ein eigenes Spiel von Fabian. Alle Werte in diesem Codex stammen direkt aus der Spieldatei.<br><a href="../">Zum Spiel</a> · <a href="https://github.com/furbo-II/Brotato-Clone">Quellcode auf GitHub</a></footer>
+<div class="toast" id="toast">Link kopiert</div>
+
+<script src="data.js"></script>
+<script>
+(() => {
+const W = window.WIKI, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = (v, d = 0) => Number(v).toLocaleString('de-DE', {maximumFractionDigits:d, minimumFractionDigits:0});
+const pc = v => num(v*100, 1) + ' %';
+const ic = id => W.icons[id] || '';
+const PN = {s:'Sanctum', a:'Aequilibrium', i:'Inferno'};
+const tier = t => `<span class="tier" style="background:${W.tierCol[t-1]}">${W.tierN[t-1]}</span>`;
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const clsN = Object.fromEntries(W.classes.map(c => [c.k, c.n]));
+
+$('#meta').textContent = `${W.orders.length} Orden · ${W.weapons.length} Waffen · ${W.items.length} Reliquien · ${W.enemies.length + 1} Vacui · Stand der Werte: ${new Date(W.meta.built).toLocaleDateString('de-DE')}`;
+$('#baseHp').textContent = W.player.hp;
+$('#baseCrit').textContent = pc(W.player.crit);
+$('#maxP').textContent = W.maxP;
+$('#near').textContent = W.near;
+$('#jumpTxt').innerHTML = `Mit der <kbd>Leertaste</kbd> springt dein Blob ${num(W.jump.dur, 2)} s lang durch die Luft. In der Zeit trifft ihn nichts, weder Vacui noch Geschosse, und er ist ${num((W.jump.spd - 1)*100)} % schneller. Bei der Landung platscht er: Schaden und Rückstoß im Umkreis von ${W.jump.r}, der mit Welle und Schadensbonus wächst. Danach braucht der Hüpfer ${num(W.jump.cd, 1)} s zum Aufladen.`;
+
+/* Orden */
+$('#orders').innerHTML = W.orders.map(o => `<div class="card ${o.side < 0 ? 'pi' : o.side > 0 ? 'ps' : 'pn'} entry" id="orden-${o.k}" data-s="${esc(o.n + ' ' + o.de + ' ' + o.d + ' ' + (o.s || '') + ' ' + (o.i || '') + ' ' + (o.fsN || '') + ' ' + (o.fiN || ''))}">
+  <div class="hd"><img class="ic" src="${ic(o.ic)}" alt=""><div><h4>${esc(o.n)}${o.side < 0 ? ' <span class="tag i">nur Inferno</span>' : o.side > 0 ? ' <span class="tag s">nur Sanctum</span>' : ''}</h4><div class="de">${esc(o.de)} · ${o.base.hp} LP · Tempo ${o.base.speed}${o.base.jumps > 1 ? ' · ' + o.base.jumps + ' Hüpfer' : ''}</div></div></div>
+  <p>${esc(o.d)}</p>
+  ${o.s ? `<div class="team"><b class="fs">Sanctum · ${esc(o.fsN)}:</b> ${esc(o.s)}</div>` : ''}
+  ${o.i ? `<div class="team"><b class="fi">Inferno · ${esc(o.fiN)}:</b> ${esc(o.i)}</div>` : ''}</div>`).join('');
+
+/* Waffen */
+const wstat = w => {
+  const bits = [];
+  if (w.range) bits.push(['Reichweite', w.range]);
+  if (w.kb) bits.push(['Rückstoß', w.kb]);
+  if (w.mag) bits.push(['Magazin', w.mag + ' Schuss, ' + num(w.reload, 1) + ' s nachladen']);
+  if (w.pellets) bits.push(['Kugeln', w.pellets]);
+  if (w.aoeR) bits.push(['Flächenradius', w.aoeR]);
+  if (w.pierce) bits.push(['Durchschlag', w.pierce]);
+  if (w.charge) bits.push(['Aufladen', num(w.charge, 2) + ' s']);
+  if (w.hits) bits.push(['Treffer pro Wurf', w.hits]);
+  return bits.map(([a, b]) => `<span class="tag">${a}: ${b}</span>`).join('');
+};
+$('#weapons').innerHTML = W.weapons.map(w => `<div class="card p${w.path} entry" id="waffe-${w.k}" data-cls="${w.cls}" data-path="${w.path}" data-s="${esc(w.n + ' ' + w.de + ' ' + w.d + ' ' + clsN[w.cls] + ' ' + PN[w.path])}">
+  <div class="hd"><img class="ic" src="${ic(w.ic)}" alt=""><div style="flex:1;min-width:0"><h4>${esc(w.n)}</h4><div class="de">${esc(w.de)}</div></div></div>
+  <div class="tags"><span class="tag ${w.path}">${w.spec ? PN[w.path] + ' · Spezialwaffe' : 'Aequilibrium'}</span><span class="tag">${clsN[w.cls]}</span></div>
+  <p>${esc(w.d)}</p>
+  <div class="tags">${wstat(w)}</div>
+  <div class="tbl"><table><tr><th>Stufe</th><th>Schaden</th><th>Angriffe/s</th><th>Preis W1</th><th>Preis W10</th></tr>
+  ${w.tiers.map(t => `<tr><td>${tier(t.t)}</td><td>${num(t.dmg, 1)}${w.pellets ? ' ×' + w.pellets : ''}</td><td>${w.k === 'turret' ? '–' : num(1/t.cd, 2)}</td><td>◉ ${t.price1}</td><td>◉ ${t.price10}</td></tr>`).join('')}</table></div>
+  </div>`).join('');
+const WF = [['all', 'Alle'], ...W.classes.map(c => [c.k, c.n]), ['spec', 'Spezialwaffen']];
+$('#wchips').innerHTML = WF.map(([k, n], i) => `<button class="chip${i ? '' : ' on'}" data-k="${k}">${n}</button>`).join('');
+$('#wchips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; $$('#wchips .chip').forEach(x => x.classList.toggle('on', x === b));
+  const k = b.dataset.k; $$('#weapons .card').forEach(c => c.dataset.f = (k === 'all' || c.dataset.cls === k || (k === 'spec' && c.dataset.path !== 'a')) ? '' : 'x'); applyFilter(); };
+$('#classes').innerHTML = W.classes.map(c => `<div class="card pn entry" data-s="${esc(c.n + ' ' + c.b + ' set bonus klasse')}"><h4>${esc(c.n)}</h4><p>${esc(c.b)}</p>
+  <div class="tags">${c.w.map(k => { const w = W.weapons.find(x => x.k === k); return `<a class="tag" href="#waffe-${k}" style="text-decoration:none;display:inline-flex;gap:4px;align-items:center"><img src="${ic(w.ic)}" alt="" style="width:18px;height:18px">${esc(w.n)}</a>`; }).join('')}</div></div>`).join('');
+$('#tierBox').innerHTML = `<p class="small">Waffen gibt es in vier Stufen. Zwei gleiche Waffen gleicher Stufe lassen sich im Reliquiarium zu einer Waffe der nächsten Stufe verschmelzen. Sind alle sechs Plätze voll, verschmilzt eine gekaufte Waffe automatisch mit ihrem Zwilling. Jede Stufe feuert außerdem 8 % schneller.</p>
+  <div class="tbl"><table><tr><th>Stufe</th>${[1,2,3,4].map(t => `<th>${tier(t)}</th>`).join('')}</tr>
+  <tr><td>Waffenschaden</td>${W.tierMul.map(m => `<td>×${num(m, 2)}</td>`).join('')}</tr>
+  <tr><td>Waffenpreis</td>${W.tierPrice.map(m => `<td>×${num(m, 1)}</td>`).join('')}</tr>
+  <tr><td>Reliquien-Wirkung</td>${W.itemTierMul.map(m => `<td>×${num(m, 1)}</td>`).join('')}</tr>
+  <tr><td>Reliquien-Preis</td>${W.itemTierPrice.map(m => `<td>×${num(m, 1)}</td>`).join('')}</tr></table></div>`;
+
+/* Reliquien */
+let curT = 1;
+const drawItems = () => {
+  $('#items').innerHTML = W.items.map(it => { const T = it.tiers[curT - 1];
+    return `<div class="card p${it.path} entry" id="reliquie-${it.k}" data-path="${it.path}" data-s="${esc(it.n + ' ' + it.de + ' ' + T.d + ' ' + (T.team || '') + ' ' + PN[it.path])}" data-f="${$('#ichips .on').dataset.k === 'all' || $('#ichips .on').dataset.k === it.path ? '' : 'x'}">
+    <div class="hd"><img class="ic" src="${ic(it.ic)}" alt=""><div style="flex:1;min-width:0"><h4>${esc(it.n)} ${tier(curT)}</h4><div class="de">${esc(it.de)}</div></div></div>
+    <div class="tags"><span class="tag ${it.path}">${PN[it.path]}${T.lib ? ' · Waage ' + (T.lib > 0 ? '+' : '−') + Math.abs(T.lib) : ''}</span><span class="tag">◉ ${T.price1} in Welle 1</span><span class="tag">◉ ${T.price10} in Welle 10</span></div>
+    <p>${esc(T.d)}</p>${T.team ? `<div class="team"><b>Nebenbei fürs Team:</b> ${esc(T.team)}</div>` : ''}</div>`; }).join('');
+  applyFilter();
+};
+$('#ichips').innerHTML = [['all', 'Alle'], ['s', 'Sanctum'], ['a', 'Aequilibrium'], ['i', 'Inferno']].map(([k, n], i) => `<button class="chip ${k}${i ? '' : ' on'}" data-k="${k}">${n}</button>`).join('');
+$('#itier').innerHTML = '<span class="small muted" style="align-self:center;margin-right:4px">Werte für Stufe</span>' + [1,2,3,4].map(t => `<button class="chip${t === 1 ? ' on' : ''}" data-t="${t}">${W.tierN[t-1]}</button>`).join('');
+$('#ichips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; $$('#ichips .chip').forEach(x => x.classList.toggle('on', x === b)); drawItems(); };
+$('#itier').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; $$('#itier .chip').forEach(x => x.classList.toggle('on', x === b)); curT = +b.dataset.t; drawItems(); };
+
+/* Libra */
+$('#libraBar').innerHTML = [[-100, 'Daemon', 'b'], [-50, 'Vorstufe', ''], [-25, 'Blutsense', 'b'], [0, 'Aequilibrium', ''], [25, 'Sonnenlanze', 'b'], [50, 'Vorstufe', ''], [100, 'Seraph', 'b']]
+  .map(([v, n, b]) => `<i class="mk" style="left:calc(${(v + 100)/2}% - 1px)"></i><span class="lb ${b}" style="left:${Math.min(96, Math.max(4, (v + 100)/2))}%">${v > 0 ? '+' : ''}${v} ${n}</span>`).join('');
+$('#libTbl').innerHTML = `<tr><th>Stufe</th>${[1,2,3,4].map(t => `<th>${tier(t)}</th>`).join('')}</tr><tr><td>Waage</td>${W.libStep.map(v => `<td>±${v}</td>`).join('')}</tr>`;
+$('#formTbl').innerHTML = '<tr><th>Orden</th><th style="text-align:left">Seraph (Sanctum)</th><th style="text-align:left">Daemon (Inferno)</th></tr>' + W.orders.map(o =>
+  `<tr><td><b>${esc(o.n)}</b></td><td style="text-align:left;white-space:normal">${o.s ? `<b class="fs">${esc(o.fsN)}</b><br><span class="small">${esc(o.s)}</span>` : '<span class="muted small">nicht möglich</span>'}</td><td style="text-align:left;white-space:normal">${o.i ? `<b class="fi">${esc(o.fiN)}</b><br><span class="small">${esc(o.i)}</span>` : '<span class="muted small">nicht möglich</span>'}</td></tr>`).join('');
+
+/* Gradus */
+$('#upgrades').innerHTML = W.upgrades.map(u => `<div class="card pn entry" data-s="${esc(u.n + ' ' + u.d)}"><h4>${esc(u.n)}</h4><p>${esc(u.d)}</p></div>`).join('');
+$('#xpTbl').innerHTML = '<tr><th>Gradus</th>' + W.xpNeed.slice(0, 12).map((_, l) => `<th>${l} → ${l + 1}</th>`).join('') + '</tr><tr><td>Obolus</td>' + W.xpNeed.slice(0, 12).map(v => `<td>${v}</td>`).join('') + '</tr>';
+
+/* Reliquiarium */
+$('#rerollTbl').innerHTML = '<tr><th>Welle</th>' + W.reroll.map(r => `<th>${r.w}</th>`).join('') + '</tr><tr><td>1. Wurf</td>' + W.reroll.map(r => `<td>◉ ${r.c}</td>`).join('') + '</tr>';
+{ const ex = W.weapons.find(w => w.k === 'sword'), it = W.items.find(i => i.k === 'gelum');
+  $('#priceTbl').innerHTML = `<tr><th>Beispiel</th><th>W1</th><th>W10</th></tr><tr><td>${esc(ex.n)} ${tier(1)}</td><td>◉ ${ex.tiers[0].price1}</td><td>◉ ${ex.tiers[0].price10}</td></tr><tr><td>${esc(ex.n)} ${tier(3)}</td><td>◉ ${ex.tiers[2].price1}</td><td>◉ ${ex.tiers[2].price10}</td></tr><tr><td>${esc(it.n)} ${tier(1)}</td><td>◉ ${it.tiers[0].price1}</td><td>◉ ${it.tiers[0].price10}</td></tr>`; }
+
+/* Vacui */
+const kind = e => e.ty === 3 ? 'boss' : e.elite ? 'elite' : 'normal';
+const ens = W.enemies.slice().sort((a, b) => (kind(a) === kind(b) ? (a.first ?? 99) - (b.first ?? 99) : ['normal', 'elite', 'boss'].indexOf(kind(a)) - ['normal', 'elite', 'boss'].indexOf(kind(b))));
+const enemyCard = (e, extra) => {
+  const k = kind(e), mul = k === 'boss' ? 3 : 1;
+  const where = k === 'boss' ? 'Wellen 5, 10, 15' : k === 'elite' ? 'Elite-Wellen' : e.ty === 9 ? 'aus Fissoren und Horden' : e.loot ? 'ab Welle 3, flieht' : e.first ? 'ab Welle ' + e.first : '';
+  const vals = k === 'boss' ? e.vals.filter(v => [5, 10, 15].includes(v.w)) : e.vals;
+  return `<div class="card pn enemy entry" id="vacuus-${e.id}" data-k="${k}" data-s="${esc(e.n + ' ' + e.de + ' ' + e.role + ' ' + e.d + ' ' + e.look + ' gegner vacui')}">
+  <div class="hd"><img class="pt" src="img/v-${e.id}.png" alt=""><div style="flex:1;min-width:0"><h4>${esc(e.n)}${k === 'elite' ? ' <span class="badge el">Elite</span>' : k === 'boss' ? ' <span class="badge bo">Boss</span>' : ''}</h4>
+  <div class="de">${esc(e.de)}${e.role ? ' · ' + esc(e.role) : ''}</div><div class="de">${where}</div></div></div>
+  <p>${esc(e.d ? e.d.charAt(0).toUpperCase() + e.d.slice(1) + '.' : e.look)}</p>
+  ${e.d && e.look && norm(e.look).split(' ').slice(0, 3).join(' ') !== norm(e.d).split(' ').slice(0, 3).join(' ') ? `<p class="small muted">${esc(e.look)}</p>` : ''}
+  <div class="tags"><span class="tag">Tempo ${e.sp}</span>${e.armor ? `<span class="tag">Panzer: nimmt weniger Schaden</span>` : ''}${e.noKb ? '<span class="tag">kein Rückstoß</span>' : ''}${e.xp ? `<span class="tag">◉ ${e.xp} Obolus</span>` : ''}</div>
+  <div class="tbl"><table><tr><th>Welle</th>${vals.map(v => `<th>${v.w}</th>`).join('')}</tr>
+  <tr><td>Leben</td>${vals.map(v => `<td>${num(v.hp*mul)}</td>`).join('')}</tr><tr><td>Schaden</td>${vals.map(v => `<td>${num(v.dmg, 1)}</td>`).join('')}</tr></table></div>${extra || ''}</div>`; };
+let eh = ens.map(e => enemyCard(e)).join('');
+{ const os = W.enemies.find(e => e.ty === 3), v20 = os.vals.find(v => v.w === 20);
+  if (W.rex) eh += `<div class="card pi enemy entry" id="vacuus-rex" data-k="boss" data-s="${esc(W.rex.n + ' ' + W.rex.de + ' endboss boss nihil')}">
+  <div class="hd"><img class="pt" src="img/v-rex.png" alt=""><div style="flex:1"><h4>${esc(W.rex.n)} <span class="badge bo">Endboss</span></h4><div class="de">${esc(W.rex.de)} · Welle 20</div></div></div>
+  <p>${esc(W.rex.look)} Kämpft wie Os Vacui, hat aber fünffaches Leben. Ab drei Spielern erscheinen zwei Könige. Die Welle endet erst, wenn er geplatzt ist.</p>
+  <div class="tbl"><table><tr><th></th><th>Welle 20</th></tr><tr><td>Leben (solo)</td><td>${num(v20.hp*5)}</td></tr><tr><td>Schaden</td><td>${num(v20.dmg, 1)}</td></tr></table></div></div>`; }
+$('#enemies').innerHTML = eh;
+$('#echips').innerHTML = [['all', 'Alle'], ['normal', 'Gewöhnlich'], ['elite', 'Eliten'], ['boss', 'Bosse']].map(([k, n], i) => `<button class="chip${i ? '' : ' on'}" data-k="${k}">${n}</button>`).join('');
+$('#echips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; $$('#echips .chip').forEach(x => x.classList.toggle('on', x === b));
+  $$('#enemies .card').forEach(c => c.dataset.f = b.dataset.k === 'all' || c.dataset.k === b.dataset.k ? '' : 'x'); applyFilter(); };
+$('#squadTbl').innerHTML = '<tr><th>Trupp</th><th>ab Welle</th><th style="text-align:left">Zusammensetzung</th></tr>' + W.squads.slice().sort((a, b) => a.f - b.f).map(q =>
+  `<tr class="entry" data-s="${esc(q.n + ' ' + q.u.map(u => u.n).join(' '))}"><td>${esc(q.n)}</td><td>${q.f}</td><td style="text-align:left;white-space:normal">${q.u.map(u => `<a href="#vacuus-${u.id}">${esc(u.n)}</a> ${u.a === u.b ? u.a : u.a + '–' + u.b}`).join(' · ')}</td></tr>`).join('');
+
+/* Wellen */
+const firstBy = {}; for (const e of W.enemies) if (e.first && !e.elite && e.ty !== 3) (firstBy[e.first] = firstBy[e.first] || []).push(e.n);
+const sp = w => w === 20 ? ['final', 'NIHIL REX'] : w % 5 === 0 ? ['boss', 'BOSS'] : [6, 7, 8, 9].includes(w) ? ['maybe', 'Horde?'] : [11, 12, 14, 15].includes(w) ? ['maybe', 'Horde/Elite?'] : [17, 18].includes(w) ? ['maybe', 'Elite?'] : ['', ''];
+$('#waves').innerHTML = W.waves.map(({w, dur}) => { const [c, x] = sp(w);
+  return `<div class="wv ${c}"><div class="n">${w}</div><div class="t">${dur > 999 ? 'bis zum Sieg' : dur + ' s'}</div>${firstBy[w] ? `<div class="new">neu: ${firstBy[w].join(', ')}</div>` : ''}${x ? `<div class="x">${x}</div>` : ''}</div>`; }).join('');
+
+/* Glossar */
+const G = [['Terra Media', 'Die Welt zwischen Himmel und Hölle, eure Arena.'], ['Coelum', 'Der Himmel. Seine Kraft fließt durch das Sanctum.'], ['Abyssus', 'Die Hölle. Ihre Kraft fließt durch das Inferno.'],
+  ['Nihil', 'Das Nichts, der gemeinsame Feind. Es höhlt alles aus, was es berührt.'], ['Vacui', 'Die Hohlen: gefallene Schleimhüllen im Dienst des Nihil. Einzahl Vacuus.'],
+  ['Sanctum', 'Der Pfad der Ordnung: Panzerung, Heilung, Reichweite, Kontrolle.'], ['Inferno', 'Der Pfad des Chaos: Krits, Glück, Lebensraub, Kettenreaktionen.'], ['Aequilibrium', 'Die Mitte: solide Werte ohne Seite und ohne Team-Effekt.'],
+  ['Libra', 'Die Waage von −100 (Inferno) bis +100 (Sanctum).'], ['Seraph / Daemon', 'Die volle Verwandlung bei Libra ±100.'], ['Obolus', 'Die Währung. Zählt zugleich als Erfahrung.'],
+  ['Reliquiarium', 'Der Laden zwischen den Wellen.'], ['Reliquiae', 'Reliquien: Gegenstände, die deinen Blob verstärken.'], ['Arma', 'Waffen. Höchstens sechs gleichzeitig.'],
+  ['Gradus', 'Stufenaufstieg. Jeder bringt eine Verbesserung nach Wahl.'], ['Unda', 'Welle. Insgesamt 20 bis zum Sieg.'], ['Ordo', 'Der Schleimorden deines Blobs.'], ['Victoria', 'Der Sieg über Nihil Rex.']];
+$('#gloss').innerHTML = G.map(([a, b]) => `<div class="card pn entry" data-s="${esc(a + ' ' + b)}"><h4>${a}</h4><p>${b}</p></div>`).join('');
+
+/* Suche und Filter */
+let q = '';
+function applyFilter(){
+  const terms = norm(q).split(/\s+/).filter(Boolean);
+  let any = false;
+  for (const el of $$('.entry')) {
+    const hit = !terms.length || terms.every(t => norm(el.dataset.s + ' ' + el.textContent).includes(t));
+    const show = hit && el.dataset.f !== 'x'; el.classList.toggle('hidden', !show);
+  }
+  for (const s of $$('main section')) {
+    const has = !terms.length || s.querySelectorAll('.entry:not(.hidden)').length > 0;
+    s.classList.toggle('hidden', !has); if (has) any = true;
+  }
+  $('#noHits').style.display = any ? 'none' : 'block';
+}
+$('#q').addEventListener('input', e => { q = e.target.value; applyFilter(); });
+drawItems();
+
+/* Navigation markieren */
+const secs = $$('main section'), links = $$('#nav a');
+const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }, {rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s => io.observe(s));
+
+/* Teilen */
+$('#share').onclick = async () => {
+  const url = location.href.split('#')[0] + (location.hash || '');
+  try { if (navigator.share) { await navigator.share({title:'Codex der Blob-Brigade', url}); return; } } catch (e) { return; }
+  try { await navigator.clipboard.writeText(url); const t = $('#toast'); t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1600); } catch (e) { prompt('Link kopieren:', url); }
+};
+if (location.hash) setTimeout(() => { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }, 50);
+})();
+</script>
+</body>
+</html>
