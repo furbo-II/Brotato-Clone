@@ -128,7 +128,7 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13px;text-align:center}
 </header>
 <nav class="top"><div class="wrap">
   <div class="links" id="nav">
-    <a href="#grundlagen">Grundlagen</a><a href="#orden">Orden</a><a href="#waffen">Waffen</a><a href="#reliquien">Reliquien</a><a href="#libra">Libra</a><a href="#gradus">Gradus</a><a href="#reliquiarium">Reliquiarium</a><a href="#vacui">Vacui</a><a href="#wellen">Wellen</a><a href="#koop">Koop</a><a href="#glossar">Glossar</a>
+    <a href="#grundlagen">Grundlagen</a><a href="#orden">Orden</a><a href="#waffen">Waffen</a><a href="#reliquien">Reliquien</a><a href="#builds">Builds</a><a href="#libra">Libra</a><a href="#gradus">Gradus</a><a href="#reliquiarium">Reliquiarium</a><a href="#vacui">Vacui</a><a href="#wellen">Wellen</a><a href="#koop">Koop</a><a href="#glossar">Glossar</a>
   </div>
   <input id="q" type="search" placeholder="Suchen … z. B. Krit, Gladius" aria-label="Wiki durchsuchen">
 </div></nav>
@@ -183,7 +183,7 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13px;text-align:center}
   <div class="chips" id="wchips"></div>
   <div class="grid" id="weapons"></div>
   <h3>Waffenklassen und Set-Bonus</h3>
-  <p class="small muted">Ab zwei Waffen derselben Klasse gibt es einen Bonus, der mit jeder weiteren Waffe eine Stufe steigt (bis Stufe 5). Er gilt für die Waffen dieser Klasse.</p>
+  <p class="small muted">Ab zwei Waffen derselben Klasse gibt es einen Bonus, der mit jeder weiteren Waffe eine Stufe steigt (bis Stufe 5). Er gilt für die Waffen dieser Klasse. Ab vier Waffen einer Klasse (Legio: ab drei) kommt die <b>Meisterschaft</b> dazu.</p>
   <div class="grid sm" id="classes"></div>
   <h3>Stufen und Verschmelzen</h3>
   <div class="box entry" data-s="stufe verschmelzen tier merge" id="tierBox"></div>
@@ -192,9 +192,16 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13px;text-align:center}
 <section id="reliquien">
   <h2>Reliquien <span class="la">Reliquiae</span></h2>
   <p class="lead">Gegenstände stärken vor allem deinen eigenen Blob. Sanctum- und Inferno-Reliquien haben nebenbei einen Effekt fürs Team und verschieben die Waage. Aequilibrium-Reliquien haben keinen Team-Effekt und lassen die Waage in Ruhe.</p>
+  <p class="small">Jede Reliquie hat eine feste <b>Seltenheit</b> (I gewöhnlich, II selten, III kostbar). Seltenere Reliquien erscheinen erst in späteren Wellen, mit Glück öfter. Mehrere Kopien stapeln sich. Fast jede Reliquie hat einen <b>Nachteil</b>: Sie gehört in einen passenden Build, nicht in jeden. <b>Signatur-Reliquien</b> gibt es nur für ihren Orden, einmal pro Run, ab Welle 3.</p>
   <div class="chips" id="ichips"></div>
-  <div class="chips" id="itier"></div>
   <div class="grid" id="items"></div>
+</section>
+
+<section id="builds">
+  <h2>Empfohlene Builds <span class="la">Regulae</span></h2>
+  <p class="lead">Auf Bellum Sacrum und vor allem auf Apocalypsis reicht blindes Kaufen nicht. Diese Builds haben sich in der Simulation bewährt: Startwaffe, Waffen, Kern-Reliquien und die Attribute, die du beim Gradus zuerst nimmst.</p>
+  <div class="tbl"><table id="buildTbl"></table></div>
+  <p class="small muted">Faustregeln: Bleib bei einer Waffenklasse, bis die Meisterschaft (4 Waffen) steht. Kauf die Signatur-Reliquie deines Ordens, sobald sie auftaucht. Allround-Reliquien wie Gelum Durum oder Pulsus Machinae sind klein und kosten etwas, die Kern-Reliquien deines Builds sind wichtiger.</p>
 </section>
 
 <section id="libra">
@@ -323,9 +330,9 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13px;text-align:center}
       <h3 style="margin-top:0">Schwierigkeit</h3>
       <p class="small">Der Host wählt sie in der Lobby:</p>
       <ul class="plain small">
-        <li><b>Peregrinatio</b>: Vacui haben 30 % weniger Leben und Schaden. Zum Kennenlernen.</li>
-        <li><b>Bellum Sacrum</b>: der Standard, so ist das Spiel gedacht.</li>
-        <li><b>Apocalypsis</b>: +40 % Leben und Schaden, jeder Blob kann pro Welle nur einmal wiederbelebt werden.</li>
+        <li><b>Peregrinatio</b>: Vacui haben 35 % weniger Leben und Schaden, bis Welle 20 noch 20 % weniger. Zum Kennenlernen, auch ohne Plan gut zu schaffen.</li>
+        <li><b>Bellum Sacrum</b>: der Standard. Anfangs 15 % leichter, bis Welle 20 dann 15 % härter. Ohne Build fällt man hier zurück.</li>
+        <li><b>Apocalypsis</b>: Vacui wachsen bis Welle 20 auf +60 % Leben und Schaden, jeder Blob kann pro Welle nur einmal wiederbelebt werden. Nur mit Build, gutem Ausweichen und etwas Glück.</li>
       </ul>
       <p class="small muted" style="margin-top:8px">Mehr Blobs heißt mehr Gegner: Pro weiterem Spieler kommen mehr Trupps und jeder Vacuus hat +25 % Leben.</p>
     </div>
@@ -398,29 +405,48 @@ const WF = [['all', 'Alle'], ...W.classes.map(c => [c.k, c.n]), ['spec', 'Spezia
 $('#wchips').innerHTML = WF.map(([k, n], i) => `<button class="chip${i ? '' : ' on'}" data-k="${k}">${n}</button>`).join('');
 $('#wchips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; $$('#wchips .chip').forEach(x => x.classList.toggle('on', x === b));
   const k = b.dataset.k; $$('#weapons .card').forEach(c => c.dataset.f = (k === 'all' || c.dataset.cls === k || (k === 'spec' && c.dataset.path !== 'a')) ? '' : 'x'); applyFilter(); };
-$('#classes').innerHTML = W.classes.map(c => `<div class="card pn entry" data-s="${esc(c.n + ' ' + c.b + ' set bonus klasse')}"><h4>${esc(c.n)}</h4><p>${esc(c.b)}</p>
+$('#classes').innerHTML = W.classes.map(c => `<div class="card pn entry" data-s="${esc(c.n + ' ' + c.b + ' ' + (c.mb || '') + ' set bonus klasse meisterschaft')}"><h4>${esc(c.n)}</h4><p>${esc(c.b)}</p>${c.mb ? `<p class="small"><b>Meisterschaft:</b> ${esc(c.mb)}</p>` : ''}
   <div class="tags">${c.w.map(k => { const w = W.weapons.find(x => x.k === k); return `<a class="tag" href="#waffe-${k}" style="text-decoration:none;display:inline-flex;gap:4px;align-items:center"><img src="${ic(w.ic)}" alt="" style="width:18px;height:18px">${esc(w.n)}</a>`; }).join('')}</div></div>`).join('');
 $('#tierBox').innerHTML = `<p class="small">Waffen gibt es in vier Stufen. Zwei gleiche Waffen gleicher Stufe lassen sich im Reliquiarium zu einer Waffe der nächsten Stufe verschmelzen. Sind alle sechs Plätze voll, verschmilzt eine gekaufte Waffe automatisch mit ihrem Zwilling. Jede Stufe feuert außerdem 8 % schneller.</p>
   <div class="tbl"><table><tr><th>Stufe</th>${[1,2,3,4].map(t => `<th>${tier(t)}</th>`).join('')}</tr>
   <tr><td>Waffenschaden</td>${W.tierMul.map(m => `<td>×${num(m, 2)}</td>`).join('')}</tr>
   <tr><td>Waffenpreis</td>${W.tierPrice.map(m => `<td>×${num(m, 1)}</td>`).join('')}</tr>
-  <tr><td>Reliquien-Wirkung</td>${W.itemTierMul.map(m => `<td>×${num(m, 1)}</td>`).join('')}</tr>
-  <tr><td>Reliquien-Preis</td>${W.itemTierPrice.map(m => `<td>×${num(m, 1)}</td>`).join('')}</tr></table></div>`;
+</table></div>`;
 
-/* Reliquien */
-let curT = 1;
+/* Reliquien: feste Seltenheit (v6) */
+const ordName = k => (W.orders.find(o => o.k === k) || {}).n || k;
 const drawItems = () => {
-  $('#items').innerHTML = W.items.map(it => { const T = it.tiers[curT - 1];
-    return `<div class="card p${it.path} entry" id="reliquie-${it.k}" data-path="${it.path}" data-s="${esc(it.n + ' ' + it.de + ' ' + T.d + ' ' + (T.team || '') + ' ' + PN[it.path])}" data-f="${$('#ichips .on').dataset.k === 'all' || $('#ichips .on').dataset.k === it.path ? '' : 'x'}">
-    <div class="hd"><img class="ic" src="${ic(it.ic)}" alt=""><div style="flex:1;min-width:0"><h4>${esc(it.n)} ${tier(curT)}</h4><div class="de">${esc(it.de)}</div></div></div>
-    <div class="tags"><span class="tag ${it.path}">${PN[it.path]}${T.lib ? ' · Waage ' + (T.lib > 0 ? '+' : '−') + Math.abs(T.lib) : ''}</span><span class="tag">◉ ${T.price1} in Welle 1</span><span class="tag">◉ ${T.price10} in Welle 10</span></div>
-    <p>${esc(T.d)}</p>${T.team ? `<div class="team"><b>Nebenbei fürs Team:</b> ${esc(T.team)}</div>` : ''}</div>`; }).join('');
+  const f = $('#ichips .on').dataset.k;
+  $('#items').innerHTML = W.items.slice().sort((a, b) => (!!a.ord - !!b.ord) || a.r - b.r).map(it => {
+    const show = f === 'all' || (f === it.path && !it.ord) || (f === 'sig' && it.ord) || (f === 'r' + it.r && !it.ord);
+    return `<div class="card p${it.path} entry" id="reliquie-${it.k}" data-path="${it.path}" data-s="${esc(it.n + ' ' + it.de + ' ' + it.d + ' ' + (it.team || '') + ' ' + PN[it.path] + ' ' + it.rn + (it.ord ? ' signatur ' + ordName(it.ord) : ''))}" data-f="${show ? '' : 'x'}">
+    <div class="hd"><img class="ic" src="${ic(it.ic)}" alt=""><div style="flex:1;min-width:0"><h4>${esc(it.n)} ${tier(it.r)}</h4><div class="de">${esc(it.de)}</div></div></div>
+    <div class="tags">${it.ord ? `<span class="tag">Signatur ${esc(ordName(it.ord))}</span>` : `<span class="tag ${it.path}">${PN[it.path]}${it.lib ? ' · Waage ' + (it.lib > 0 ? '+' : '−') + Math.abs(it.lib) : ''}</span>`}<span class="tag">${esc(it.rn)}</span><span class="tag">◉ ${it.price1} in Welle 1</span><span class="tag">◉ ${it.price10} in Welle 10</span></div>
+    <p>${esc(it.d)}</p>${it.team ? `<div class="team"><b>Nebenbei fürs Team:</b> ${esc(it.team)}</div>` : ''}</div>`; }).join('');
   applyFilter();
 };
-$('#ichips').innerHTML = [['all', 'Alle'], ['s', 'Sanctum'], ['a', 'Aequilibrium'], ['i', 'Inferno']].map(([k, n], i) => `<button class="chip ${k}${i ? '' : ' on'}" data-k="${k}">${n}</button>`).join('');
-$('#itier').innerHTML = '<span class="small muted" style="align-self:center;margin-right:4px">Werte für Stufe</span>' + [1,2,3,4].map(t => `<button class="chip${t === 1 ? ' on' : ''}" data-t="${t}">${W.tierN[t-1]}</button>`).join('');
+$('#ichips').innerHTML = [['all', 'Alle', ''], ['s', 'Sanctum', 's'], ['a', 'Aequilibrium', 'a'], ['i', 'Inferno', 'i'], ['r1', 'Gewöhnlich', ''], ['r2', 'Selten', ''], ['r3', 'Kostbar', ''], ['sig', 'Signatur', '']].map(([k, n, c], i) => `<button class="chip ${c}${i ? '' : ' on'}" data-k="${k}">${n}</button>`).join('');
 $('#ichips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; $$('#ichips .chip').forEach(x => x.classList.toggle('on', x === b)); drawItems(); };
-$('#itier').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; $$('#itier .chip').forEach(x => x.classList.toggle('on', x === b)); curT = +b.dataset.t; drawItems(); };
+
+/* Empfohlene Builds (aus der Balancing-Simulation v6) */
+const BUILDS = [
+  ['alchemista', 'wand', ['wand', 'chain', 'grav'], ['sulphur', 'glacies', 'gelum', 'fons'], 'Schaden, Angriffstempo, LP', 'Vier Element-Waffen für die Meisterschaft, Turibulum doppelt.'],
+  ['custos', 'magnum', ['lancea', 'magnum', 'harpoon'], ['aureola', 'fons', 'horologium', 'pennae'], 'Regeneration, Schaden, LP', 'Jede Heilung lädt den Lichtstoß, Regeneration ist dein Schaden.'],
+  ['fabricator', 'turret', ['turret', 'boom'], ['rota', 'pulsus', 'pila', 'semen'], 'Angriffstempo, Schaden, LP', 'Vier Gerät-Waffen: Schreine feuern dann deutlich schneller.'],
+  ['sagittarius', 'magnum', ['magnum', 'laser', 'harpoon'], ['lucerna', 'ocularium', 'pennae', 'sigillum'], 'Reichweite, Schaden, Krit', 'Abstand halten, Präzisions-Meisterschaft für +50 % Krit-Schaden.'],
+  ['mercator', 'mg', ['mg', 'shotgun'], ['saccus', 'hortus', 'pulsus'], 'Ernte, Schaden, Angriffstempo', 'Früh sparen und Zinsen nehmen, ab Welle 6 aufrüsten.'],
+  ['peregrinus', 'boom', ['boom', 'sword'], ['mappa', 'alea', 'velum', 'catena'], 'Schaden, Angriffstempo, Lauftempo', 'Nie stehen bleiben, sonst ist der Laufbonus weg.'],
+  ['eques', 'sword', ['sword', 'hammer', 'whip'], ['scutum', 'lorica', 'cor', 'fons'], 'Panzerung, LP, Schaden', 'Nahkampf-Meisterschaft senkt den erlittenen Schaden um 15 %.'],
+  ['legio', 'mg', ['mg'], ['cornua', 'pulsus', 'gelum', 'semen'], 'Angriffstempo, Schaden, LP', 'Sechsmal dieselbe Waffe, Meisterschaft schon ab drei.'],
+  ['monachus', 'mg', ['mg', 'shotgun'], ['psalterium', 'horologium', 'pulsus', 'pila'], 'Angriffstempo, Schaden', 'Krit-Chance ist egal, deine Krits kommen aus dem Takt: Horologium passt.'],
+  ['sanguinarius', 'sword', ['falx', 'sword', 'hammer'], ['pactum', 'calix', 'furor', 'alea'], 'LP, Schaden, Lebensraub', 'Mit wenig LP kämpfen, Lebensraub hält dich am Leben.']
+];
+{ const inm = k => (W.items.find(i => i.k === k) || {}).n || k;
+  const lnk = (h, n, icn) => `<a href="${h}" style="display:inline-flex;gap:4px;align-items:center;white-space:nowrap"><img src="${ic(icn)}" alt="" style="width:18px;height:18px">${esc(n)}</a>`;
+  const wl = k => { const w = W.weapons.find(x => x.k === k) || {}; return lnk('#waffe-' + k, w.n || k, w.ic); };
+  $('#buildTbl').innerHTML = '<tr><th>Orden</th><th>Startwaffe</th><th style="text-align:left">Waffen</th><th style="text-align:left">Kern-Reliquien</th><th style="text-align:left">Attribute</th><th style="text-align:left">Tipp</th></tr>' +
+    BUILDS.map(([o, st, ws, its, at, tip]) => { const O = W.orders.find(x => x.k === o) || {};
+      return `<tr class="entry" data-s="${esc(O.n + ' build ' + its.map(inm).join(' '))}"><td><b>${esc(O.n)}</b></td><td>${wl(st)}</td><td style="text-align:left;white-space:normal">${ws.map(wl).join(' · ')}</td><td style="text-align:left;white-space:normal">${its.map(k => lnk('#reliquie-' + k, inm(k), k)).join(' · ')}</td><td style="text-align:left;white-space:normal">${esc(at)}</td><td style="text-align:left;white-space:normal" class="small">${esc(tip)}</td></tr>`; }).join(''); }
 
 /* Libra */
 $('#libraBar').innerHTML = [[-80, 'Daemon', 'b'], [-40, 'Vorstufe', ''], [-25, 'Blutsense', 'b'], [0, 'Aequilibrium', ''], [25, 'Sonnenlanze', 'b'], [40, 'Vorstufe', ''], [80, 'Seraph', 'b']]
@@ -436,7 +462,7 @@ $('#xpTbl').innerHTML = '<tr><th>Gradus</th>' + W.xpNeed.slice(0, 12).map((_, l)
 /* Reliquiarium */
 $('#rerollTbl').innerHTML = '<tr><th>Welle</th>' + W.reroll.map(r => `<th>${r.w}</th>`).join('') + '</tr><tr><td>1. Wurf</td>' + W.reroll.map(r => `<td>◉ ${r.c}</td>`).join('') + '</tr>';
 { const ex = W.weapons.find(w => w.k === 'sword'), it = W.items.find(i => i.k === 'gelum');
-  $('#priceTbl').innerHTML = `<tr><th>Beispiel</th><th>W1</th><th>W10</th></tr><tr><td>${esc(ex.n)} ${tier(1)}</td><td>◉ ${ex.tiers[0].price1}</td><td>◉ ${ex.tiers[0].price10}</td></tr><tr><td>${esc(ex.n)} ${tier(3)}</td><td>◉ ${ex.tiers[2].price1}</td><td>◉ ${ex.tiers[2].price10}</td></tr><tr><td>${esc(it.n)} ${tier(1)}</td><td>◉ ${it.tiers[0].price1}</td><td>◉ ${it.tiers[0].price10}</td></tr>`; }
+  $('#priceTbl').innerHTML = `<tr><th>Beispiel</th><th>W1</th><th>W10</th></tr><tr><td>${esc(ex.n)} ${tier(1)}</td><td>◉ ${ex.tiers[0].price1}</td><td>◉ ${ex.tiers[0].price10}</td></tr><tr><td>${esc(ex.n)} ${tier(3)}</td><td>◉ ${ex.tiers[2].price1}</td><td>◉ ${ex.tiers[2].price10}</td></tr><tr><td>${esc(it.n)} ${tier(it.r)}</td><td>◉ ${it.price1}</td><td>◉ ${it.price10}</td></tr>`; }
 
 /* Vacui */
 const kind = e => e.ty === 3 ? 'boss' : e.elite ? 'elite' : 'normal';
