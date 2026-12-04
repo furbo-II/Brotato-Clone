@@ -1895,6 +1895,29 @@ function aimOf(p, E, t, ox, oy){
   }
   t = t || nearest(E, p); return t ? Math.atan2(t.y - oy, t.x - ox) : 0;
 }
+// Zielverteilung: Bei automatischem Zielen (Bots, Auto-Aim) verteilen sich die Waffen auf mehrere Gegner in Reichweite.
+// Jeder Schuss reserviert kurz seinen erwarteten Schaden am Ziel. Weitere Waffen meiden Ziele, die schon anvisiert sind,
+// und Ziele, die der reservierte Schaden ohnehin tötet (kein Overkill). Gibt es nur ein Ziel, schießen alle darauf.
+// Manuelles Zielen bleibt unverändert: die Waffen folgen dem Fadenkreuz.
+let CLK = 0;
+const SPREAD = {pen:110, keep:.45, est:.85};
+function pickT(p, w, E, range){
+  if(manAim(p)) return nearest(E, p, range);
+  let b = null, bs = Infinity;
+  for(const e of E){
+    if(e.hp <= 0) continue; const dd = d2(e, p); if(dd > range*range) continue;
+    let sc = Math.sqrt(dd);
+    // Bosse und Elites halten viel aus: auf sie dürfen sich alle Waffen konzentrieren
+    if(e.clT > CLK){ if(!e.boss && !ET[e.ty].elite) sc += (e.clW.size - (e.clW.has(w) ? 1 : 0))*SPREAD.pen; if(e.cl >= e.hp) sc += 1e5; }
+    if(sc < bs){ bs = sc; b = e; }
+  }
+  return b;
+}
+function claimT(p, w, e){
+  if(!e || manAim(p)) return; const D = WD[w.k];
+  if(!(e.clT > CLK)){ e.cl = 0; e.clW = new Set(); }
+  e.cl += ((D.dmg || 0) + (D.aoe || 0))*(D.pellets ? D.pellets*.6 : 1)*TM[w.t]*dmgMul(p)*SPREAD.est; e.clW.add(w); e.clT = CLK + SPREAD.keep;
+}
 function updWeapons(p, dt, E){
   const nW = p.weapons.length;
   for(let wi = 0; wi < nW; wi++){
@@ -1905,7 +1928,7 @@ function updWeapons(p, dt, E){
     if(w.k === 'laser'){
       if(w.ch > 0){
         w.ch += dt*rateEff(p);
-        if(w.ch >= D.charge){ w.ch = 0; w.cd = wcd(p, w); if(E.length) fireLaser(p, w, aimOf(p, E, null, w.ox, w.oy)); }
+        if(w.ch >= D.charge){ w.ch = 0; w.cd = wcd(p, w); if(E.length){ const lt = pickT(p, w, E, 9999); claimT(p, w, lt); fireLaser(p, w, aimOf(p, E, lt, w.ox, w.oy)); } }
       } else if(w.cd <= 0 && E.length) w.ch = .001;
       continue;
     }
@@ -1914,8 +1937,8 @@ function updWeapons(p, dt, E){
     if(w.cd > 0) continue;
     const swing = w.k === 'sword' || w.k === 'falx';
     const range = (D.range || 0)*(1 + p.au.rng) + p.rangeB*(swing ? .3 : 1);
-    const t = nearest(E, p, range + (swing ? 25 : 0)); if(!t) continue;
-    countAttack(p, w);
+    const t = pickT(p, w, E, range + (swing ? 25 : 0)); if(!t) continue;
+    countAttack(p, w); claimT(p, w, t);
     const a = aimOf(p, E, t, w.ox, w.oy);
     // Kommt die Waffe aus einer Pause (keine Gegner in Reichweite), gleiche Waffen wieder zeitlich versetzen
     const heer = p.ord === 'legio' && fkS(p) > 0;
@@ -2361,6 +2384,7 @@ function hostStep(dt){
           for(const e of E){ const ex = e.x - p.x, ey = e.y - p.y, pr = ex*c + ey*sn; if(pr > 0 && pr < L && Math.abs(-ex*sn + ey*c) < e.r + 10) hurt(e, p.band*dmgMul(p), p.id, 0); } }
       }
     }
+    CLK += dt;
     for(const p of ps){
       if(p.down) continue;
       p.jcd -= dt; if(p.jumpT > 0){ p.jumpT -= dt; if(p.jumpT <= 0){ p.jumpT = 0; jumpLand(p); } }
