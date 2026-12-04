@@ -1279,7 +1279,7 @@ const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
 const d2 = (a,b) => (a.x-b.x)**2 + (a.y-b.y)**2;
 // Stellschrauben fürs Balancing (per Simulation abgestimmt)
 const BOSS = {spd:1};   // v10: Tempo des Boss-Ansturms
-const CFG = {mat:1, xp:1, price:1, hp:.8, count:3, dmg:1, dmgW:.18, dmgW2:.17, hpLin:.6, hpQ:.09, coopHp:.8, coopDmg:.1, bossCoop:1.1, spB:.15, spP:.6, bossMul:2.9, finalMul:3.6};   // v11: Koop und Bosse deutlich zäher
+const CFG = {mat:1, xp:1, price:1, hp:.8, count:3, dmg:1, dmgW:.18, dmgW2:.17, hpLin:.6, hpQ:.09, coopHp:1, coopDmg:.2, capP:20, bossCoop:1.1, spB:.15, spP:.6, bossMul:2.9, finalMul:3.6};   // v11: Koop und Bosse deutlich zäher; Koop-LP 1, Koop-Schaden .2, +20 Gegnerlimit je Mitspieler
 // Schwierigkeitsstufen (v5): LP- und Schadensfaktor der Gegner; Apocalypsis: nur eine Wiederbelebung pro Spieler und Welle
 // v6: der Faktor wächst von Welle 1 (m0) bis Welle 20 (m1), damit das Spiel nicht in den ersten Wellen entschieden wird
 const DIFF = {peregrinatio:{n:'Peregrinatio', d:'Pilgerfahrt – leichter, zum Kennenlernen (Gegner 55 % bis 70 % stark, 10 % schneller)', m0:.55, m1:.7, sp:1.1}, bellum:{n:'Bellum Sacrum', d:'Heiliger Krieg – fordernd, ohne geplanten Build fallt ihr zurück: Gegner 90 % bis 115 % stark, 15 % mehr Vacui, 20 % schneller', m0:.9, m1:1.15, sp:1.2, cnt:1.15}, apocalypsis:{n:'Apocalypsis', d:'Weltende – Gegner starten bei 80 % und wachsen bis Welle 20 auf +40 % LP und Schaden, Vacui 30 % schneller, Bosse 15 % weniger LP, nur eine Wiederbelebung pro Welle', m0:.8, m1:1.4, sp:1.3}};
@@ -1461,7 +1461,7 @@ function pickType(pool){
   return 0;
 }
 // Lebenspunkte wachsen linear wie bei Brotato: Grundwert + fester Zuwachs pro Welle nach der ersten
-const hpScale = () => { const w = S.wave - 1; return 1 + CFG.hpLin*w + CFG.hpQ*w*w; };   // v5: quadratisch statt linear
+const hpScale = () => { const w = S.wave - 1; return (1 + CFG.hpLin*w + CFG.hpQ*w*w)*(1 + .06*Math.max(0, S.wave - 10)); };   // Skalierung: ab Welle 11 +6 % LP pro Welle (Spätspiel); v5: quadratisch
 function addEnemy(ty, x, y, hpMul){
   const T = ET[ty], n = S.players.size;
   const mh = T.hp*hpScale()*CFG.hp*diffM()*(ty === 3 || T.elite ? (1 - CFG.bossCoop) + CFG.bossCoop*n : 1 + CFG.coopHp*(n - 1))*(T.elite && S.wave <= 12 ? .75 : 1)*(hpMul || 1);
@@ -2126,7 +2126,7 @@ function dropLoot(e){
     S.fruits.push({id:S.nextId++, x:e.x, y:e.y}); return;
   }
   if(!e.xp) return;
-  let chance = S.wave < 5 ? 1 : Math.max(.5, 1 - .015*S.wave);
+  let chance = S.wave < 5 ? 1 : Math.max(.5, 1 - .025*(S.wave - 4));   // Skalierung: später weniger Obolus
   if(S.horde) chance *= .65;
   if(Math.random() > chance) return;
   // Geteilte Kristalle: jeder bekommt jeden Kristall, also Wert an die Spielerzahl anpassen.
@@ -2314,7 +2314,7 @@ function hostStep(dt){
     if(S.zones.length > 160) S.zones.splice(0, S.zones.length - 160);
     S.spawnAcc += dt*(0.8 + S.wave*0.45)*(CFG.spB + CFG.spP*ps.length)*countMul()*(S.horde ? 3 : 1);
     // Trupps aus dem Budget kaufen; höchstens 100 Gegner gleichzeitig (Horde 120) wie Brotato
-    { const cap = S.horde ? 120 : 100; S.tele = S.tele || [];
+    { const cap = (S.horde ? 120 : 100) + CFG.capP*(ps.length - 1); S.tele = S.tele || [];   // Skalierung: Gegnerlimit wächst mit der Spielerzahl
       if(!S.nextSq) S.nextSq = rollSquad();
       let pend = S.tele.reduce((s, t) => s + t.us.length, 0);
       while(S.spawnAcc >= S.nextSq.cost && S.enemies.length + pend + S.nextSq.us.length <= cap){
