@@ -1203,7 +1203,7 @@ const UPG = {
   pspd:  {n:'Schwungschleim',   d:'+10 % Projektiltempo (nicht Lux Machina)', f:p=>p.pspd += .1},
   dodge: {n:'Glibberig',        d:'+3 % Ausweichen (über 60 % wird es Panzerung)',      f:p=>p.dodge += .03},
   ls:    {n:'Saugnäpfe',        d:'+2 % Lebensraub',      f:p=>p.ls += .02},
-  harv:  {n:'Gärtnerblob',      d:'+3 Ernte',             f:p=>p.harv += 3},
+  harv:  {n:'Gärtnerblob',      d:'+3 Ernte (wächst jede Welle)',             f:p=>p.harv += 3},
   luck:  {n:'Glücksblase',      d:'+5 Glück',             f:p=>p.luck += 5},
   magnet:{n:'Lange Fühler',     d:'+25 % Sammelradius',   f:p=>p.magnet *= 1.25}
 };
@@ -1220,7 +1220,7 @@ const ITEMS = {
   lorica:   {n:'Lorica Sacra', de:'Geweihter Harnisch', path:'s', r:1, p:15, d:() => '+2 Panzerung · −4 % Lauftempo', t:() => 'Mitspieler in der Nähe +1 Panzerung', f:p => { p.armor += 2; p.speed *= .96; p.tArm += 1; }},
   fons:     {n:'Fons Vitae', de:'Lebensquell', path:'s', r:2, p:20, d:() => '+1 LP pro Sekunde · −5 % Schaden', t:() => 'Mitspieler in der Nähe regenerieren 25 % davon mit', f:p => { p.regen += 1; p.fons += 1; p.dmgM -= .05; }},
   oculus:   {n:'Oculus Vigil', de:'Wachauge', path:'s', r:1, p:14, d:() => '+50 Reichweite · −5 % Angriffstempo', t:() => 'Gegner in deiner Reichweite nehmen von allen +5 % Schaden', f:p => { p.rangeB += 50; p.rateM -= .05; p.ocul = 1; }},
-  hortus:   {n:'Hortus Clausus', de:'Klostergarten', path:'s', r:1, p:15, d:() => '+4 Ernte (Obolus und Erfahrung am Wellenende, wächst um 5 % pro Welle) · −3 % Schaden', t:() => 'Jeder Mitspieler bekommt sofort +1 Ernte', f:p => { p.harv += 4; p.dmgM -= .03; for(const q of S.players.values()) if(q !== p) q.harv += 1; }},
+  hortus:   {n:'Hortus Clausus', de:'Klostergarten', path:'s', r:1, p:15, d:() => '+6 Ernte (Obolus und Erfahrung am Wellenende; Auszahlung steigt mit jeder Welle, Ernte wächst um 5 %, mindestens +1) · −3 % Schaden', t:() => 'Jeder Mitspieler bekommt sofort +1 Ernte', f:p => { p.harv += 6; p.dmgM -= .03; for(const q of S.players.values()) if(q !== p) q.harv += 1; }},
   aries:    {n:'Aries Pacis', de:'Friedensramme', path:'s', r:1, p:12, d:() => '+4 Rückstoß · −5 % Projektiltempo', t:() => 'Der Rückstoß stößt Gegner auch von Mitspielern in der Nähe weg', f:p => { p.kb += 4; p.pspd -= .05; p.aries = 1; }},
   glacies:  {n:'Glacies Iudicii', de:'Eis des Gerichts', path:'s', r:2, p:20, d:() => 'Treffer verlangsamen Gegner um 15 % für 1 s (stapelbar bis 60 %, Bosse und Elites halb so stark) · −5 % Angriffstempo', t:() => 'Verlangsamte Gegner nehmen von allen +8 % Schaden', f:p => { p.frost += .15; p.rateM -= .05; }},
   vinculum: {n:'Vinculum Fidei', de:'Glaubenskette', path:'s', r:2, p:22, d:() => 'Eine Lichtkette zum nächsten Mitspieler (bis 450 px), ohne Mitspieler zu deinem Fadenkreuz. Gegner an der Kette nehmen 8 Schaden, 4× pro Sekunde · −20 Reichweite', t:() => 'Mit Mitspieler: Die Kette heilt euch beide um 1 LP/s', f:p => { p.band += 8; p.rangeB -= 20; }},
@@ -1578,12 +1578,16 @@ function startWave(){
   }
   S.spawnAcc = (4 + S.players.size)*countMul();   // Startbudget: gleich zu Beginn 1–2 Trupps
 }
+function harvPay(h, w){ return Math.round(h*(1 + .05*w)); }   // Ernte-Auszahlung: Welle 10 ×1,5, Welle 20 doppelt
 function endWave(){
   S.phase = 'shop'; S.t = 75;
   const alive = [...S.players.values()];
   for(const g of S.gems) S.bag = (S.bag || 0) + g.v;
   for(const c of S.crates){ const p = [...S.players.values()].find(q => q.crateW !== S.wave); if(p){ p.crateW = S.wave; openCrate(p); } }
-  for(const p of S.players.values()) if(p.harv > 0){ addCr(p, p.harv); gainXp(p, p.harv); p.harv = Math.ceil(p.harv*1.05); }
+  // Ernte: Auszahlung skaliert mit der Welle (wie das Einkommen), danach wächst der Wert um 5 % (mindestens +1)
+  const harvMsg = [];
+  for(const p of S.players.values()) if(p.harv > 0){ const v = harvPay(p.harv, S.wave); addCr(p, v); gainXp(p, v); harvMsg.push(`${p.name} +${v} ◉`); p.harv = Math.ceil(p.harv*1.05); }
+  if(harvMsg.length) broadcast('Ernte: ' + harvMsg.join(' · ') + ' (und gleich viel Erfahrung)');
   S.enemies = []; S.bullets = []; S.gems = []; S.eshots = []; S.fruits = []; S.crates = []; S.turrets = []; S.zones = []; S.horde = false; S.elite = false; S.tele = [];
   for(const p of S.players.values()) if(p.ord === 'mercator' && fkS(p) > 0 && p.cr > 0){
     const base = p.cr, z = Math.floor(base*.05*fkS(p)), al = Math.floor(base*.1*fkS(p)); p.cr += z;
@@ -2786,7 +2790,7 @@ function shopHTML(d, v){
   }
   const s = d.st;
   if(d.cl) h += `<div class="stats"><b>Waffenklassen:</b> ` + d.cl.map(([c, n]) => `${CLS[c].n} ${n}${n >= 2 ? ` (Stufe ${Math.min(5, n - 1)}: ${CLS[c].b}${n >= (d.ord === 'legio' ? 3 : 4) ? ` · <b>Meisterschaft:</b> ${CLS[c].mb}` : ''})` : ''}`).join(' · ') + ' – Bonus ab 2 Waffen derselben Klasse, Meisterschaft ab 4</div>';
-  h += `<div class="stats">Schaden ${s[0]} % · Angriffstempo ${s[1]} % · Reichweite +${s[2]} · Panzerung ${s[3]} (${(s[16] ?? 0) < 0 ? '+' + -s[16] : '−' + (s[16] ?? 0)} % Schaden) · Ausweichen ${s[11] ?? 0} % · Krit ${s[4]} % · Lebensraub ${s[12] ?? 0} % · Max-LP ${s[5]} · Tempo ${s[6]} % · Regeneration ${s[7]}/s · Ernte ${s[13] ?? 0} · Glück ${s[14] ?? 0} · Rückstoß +${s[15] ?? 0} · Abpraller ${s[8]} · Splitter ${s[9]} · Projektiltempo ${s[10]} %</div>`;
+  h += `<div class="stats">Schaden ${s[0]} % · Angriffstempo ${s[1]} % · Reichweite +${s[2]} · Panzerung ${s[3]} (${(s[16] ?? 0) < 0 ? '+' + -s[16] : '−' + (s[16] ?? 0)} % Schaden) · Ausweichen ${s[11] ?? 0} % · Krit ${s[4]} % · Lebensraub ${s[12] ?? 0} % · Max-LP ${s[5]} · Tempo ${s[6]} % · Regeneration ${s[7]}/s · Ernte ${s[13] ?? 0}${s[13] > 0 ? ` (nächstes Wellenende ◉ ${harvPay(s[13], v.wave + 1)})` : ''} · Glück ${s[14] ?? 0} · Rückstoß +${s[15] ?? 0} · Abpraller ${s[8]} · Splitter ${s[9]} · Projektiltempo ${s[10]} %</div>`;
   h += `<div class="small" style="margin-top:8px">${ready}/${v.players.length} bereit · nächste Welle spätestens in <span id="shopTm">${v.tm}</span> s</div>`;
   return h;
 }
