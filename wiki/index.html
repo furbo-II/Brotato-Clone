@@ -142,7 +142,8 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13px;text-align:center}
     <div class="box entry" data-s="steuerung tasten wasd maus hüpfer leertaste sprung stumm">
       <h3 style="margin-top:0">Steuerung</h3>
       <div class="stat"><span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> oder Pfeiltasten</span><b>laufen</b></div>
-      <div class="stat"><span>Maus</span><b>zielen</b></div>
+      <div class="stat"><span>automatisch (Standard) · <kbd>F</kbd> schaltet auf Maus um</span><b>zielen</b></div>
+      <div class="stat"><span><kbd>Tab</kbd></span><b>Schadensanzeige ein / aus</b></div>
       <div class="stat"><span>Waffen</span><b>feuern automatisch</b></div>
       <div class="stat"><span><kbd>Leertaste</kbd></span><b>Hüpfer</b></div>
       <div class="stat"><span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> im Reliquiarium</span><b>Gradus wählen</b></div>
@@ -300,7 +301,7 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13px;text-align:center}
   <div class="cols" style="margin-top:14px">
     <div class="box entry" data-s="horde welle"><b style="font:400 18px var(--display)">Horde</b><p class="small">Scharen schwacher Vacui. Sie lassen 35 % weniger Obolus fallen. Eine Horde kommt sicher in einer der Wellen 6 bis 9, dazu mit 40 % Chance in Welle 11/12 und 13/14.</p></div>
     <div class="box entry" data-s="elite welle colossus mater turbo"><b style="font:400 18px var(--display)">Elite</b><p class="small">Ein Mini-Boss (Colossus, Mater oder Turbo, jede Elite nur einmal pro Runde). Mit 60 % Chance in Welle 11/12 und 13/14, sicher in Welle 17 oder 18. Belohnung: ein Reliquienschrein für jeden.</p></div>
-    <div class="box entry" data-s="boss welle os vacui nihil rex endlos"><b style="font:400 18px var(--display)">Boss und Endlos</b><p class="small">Wellen 10 und 15: Os Vacui mit 2,6-fachem Leben. Läuft die Zeit ab, zieht er sich zurück, dann gibt es aber keine Beute; wer ihn besiegt, bekommt für jeden Blob einen Reliquienschrein. Welle 20: Nihil Rex mit 3,6-fachem Leben, ab drei Spielern sogar zweimal. Er muss platzen, sonst endet die Welle nicht. Unter 50 % Leben tobt er: schneller, mehr Geschosse, neue Vacui. Im Endlos-Modus kommt alle 10 Wellen ein Boss und alle 3 Wellen eine Horde oder Elite.</p></div>
+    <div class="box entry" data-s="boss welle os vacui nihil rex endlos"><b style="font:400 18px var(--display)">Boss und Endlos</b><p class="small">Wellen 10 und 15: Os Vacui mit 2,6-fachem Leben. Läuft die Zeit ab, zieht er sich zurück, dann gibt es aber keine Beute; wer ihn besiegt, bekommt für jeden Blob einen Reliquienschrein. Welle 20: Nihil Rex mit 3,6-fachem Leben, ab drei Spielern sogar zweimal. Er muss platzen, sonst endet die Welle nicht. Bosse wechseln zwischen Angriffsmustern: Geschossring, Ansturm nach roter Warnlinie (mit Schockwelle am Ende), Spirale aus Leerkugeln und Verstärkung; ab Welle 15 und bei Nihil Rex zusätzlich Leerzonen, rote Kreise unter euren Füßen, die sich füllen und dann einschlagen. Unter 50 % Leben toben sie: kürzere Pausen, mehr Geschosse. Im Endlos-Modus kommt alle 10 Wellen ein Boss und alle 3 Wellen eine Horde oder Elite.</p></div>
   </div>
 </section>
 
@@ -330,9 +331,9 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13px;text-align:center}
       <h3 style="margin-top:0">Schwierigkeit</h3>
       <p class="small">Der Host wählt sie in der Lobby:</p>
       <ul class="plain small">
-        <li><b>Peregrinatio</b>: Vacui haben anfangs 45 % weniger Leben und Schaden, bis Welle 20 noch 30 % weniger. Zum Kennenlernen, auch ohne Plan gut zu schaffen.</li>
-        <li><b>Bellum Sacrum</b>: der Standard. Anfangs 20 % leichter, bis Welle 20 dann 5 % härter. Ohne Build fällt man hier zurück.</li>
-        <li><b>Apocalypsis</b>: Anfangs 15 % leichter, bis Welle 20 wachsen die Vacui auf +30 % Leben und Schaden, Bosse sind 15 % schwächer. Jeder Blob kann pro Welle nur einmal wiederbelebt werden. Nur mit Build, gutem Ausweichen und etwas Glück.</li>
+        <li><b>Peregrinatio</b>: Vacui haben anfangs 45 % weniger Leben und Schaden, bis Welle 20 noch 30 % weniger, und sind 10 % schneller als früher. Zum Kennenlernen, auch ohne Plan gut zu schaffen.</li>
+        <li><b>Bellum Sacrum</b>: der Standard und fordernd. Anfangs 20 % leichter, bis Welle 20 dann 5 % härter, Vacui 20 % schneller. Ohne geplanten Build und Ordens-Synergien fällt man hier zurück.</li>
+        <li><b>Apocalypsis</b>: Anfangs 10 % leichter, bis Welle 20 wachsen die Vacui auf +40 % Leben und Schaden, sie sind 30 % schneller, Bosse haben 15 % weniger Leben. Jeder Blob kann pro Welle nur einmal wiederbelebt werden. Nur mit Build, gutem Ausweichen und etwas Glück.</li>
       </ul>
       <p class="small muted" style="margin-top:8px">Mehr Blobs heißt mehr Gegner: Pro weiterem Spieler kommen mehr Trupps und jeder Vacuus hat +25 % Leben.</p>
     </div>
@@ -371,7 +372,7 @@ $('#baseHp').textContent = W.player.hp;
 $('#baseCrit').textContent = pc(W.player.crit);
 $('#maxP').textContent = W.maxP;
 $('#near').textContent = W.near;
-$('#jumpTxt').innerHTML = `Mit der <kbd>Leertaste</kbd> springt dein Blob ${num(W.jump.dur, 2)} s lang durch die Luft. In der Zeit trifft ihn nichts, weder Vacui noch Geschosse, und er ist ${num((W.jump.spd - 1)*100)} % schneller. Bei der Landung platscht er: Schaden und Rückstoß im Umkreis von ${W.jump.r}, der mit Welle und Schadensbonus wächst. Danach braucht der Hüpfer ${num(W.jump.cd, 1)} s zum Aufladen.`;
+$('#jumpTxt').innerHTML = `Mit der <kbd>Leertaste</kbd> springt dein Blob ${num(W.jump.dur, 2)} s lang durch die Luft. In der Zeit trifft ihn nichts, weder Vacui noch Geschosse, und er ist ${num((W.jump.spd - 1)*100)} % schneller. Bei der Landung platscht er: Schaden im Umkreis von ${W.jump.r}, der mit Welle und Schadensbonus wächst, dazu ein Landestoß, der kleine Vacui im Umkreis von ${W.jump.kr || W.jump.r} wegschleudert und kurz betäubt (nicht Bosse, Elites und Leerritter). Danach braucht der Hüpfer ${num(W.jump.cd, 1)} s zum Aufladen.`;
 
 /* Orden */
 $('#orders').innerHTML = W.orders.map(o => `<div class="card ${o.side < 0 ? 'pi' : o.side > 0 ? 'ps' : 'pn'} entry" id="orden-${o.k}" data-s="${esc(o.n + ' ' + o.de + ' ' + o.d + ' ' + (o.s || '') + ' ' + (o.i || '') + ' ' + (o.fsN || '') + ' ' + (o.fiN || ''))}">
@@ -483,7 +484,7 @@ let eh = ens.map(e => enemyCard(e)).join('');
 { const os = W.enemies.find(e => e.ty === 3), v20 = os.vals.find(v => v.w === 20);
   if (W.rex) eh += `<div class="card pi enemy entry" id="vacuus-rex" data-k="boss" data-s="${esc(W.rex.n + ' ' + W.rex.de + ' endboss boss nihil')}">
   <div class="hd"><img class="pt" src="img/v-rex.png" alt=""><div style="flex:1"><h4>${esc(W.rex.n)} <span class="badge bo">Endboss</span></h4><div class="de">${esc(W.rex.de)} · Welle 20</div></div></div>
-  <p>${esc(W.rex.look)} Kämpft wie Os Vacui, hat aber 3,6-faches statt 2,6-faches Leben. Ab drei Spielern erscheinen zwei Könige. Die Welle endet erst, wenn er geplatzt ist.</p>
+  <p>${esc(W.rex.look)} Kämpft wie Os Vacui (Ring, Ansturm, Spirale, Leerzonen, Verstärkung), nur mit mehr Geschossen, mehr Leerzonen und 3,6-fachem statt 2,6-fachem Leben. Ab drei Spielern erscheinen zwei Könige. Die Welle endet erst, wenn er geplatzt ist.</p>
   <div class="tbl"><table><tr><th></th><th>Welle 20</th></tr><tr><td>Leben (solo)</td><td>${num(v20.hp*5)}</td></tr><tr><td>Schaden</td><td>${num(v20.dmg, 1)}</td></tr></table></div></div>`; }
 $('#enemies').innerHTML = eh;
 $('#echips').innerHTML = [['all', 'Alle'], ['normal', 'Gewöhnlich'], ['elite', 'Eliten'], ['boss', 'Bosse']].map(([k, n], i) => `<button class="chip${i ? '' : ' on'}" data-k="${k}">${n}</button>`).join('');
