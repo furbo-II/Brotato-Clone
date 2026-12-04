@@ -138,7 +138,7 @@ ul.pl li{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px
 
 <div id="menu" class="panel">
   <h1>Blob-Brigade</h1>
-  <p class="sub">Sanctum &amp; Inferno · Version 11 · vierzehn Schleimorden · Koop für 1–5 Blobs</p>
+  <p class="sub">Sanctum &amp; Inferno · Version 12 · vierzehn Schleimorden · Koop für 1–5 Blobs</p>
   <label for="name">Dein Name</label>
   <input id="name" maxlength="12" placeholder="z. B. Fabian">
   <button id="bHost">Neue Runde erstellen</button>
@@ -563,6 +563,11 @@ sigillum: k => {
     `<path d="M32,20 L32,43 M21,25 L43,25 M26,43 L38,43" stroke="${O}" stroke-width="2.4" stroke-linecap="round"/>` +
     `<path d="M21,25 L18,33 L24,33Z M43,25 L40,33 L46,33Z" fill="${M.goldD}" stroke="${O}" stroke-width="1.8" stroke-linejoin="round"/>` + sh('M45,15 A21,21 0 0 1 32,53 A18,18 0 0 0 45,15Z', .18);
 },
+clavi: k =>
+  g('rotate(-28 32 32)', p('M30,12 L34,12 L33,50 L32,55 L31,50Z', M.iron) + p('M25,8 L39,8 L39,13 L25,13Z', M.ironL) + sh('M32,12 L34,12 L33,50 L32,55Z', .25)) +
+  g('rotate(28 32 32)', p('M30,12 L34,12 L33,50 L32,55 L31,50Z', M.iron) + p('M25,8 L39,8 L39,13 L25,13Z', M.ironL) + sh('M32,12 L34,12 L33,50 L32,55Z', .25)) +
+  p('M30,16 L34,16 L33,52 L32,58 L31,52Z', M.ironD) + p('M25.5,11 L38.5,11 L38.5,16 L25.5,16Z', M.steel) +
+  p('M32,44 C32,48 34.5,51 34.5,53.5 C34.5,56 29.5,56 29.5,53.5 C29.5,51 32,48 32,44Z', M.bloodL),
 pennae: k =>
   p('M50,7 C31,9 16,25 13,49 C25,46 42,32 50,7Z', M.cream) +
   sh('M50,7 C42,32 25,46 13,49 C30,38 42,24 50,7Z', .18) +
@@ -903,6 +908,7 @@ const LIST = [
   ['lucerna','Lucerna Vigiliae','Wachlaterne','gegenstand','sanctum'],
   ['sigillum','Sigillum Iudicis','Richtersiegel','gegenstand','sanctum'],
   ['pennae','Pennae','Federkleid','gegenstand','sanctum'],
+  ['clavi','Clavi Passionis','Passionsnägel','gegenstand','sanctum'],
   ['ampulla','Ampulla Chrismatis','Salbölampulle','gegenstand','sanctum'],
   ['clavis','Clavis Caeli','Himmelsschlüssel','gegenstand','sanctum'],
   // Aequilibrium
@@ -1076,41 +1082,41 @@ const WK = ['laser','mg','sword','magnum','wand','boom','chain','harpoon','shotg
 const WSPEC = ['lancea','falx'];
 const WALL = WK.concat(WSPEC);
 const WD = {
-  laser: {n:'Lux Machina', de:'Strahlmonstranz', ic:'luxmachina', s:'LUX', d:'Sammelt Licht, dann ein Strahl über die ganze Arena. Trifft alles in der Linie. Angriffstempo verkürzt das Aufladen.', kb:3, price:22, dmg:40, cd:.65, charge:.75},
+  laser: {n:'Lux Machina', de:'Strahlmonstranz', ic:'luxmachina', s:'LUX', d:'Sammelt Licht, dann ein Strahl über die ganze Arena. Trifft alles in der Linie, doch jeder durchbohrte Gegner halbiert den Schaden für den nächsten. Angriffstempo verkürzt das Aufladen.', kb:3, price:22, dmg:46, cd:.65, charge:.75},
   mg:    {n:'Rosarium',    de:'Perlenrepetierer', ic:'rosarium', s:'ROS', d:'Verschießt Rosenkranzperlen im Dauerfeuer. Streut stark, wenig Schaden pro Perle.', kb:1, price:15, dmg:4.2, cd:.11, spread:.15, range:320, sp:720, r:4},
-  sword: {n:'Gladius',     de:'Ordensschwert', ic:'gladius', s:'GLA', d:'Schlägt in weitem Bogen vor dir zu und trifft alle Gegner darin.', kb:12, price:18, dmg:12, cd:.85, range:150, arc:2.2},
-  magnum:{n:'Tormentum',   de:'Handbombarde', ic:'tormentum', s:'TOR', d:'Große Kugel, hoher Schaden, durchschlägt 1 Gegner. Nachladen nach 6 Schuss.', kb:8, price:22, dmg:17, cd:.4, mag:6, reload:1.7, range:470, sp:850, r:8, pierce:1},
-  wand:  {n:'Turibulum',   de:'Weihrauchkessel', ic:'turibulum', s:'TUR', d:'Schwenkt langsame Glutkugeln, die mit Flächenschaden explodieren.', kb:0, price:22, dmg:8, aoe:13, aoeR:85, cd:1.25, range:400, sp:290, r:9},
-  boom:  {n:'Discus Rotans', de:'Kreiselscheibe', ic:'discus', s:'DIS', d:'Fliegt eine flache Schleife Richtung Fadenkreuz und zurück, die Bahn wandert mit dir mit. Bis zu 3 Treffer pro Wurf. Mehr Angriffstempo = mehr Scheiben gleichzeitig in der Luft.', kb:4, price:18, dmg:22, cd:1.15, range:290, dur:1.2, hits:3},
-  chain: {n:'Fulgur',      de:'Blitzreliquie', ic:'fulgur', s:'FUL', d:'Ein Blitz trifft den Gegner nahe der Zielrichtung und springt auf bis zu 4 weitere. Abpraller: +1 Sprung. Splitter: zusätzliche Blitzäste.', kb:0, price:22, dmg:7.5, cd:.9, range:380},
+  sword: {n:'Gladius',     de:'Ordensschwert', ic:'gladius', s:'GLA', d:'Schlägt in weitem Bogen vor dir zu und trifft alle Gegner darin.', kb:12, price:18, dmg:12, cd:.85, range:150, arc:2.6},
+  magnum:{n:'Tormentum',   de:'Handbombarde', ic:'tormentum', s:'TOR', d:'Große Kugel, hoher Schaden, durchschlägt 1 Gegner (mit halbem Schaden). Nachladen nach 6 Schuss.', kb:8, price:22, dmg:17, cd:.4, mag:6, reload:1.7, range:470, sp:850, r:8, pierce:1},
+  wand:  {n:'Turibulum',   de:'Weihrauchkessel', ic:'turibulum', s:'TUR', d:'Schwenkt langsame Glutkugeln: harter Treffer am Ziel, kleinere Explosion drumherum.', kb:0, price:22, dmg:11, aoe:9, aoeR:85, cd:1.25, range:400, sp:290, r:9},
+  boom:  {n:'Discus Rotans', de:'Kreiselscheibe', ic:'discus', s:'DIS', d:'Fliegt eine flache Schleife Richtung Fadenkreuz und zurück, die Bahn wandert mit dir mit. Bis zu 3 Treffer pro Wurf, jeder weitere mit halbem Schaden. Mehr Angriffstempo = mehr Scheiben gleichzeitig in der Luft.', kb:4, price:18, dmg:26, cd:1.15, range:290, dur:1.2, hits:3},
+  chain: {n:'Fulgur',      de:'Blitzreliquie', ic:'fulgur', s:'FUL', d:'Ein Blitz trifft den Gegner nahe der Zielrichtung und springt auf bis zu 4 weitere, jeder Sprung −25 % Schaden. Abpraller: +1 Sprung. Splitter: zusätzliche Blitzäste.', kb:0, price:22, dmg:9, cd:.9, range:380},
   harpoon:{n:'Hamus',      de:'Seelenhaken', ic:'hamus', s:'HAM', d:'Durchbohrt den ersten Gegner und zieht ihn zu dir heran (nicht Bosse, Elites und Leerritter).', kb:0, price:20, dmg:36, cd:.9, range:430, sp:760, r:7, pull:1},
   shotgun:{n:'Organum',    de:'Orgelbüchse', ic:'organum', s:'ORG', d:'Sechs Pfeifen feuern eine Fächersalve: kurze Reichweite, starker Rückstoß. Jede Kugel kann abprallen und splittern.', kb:6, price:20, dmg:6, cd:.95, range:250, sp:650, r:4, pellets:6, spread:.36},
-  hammer: {n:'Malleus',    de:'Schmiedehammer', ic:'malleus', s:'MAL', d:'Langsamer Schlag vor dir mit Schockwelle: trifft alles im Umkreis und betäubt kleine Gegner kurz.', kb:10, price:20, dmg:26, cd:1.4, range:110, aoeR:80},
-  whip:   {n:'Flagellum',  de:'Geißel', ic:'flagellum', s:'FLA', d:'Lange Kettenpeitsche in Zielrichtung, trifft alle Gegner auf der Linie.', kb:3, price:16, dmg:15, cd:.7, range:240},
+  hammer: {n:'Malleus',    de:'Schmiedehammer', ic:'malleus', s:'MAL', d:'Langsamer Schlag vor dir mit Schockwelle: trifft alles im Umkreis und betäubt kleine Gegner kurz.', kb:10, price:20, dmg:26, cd:1.4, range:110, aoeR:95},
+  whip:   {n:'Flagellum',  de:'Geißel', ic:'flagellum', s:'FLA', d:'Lange Kettenpeitsche in Zielrichtung, trifft alle Gegner auf einer breiten Bahn, die Spitze knallt mit kleinem Flächenschaden.', kb:3, price:16, dmg:15, cd:.7, range:240},
   turret: {n:'Custos',     de:'Wächterschrein', ic:'custosw', s:'CUS', d:'Zu Beginn jeder Welle wird eine mechanische Heiligenfigur neben dir aufgestellt. Sie bleibt die ganze Welle stehen und schießt selbstständig. Jede Stufe schießt anders: I Kugel, II Doppelkugel (je 70 %), III Weihbolzen (80 %, durchschlägt 1), IV Himmelsfeuer (75 %, durchschlägt 1, Feuerstoß mit 40 % beim ersten Treffer). Angriffstempo erhöht ihre Feuerrate, Abpraller und Splitter gelten auch für ihre Kugeln.', kb:1, price:22, dmg:7, cd:7, range:330, rate:2.8},
-  grav:   {n:'Vortex',     de:'Strudelglocke', ic:'vortex', s:'VOR', d:'Der Glockenton fliegt langsam los, saugt Gegner unterwegs an und implodiert am Fadenkreuz.', kb:0, price:24, dmg:16, cd:1.8, range:380, sp:230, r:12, pullR:150, aoeR:115},
-  balista:{n:'Balista Manualis', de:'Handarmbrust', ic:'arcus', s:'BAL', d:'Schwere Bolzen durchschlagen 3 Gegner und stoßen sie weit zurück. Langsam, aber jeder Treffer sitzt.', kb:16, price:20, dmg:30, cd:1.15, range:460, sp:950, r:6, pierce:3},
+  grav:   {n:'Vortex',     de:'Strudelglocke', ic:'vortex', s:'VOR', d:'Der Glockenton fliegt langsam los, saugt Gegner unterwegs an und implodiert am Fadenkreuz. Voller Schaden im Kern, am Rand nur noch die Hälfte.', kb:0, price:24, dmg:16, cd:1.8, range:380, sp:230, r:12, pullR:150, aoeR:115},
+  balista:{n:'Balista Manualis', de:'Handarmbrust', ic:'arcus', s:'BAL', d:'Schwere Bolzen durchschlagen 3 Gegner (jeder weitere halber Schaden) und stoßen sie weit zurück. Langsam, aber jeder Treffer sitzt.', kb:16, price:20, dmg:33, cd:1.15, range:460, sp:950, r:6, pierce:3},
   columba:{n:'Columba Machinae', de:'Uhrwerktaube', ic:'columba', s:'COL', d:'Die Uhrwerktaube stößt auf den nächsten Gegner herab und trifft alles im Umkreis von 60 Schritt. Zählt als Gerät.', kb:6, price:20, dmg:16, cd:1, range:300, aoeR:60},
   stella: {n:'Astrolabium', de:'Sternenfall', ic:'astrolabium', s:'STE', d:'Das Messing-Astrolab peilt die dichteste Gegnertraube in Reichweite an und ruft einen brennenden Stern vom Himmel. Ein Glutkreis warnt 0,7 s vor dem Einschlag, dann trifft der Stern alles im Umkreis. Das Astrolab hält auf heranstürmende Vacui vor, doch wer im Zickzack läuft oder ausweicht, entkommt. Reichweite vergrößert den Einschlag etwas (bis 90), Splitter rufen Nebensterne (40 %). III: +1 Nebenstern. IV: Der Einschlag hinterlässt 2 s brennenden Boden.', kb:8, price:22, dmg:19, cd:1.1, range:420, aoeR:70},
-  lancea: {n:'Lancea Solis', de:'Sonnenlanze', ic:'lancea', s:'LAN', path:'s', d:'Dauerstrahl auf den Gegner nahe deiner Zielrichtung. Bleibt der Strahl auf demselben Ziel, steigt sein Schaden um 60 % pro Sekunde, bis zum Dreifachen. Sonnenglut: Beim Zielwechsel bleiben 60 % davon erhalten. Der Strahl brennt sich durch und trifft alle Gegner auf der Linie mit 40 %.', kb:0, price:30, dmg:4, cd:.1, range:360},
+  lancea: {n:'Lancea Solis', de:'Sonnenlanze', ic:'lancea', s:'LAN', path:'s', d:'Dauerstrahl auf den Gegner nahe deiner Zielrichtung. Bleibt der Strahl auf demselben Ziel, steigt sein Schaden um 60 % pro Sekunde, bis zum Dreifachen. Sonnenglut: Beim Zielwechsel bleiben 60 % davon erhalten. Der Strahl brennt sich durch: der erste Gegner auf der Linie nimmt 40 %, jeder weitere die Hälfte davon.', kb:0, price:30, dmg:4, cd:.1, range:360},
   falx:   {n:'Falx Sanguinea', de:'Blutsense', ic:'falx', s:'FAL', path:'i', d:'Riesiger Sensenbogen mit sehr hohem Schaden. Jeder Schlag kostet 1 LP, jeder Kill heilt 2 LP.', kb:10, price:30, dmg:18, cd:1.25, range:175, arc:3.6}
 };
 // v10: Kennzahlen einer Waffe für Ordenswahl und Reliquiarium (ohne Boni des Spielers)
 function wStats(k, t){
   t = t || 1; const D = WD[k], m = TM[t], cd = D.cd*(1 - .08*(t - 1)), f1 = v => (Math.round(v*10)/10).toLocaleString('de-DE');
   let dmg = D.dmg*m, rate = 1/cd, hits = D.pellets || 1, note = '';
-  if(k === 'laser'){ rate = 1/(cd + D.charge); note = 'Strahl über die ganze Arena, trifft alles in der Linie'; }
+  if(k === 'laser'){ rate = 1/(cd + D.charge); note = 'Strahl über die ganze Arena, jeder Durchschlag ½ Schaden'; }
   else if(k === 'wand'){ dmg = (D.dmg + D.aoe)*m; note = D.dmg*m + ' Treffer + ' + D.aoe*m + ' Fläche (' + D.aoeR + ')'; }
-  else if(k === 'chain'){ hits = 5; note = 'springt auf bis zu 4 weitere'; }
-  else if(k === 'magnum'){ rate = D.mag/(D.mag*cd + D.reload); note = 'durchschlägt 1'; }
+  else if(k === 'chain'){ hits = 1 + .75 + .5625 + .4219 + .3164; note = 'springt auf bis zu 4 weitere (je −25 %)'; }
+  else if(k === 'magnum'){ rate = D.mag/(D.mag*cd + D.reload); note = 'durchschlägt 1 (½ Schaden)'; }
   else if(k === 'turret'){ const T = TURS[t]; rate = D.rate; dmg *= T.m*(T.two ? 2 : 1); note = 'Schrein schießt selbst'; }
   else if(k === 'lancea'){ note = 'steigt auf demselben Ziel bis ×' + f1(1 + LANC.max); }
   else if(k === 'stella'){ note = 'Fläche ' + D.aoeR + ', schlägt nach ' + STEL.delay.toLocaleString('de-DE') + ' s ein' + (t >= 3 ? ' · +1 Nebenstern' : '') + (t >= 4 ? ' · Glutboden' : ''); }
-  else if(k === 'boom') note = 'bis 3 Treffer';
-  else if(k === 'balista') note = 'durchschlägt 3';
+  else if(k === 'boom') note = 'bis 3 Treffer (je ½ Schaden)';
+  else if(k === 'balista') note = 'durchschlägt 3 (je ½ Schaden)';
   else if(D.arc) note = 'Bogen, trifft alle darin';
   else if(D.aoeR) note = 'Fläche ' + D.aoeR;
-  else if(k === 'whip') note = 'trifft die ganze Linie';
+  else if(k === 'whip') note = 'trifft die ganze Bahn, Knall an der Spitze';
   const dps = dmg*hits*rate;
   return {dmg:f1(dmg) + (hits > 1 ? ' ×' + hits : ''), rate:f1(rate), range:D.range || 'Arena', dps:f1(dps), note};
 }
@@ -1132,6 +1138,10 @@ const TCOL = ['', '#d8d0c4', '#7fa7c9', '#a98bc7', '#c96a6a'], TN = ['', 'I', 'I
 /* ---- Pfade, Waage (Libra) und Orden ---- */
 const PATHN = {s:'Sanctum', a:'Aequilibrium', i:'Inferno'};
 const ALP = [0, 3, 5, 8, 12];          // so weit verschiebt ein Gegenstand bzw. eine Spezialwaffe die Waage je Stufe
+// v12: Durchschlag – jeder weitere durchbohrte Gegner nimmt nur noch einen Bruchteil (Grund 50 %); Clavi Passionis heben das an
+const PIERCE = {f:.5, clav:.8, clav2:1, team:.6, first:.85};
+const pierceF = o => !o ? PIERCE.f : o.clav ? (o.clav >= 2 ? PIERCE.clav2 : PIERCE.clav) : allies(o, NEAR).some(q => q.clav) ? PIERCE.team : PIERCE.f;
+const pierceM = (o, n) => n > 0 ? pierceF(o)**n : (o && o.clav ? PIERCE.first : 1);
 const NEAR = 220;                       // "in der Nähe" für Team-Effekte
 const ORDK = ['monachus', 'eques', 'fabricator', 'alchemista', 'sagittarius', 'peregrinus', 'mercator', 'legio', 'carnifex', 'eremita', 'funditor', 'horologiarius', 'custos', 'sanguinarius'];
 const ORD = {
@@ -1215,7 +1225,8 @@ const ITEMS = {
   glacies:  {n:'Glacies Iudicii', de:'Eis des Gerichts', path:'s', r:2, p:20, d:() => 'Treffer verlangsamen Gegner um 15 % für 1 s (stapelbar bis 60 %, Bosse und Elites halb so stark) · −5 % Angriffstempo', t:() => 'Verlangsamte Gegner nehmen von allen +8 % Schaden', f:p => { p.frost += .15; p.rateM -= .05; }},
   vinculum: {n:'Vinculum Fidei', de:'Glaubenskette', path:'s', r:2, p:22, d:() => 'Eine Lichtkette zum nächsten Mitspieler (bis 450 px), ohne Mitspieler zu deinem Fadenkreuz. Gegner an der Kette nehmen 8 Schaden, 4× pro Sekunde · −20 Reichweite', t:() => 'Mit Mitspieler: Die Kette heilt euch beide um 1 LP/s', f:p => { p.band += 8; p.rangeB -= 20; }},
   horologium:{n:'Horologium', de:'Gebetsuhr', path:'s', r:3, p:26, d:() => 'Jeder 4. Angriff einer Waffe ist ein doppelter Krit, mit zwei Uhren jeder 3. (nicht Lancea Solis) · −5 % Krit-Chance', t:() => 'Das getroffene Ziel nimmt 2 s lang +10 % Schaden von allen', f:p => { p.horo = p.horo ? 3 : 4; p.crit -= .05; }},
-  pennae:   {n:'Pennae', de:'Federkleid', path:'s', r:2, p:22, d:() => 'Projektile durchschlagen 1 Gegner mehr · −10 % Angriffstempo', t:() => 'Durchschlagende Projektile, die nahe an einem Mitspieler vorbeifliegen, machen +10 % Schaden', f:p => { p.pierce += 1; p.rateM -= .1; p.pen = 1; }},
+  pennae:   {n:'Pennae', de:'Federkleid', path:'s', r:2, p:20, d:() => 'Projektile durchschlagen 1 Gegner mehr (jeder Durchschlag halbiert den Schaden) · −6 % Angriffstempo', t:() => 'Durchschlagende Projektile, die nahe an einem Mitspieler vorbeifliegen, machen +10 % Schaden', f:p => { p.pierce += 1; p.rateM -= .06; p.pen = 1; }},
+  clavi:    {n:'Clavi Passionis', de:'Passionsnägel', path:'s', r:3, p:26, d:() => 'Durchschlag verliert kaum noch Schaden: jeder weitere Gegner nimmt 80 % statt 50 %, mit zwei Nägeln 100 %. Gilt für Kugeln, Bolzen, Lux Machina, Discus und den Strahl der Lancea · −15 % Schaden gegen das erste getroffene Ziel dieser Waffen', t:() => 'Durchschläge von Mitspielern in der Nähe verlieren nur 40 % statt 50 %', f:p => { p.clav = (p.clav || 0) + 1; }},
   sigillum: {n:'Sigillum Iudicis', de:'Richtersiegel', path:'s', r:3, p:24, d:() => 'Projektile lenken auf den nächsten Gegner ein · −15 % Projektiltempo', t:() => 'Gelenkte Projektile treffen bevorzugt Gegner, die einen Mitspieler bedrohen', f:p => { p.hom = 1; p.pspd -= .15; }},
   // Aequilibrium: Werkstatt der Zwischenwelt, kein Team-Effekt, verschiebt die Waage nicht
   gelum:    {n:'Gelum Durum', de:'Gehärteter Schleim', path:'a', r:1, p:16, d:() => '+8 % Schaden · −4 % Angriffstempo', f:p => { p.dmgM += .08; p.rateM -= .04; }},
@@ -1834,8 +1845,9 @@ function beam(p, w, x, y, a, dmg, hitSet, tier, maxL){
     if(proj > 0 && proj < L + e.r && Math.abs(-dx*s + dy*c) < e.r + 10) hits.push([proj, e]);
   }
   hits.sort((u, v) => u[0] - v[0]);
-  for(const [, e] of hits){ hitSet.add(e.id); let m = 1; PCRIT = 0;
-    if(w.k3){ m = 2; PCRIT = 2; } else if(w.fc || Math.random() < critCh(p, w)){ m = p.alea ? rnd(2, 4) : 2; PCRIT = 1; }
+  let ni = 0;
+  for(const [, e] of hits){ hitSet.add(e.id); let m = pierceM(p, ni++); PCRIT = 0;
+    if(w.k3){ m *= 2; PCRIT = 2; } else if(w.fc || Math.random() < critCh(p, w)){ m *= p.alea ? rnd(2, 4) : 2; PCRIT = 1; }
     hurt(e, dmg*m, p.id, WD.laser.kb); }
   fxEmit(['lz', x|0, y|0, (x + c*L)|0, (y + s*L)|0, tier]);
   return hits.map(h => h[1]);
@@ -1883,6 +1895,29 @@ function aimOf(p, E, t, ox, oy){
   }
   t = t || nearest(E, p); return t ? Math.atan2(t.y - oy, t.x - ox) : 0;
 }
+// Zielverteilung: Bei automatischem Zielen (Bots, Auto-Aim) verteilen sich die Waffen auf mehrere Gegner in Reichweite.
+// Jeder Schuss reserviert kurz seinen erwarteten Schaden am Ziel. Weitere Waffen meiden Ziele, die schon anvisiert sind,
+// und Ziele, die der reservierte Schaden ohnehin tötet (kein Overkill). Gibt es nur ein Ziel, schießen alle darauf.
+// Manuelles Zielen bleibt unverändert: die Waffen folgen dem Fadenkreuz.
+let CLK = 0;
+const SPREAD = {pen:110, keep:.45, est:.85};
+function pickT(p, w, E, range){
+  if(manAim(p)) return nearest(E, p, range);
+  let b = null, bs = Infinity;
+  for(const e of E){
+    if(e.hp <= 0) continue; const dd = d2(e, p); if(dd > range*range) continue;
+    let sc = Math.sqrt(dd);
+    // Bosse und Elites halten viel aus: auf sie dürfen sich alle Waffen konzentrieren
+    if(e.clT > CLK){ if(!e.boss && !ET[e.ty].elite) sc += (e.clW.size - (e.clW.has(w) ? 1 : 0))*SPREAD.pen; if(e.cl >= e.hp) sc += 1e5; }
+    if(sc < bs){ bs = sc; b = e; }
+  }
+  return b;
+}
+function claimT(p, w, e){
+  if(!e || manAim(p)) return; const D = WD[w.k];
+  if(!(e.clT > CLK)){ e.cl = 0; e.clW = new Set(); }
+  e.cl += ((D.dmg || 0) + (D.aoe || 0))*(D.pellets ? D.pellets*.6 : 1)*TM[w.t]*dmgMul(p)*SPREAD.est; e.clW.add(w); e.clT = CLK + SPREAD.keep;
+}
 function updWeapons(p, dt, E){
   const nW = p.weapons.length;
   for(let wi = 0; wi < nW; wi++){
@@ -1893,7 +1928,7 @@ function updWeapons(p, dt, E){
     if(w.k === 'laser'){
       if(w.ch > 0){
         w.ch += dt*rateEff(p);
-        if(w.ch >= D.charge){ w.ch = 0; w.cd = wcd(p, w); if(E.length) fireLaser(p, w, aimOf(p, E, null, w.ox, w.oy)); }
+        if(w.ch >= D.charge){ w.ch = 0; w.cd = wcd(p, w); if(E.length){ const lt = pickT(p, w, E, 9999); claimT(p, w, lt); fireLaser(p, w, aimOf(p, E, lt, w.ox, w.oy)); } }
       } else if(w.cd <= 0 && E.length) w.ch = .001;
       continue;
     }
@@ -1902,8 +1937,8 @@ function updWeapons(p, dt, E){
     if(w.cd > 0) continue;
     const swing = w.k === 'sword' || w.k === 'falx';
     const range = (D.range || 0)*(1 + p.au.rng) + p.rangeB*(swing ? .3 : 1);
-    const t = nearest(E, p, range + (swing ? 25 : 0)); if(!t) continue;
-    countAttack(p, w);
+    const t = pickT(p, w, E, range + (swing ? 25 : 0)); if(!t) continue;
+    countAttack(p, w); claimT(p, w, t);
     const a = aimOf(p, E, t, w.ox, w.oy);
     // Kommt die Waffe aus einer Pause (keine Gegner in Reichweite), gleiche Waffen wieder zeitlich versetzen
     const heer = p.ord === 'legio' && fkS(p) > 0;
@@ -1933,7 +1968,7 @@ function updWeapons(p, dt, E){
     else if(w.k === 'shotgun'){ for(let k = 0; k < D.pellets; k++) shoot(p, w, a + (k - (D.pellets - 1)/2)/(D.pellets - 1)*2*D.spread + rnd(-.04, .04), 0, range); }
     else if(w.k === 'harpoon') shoot(p, w, a, 6, range);
     else if(w.k === 'balista') shoot(p, w, a, 8, range);
-    else if(w.k === 'columba'){ for(const e of E) if(d2(e, t) < (D.aoeR + e.r)**2) hurt(e, dmgRoll(p, w), p.id, D.kb); PCRIT = 0; fxEmit(['sh', t.x|0, t.y|0, D.aoeR]); }
+    else if(w.k === 'columba'){ for(const e of E) if(d2(e, t) < (D.aoeR + e.r)**2) hurt(e, dmgRoll(p, w), p.id, D.kb); PCRIT = 0; fxEmit(['dv', w.ox|0, w.oy|0, t.x|0, t.y|0, D.aoeR]); }   // v10.1: sichtbarer Sturzflug statt Schildring
     else if(w.k === 'grav'){
       // implodiert am Fadenkreuz (Bots: am Ziel), höchstens bei voller Reichweite
       const tx = manAim(p) && typeof p.ax === 'number' ? p.ax : t.x, ty = manAim(p) && typeof p.ay === 'number' ? p.ay : t.y;
@@ -1947,7 +1982,9 @@ function updWeapons(p, dt, E){
     }
     else if(w.k === 'whip'){
       const L = range + p.rangeB*.5, c = Math.cos(a), sn = Math.sin(a);
-      for(const e of E){ const dx = e.x - w.ox, dy = e.y - w.oy, pr = dx*c + dy*sn; if(pr > 0 && pr < L + e.r && Math.abs(-dx*sn + dy*c) < e.r + 16) hurt(e, dmgRoll(p, w), p.id, D.kb); }
+      for(const e of E){ const dx = e.x - w.ox, dy = e.y - w.oy, pr = dx*c + dy*sn; if(pr > 0 && pr < L + e.r && Math.abs(-dx*sn + dy*c) < e.r + 28) hurt(e, dmgRoll(p, w), p.id, D.kb); }
+      // v12: Peitschenknall an der Spitze – kleiner Flächenschaden (60 %) um das Bahnende
+      { const tx = w.ox + c*L, ty = w.oy + sn*L; for(const e of E){ if(e.hp <= 0) continue; const dx = e.x - w.ox, dy = e.y - w.oy, pr = dx*c + dy*sn; if(pr > 0 && pr < L + e.r && Math.abs(-dx*sn + dy*c) < e.r + 28) continue; if(d2(e, {x:tx, y:ty}) < (55 + e.r)**2) hurt(e, dmgRoll(p, w)*.6, p.id, D.kb); } PCRIT = 0; fxEmit(['ex', tx|0, ty|0, 55]); }
       fxEmit(['wh', w.ox|0, w.oy|0, +a.toFixed(2), L|0]);
     }
   }
@@ -2003,9 +2040,13 @@ function fireLancea(p, w, E){
   const dm = dmgRoll(p, w)*(1 + w.hs), cr = PCRIT;
   // v10: Der Strahl brennt sich durch: Gegner auf der Linie bis zum Ziel nehmen 40 %
   const lx = t.x - w.ox, ly = t.y - w.oy, ll = Math.hypot(lx, ly) || 1;
+  const ln = [];
   for(const e of E){ if(e === t || e.hp <= 0) continue; const px = e.x - w.ox, py = e.y - w.oy, u = (px*lx + py*ly)/ll; if(u < 0 || u > ll) continue;
-    if(Math.abs(px*ly - py*lx)/ll < e.r + 10){ PCRIT = 0; hurt(e, dm*LANC.line, p.id, 0); } }
-  PCRIT = cr; hurt(t, dm, p.id, 0);
+    if(Math.abs(px*ly - py*lx)/ll < e.r + 10) ln.push([u, e]); }
+  ln.sort((a, b) => a[0] - b[0]);
+  // v12: Durchschlag auf der Linie – erster 40 %, jeder weitere nur noch der Durchschlag-Anteil davon
+  ln.forEach(([, e], i) => { PCRIT = 0; hurt(e, dm*LANC.line*pierceF(p)**i, p.id, 0); });
+  PCRIT = cr; hurt(t, dm*(p.clav ? PIERCE.first : 1), p.id, 0);
   fxEmit(['ls', w.ox|0, w.oy|0, t.x|0, t.y|0, Math.round(w.hs*50)]);
 }
 // Kettenblitz: erstes Ziel = Gegner nahe der Zielrichtung, dann Sprünge zum nächsten unberührten Gegner
@@ -2020,7 +2061,7 @@ function fireChain(p, w, a, range, E){
     let cur = from;
     for(let j = 0; j < jumps; j++){
       let nx = null, bd = 170*170; for(const e of S.enemies){ if(e.hp <= 0 || hitSet.has(e.id)) continue; const d = d2(e, cur); if(d < bd){ bd = d; nx = e; } }
-      if(!nx) break; dmg *= .9; hitSet.add(nx.id); hurt(nx, dmg, p.id, 0); path.push(nx.x|0, nx.y|0); cur = nx;
+      if(!nx) break; dmg *= .75; hitSet.add(nx.id); hurt(nx, dmg, p.id, 0); path.push(nx.x|0, nx.y|0); cur = nx;
     }
   };
   const d0 = dmgRoll(p, w); hitSet.add(first.id); hurt(first, d0, p.id, 0); pts.push(first.x|0, first.y|0); alchPuddle(p, first.x, first.y, 40);
@@ -2343,6 +2384,7 @@ function hostStep(dt){
           for(const e of E){ const ex = e.x - p.x, ey = e.y - p.y, pr = ex*c + ey*sn; if(pr > 0 && pr < L && Math.abs(-ex*sn + ey*c) < e.r + 10) hurt(e, p.band*dmgMul(p), p.id, 0); } }
       }
     }
+    CLK += dt;
     for(const p of ps){
       if(p.down) continue;
       p.jcd -= dt; if(p.jumpT > 0){ p.jumpT -= dt; if(p.jumpT <= 0){ p.jumpT = 0; jumpLand(p); } }
@@ -2359,7 +2401,7 @@ function hostStep(dt){
         const v = Math.hypot(b.vx, b.vy); b.x += b.vx*dt; b.y += b.vy*dt; b.dist += v*dt;
         const PR = WD.grav.pullR;
         if(b.dist > 90) for(const e of E){ if(ET[e.ty].noKb) continue; const dx = b.x - e.x, dy = b.y - e.y, dd = Math.hypot(dx, dy); if(dd < PR && dd > 4){ const f = (1 - dd/PR)*260*dt; e.x += dx/dd*f; e.y += dy/dd*f; } }
-        if(b.dist >= b.rng){ b.life = 0; const R2 = WD.grav.aoeR; for(const e of E) if(e.hp > 0 && d2(e, b) < (R2 + e.r)**2){ PCRIT = b.cr || 0; hurt(e, b.dmg, b.own, 0); } fxEmit(['gx', b.x|0, b.y|0, R2]); alchPuddle(S.players.get(b.own), b.x, b.y, 70); }
+        if(b.dist >= b.rng){ b.life = 0; const R2 = WD.grav.aoeR; for(const e of E) if(e.hp > 0 && d2(e, b) < (R2 + e.r)**2){ PCRIT = b.cr || 0; hurt(e, b.dmg*(1 - .5*clamp(Math.sqrt(d2(e, b))/R2, 0, 1)), b.own, 0); } fxEmit(['gx', b.x|0, b.y|0, R2]); alchPuddle(S.players.get(b.own), b.x, b.y, 70); }
         continue;
       }
       if(b.mini){
@@ -2393,7 +2435,7 @@ function hostStep(dt){
         b.vx = (nx - b.x)/dt; b.vy = (ny - b.y)/dt; b.x = nx; b.y = ny;
         if(b.nh < WD.boom.hits) for(const e of E){
           if(e.hp > 0 && !b.hit.has(e.id) && d2(b, e) < (e.r + b.r)**2){
-            const d = dmgRoll(o, b.w)*(b.mul || 1); hurt(e, d, o.id, b.mode === 'main' ? WD.boom.kb : 0); b.hit.add(e.id); b.nh++;
+            const d = dmgRoll(o, b.w)*(b.mul || 1)*pierceM(o, b.nh); hurt(e, d, o.id, b.mode === 'main' ? WD.boom.kb : 0); b.hit.add(e.id); b.nh++;
             if(o.split > 0){
               // Splitter: kleine Bumerangs, je eine Schleife um den Trefferpunkt
               for(let k = 0; k < o.split; k++){
@@ -2422,7 +2464,7 @@ function hostStep(dt){
       if(b.frag && b.heal){ for(const q of alive) if(q.id !== b.own && q.semT <= 0 && d2(q, b) < 28*28){ q.semT = .34; healP(q, 1); b.heal = 0; break; } }
       for(const e of E){
         if(e.hp > 0 && !b.hit.has(e.id) && d2(b, e) < (e.r + b.r)**2){
-          PCRIT = b.cr || 0; { const po = b.ph > 0 && S.players.get(b.own), fo = b.ph === 0 && !b.bounced && !b.frag && S.players.get(b.own); hurt(e, b.dmg*(po && po.pen && allies(po).some(q => d2(q, e) < 140*140) ? 1.1 : 1)*(fo && fo.ord === 'funditor' ? .85 : 1), b.own, b.bounced ? 0 : b.kb); } b.hit.add(e.id); b.ph++;
+          PCRIT = b.cr || 0; { const po = b.ph > 0 && S.players.get(b.own), fo = b.ph === 0 && !b.bounced && !b.frag && S.players.get(b.own); hurt(e, b.dmg*pierceM(S.players.get(b.own), b.ph)*(po && po.pen && allies(po).some(q => d2(q, e) < 140*140) ? 1.1 : 1)*(fo && fo.ord === 'funditor' ? .85 : 1), b.own, b.bounced ? 0 : b.kb); } b.hit.add(e.id); b.ph++;
           if(b.bleed){ e.bleedT = S.clk + 2; e.bleedO = b.own; }
           if(b.kind === 6 && !ET[e.ty].noKb){ const o = S.players.get(b.own); if(o){ const dx = o.x - e.x, dy = o.y - e.y, dd = Math.hypot(dx, dy) || 1, pull = Math.max(0, dd - 100)*9*.85; e.kvx = dx/dd*pull; e.kvy = dy/dd*pull; e.stun = Math.max(e.stun || 0, .4); } }
           if(b.spl > 0) splitFrom(b, e);
@@ -3655,6 +3697,8 @@ function localFx(e){
   else if(ty === 'dg') ev.push({ty:'tx', x:e[1], y:e[2] - 40, txt:'Ausgewichen!', col:'#b9c7e6', t:0, life:.8});
   else if(ty === 'sp'){ ev.push({ty, x:e[1], y:e[2], t:0, life:.35}); splat(e[1], e[2], '#5a2a4a', 8); }
   else if(ty === 'sh') ev.push({ty, x:e[1], y:e[2], r:e[3], t:0, life:e[3] ? .5 : .35});
+  // v10.1: Uhrwerktaube – Sturzflug vom Waffenplatz zum Ziel, dann Aufprall mit Staub
+  else if(ty === 'dv'){ ev.push({ty, x0:e[1], y0:e[2], x:e[3], y:e[4], r:e[5], t:0, life:.42}); for(let i = 0; i < 8; i++){ const a = Math.random()*6.283, sp = rnd(100, 220); fx.push({x:e[3], y:e[4], vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, r:rnd(2.5, 5), col:i % 2 ? '#a37a42' : '#8a7a66', life:.35, t:0}); } }
   else if(ty === 'hr') ev.push({ty, x:e[1], y:e[2], r:e[3], t:0, life:.5});
   else if(ty === 'hl') ev.push({ty:'tx', x:e[1], y:e[2] - 40, txt:'+' + e[3] + ' LP', col:'#9fd38a', t:0, life:.9});
   // Sternenfall: Glutkreis als Vorwarnung, danach Einschlag mit Funken und Brandfleck
@@ -3704,6 +3748,12 @@ function drawEvents(dt){
       cx.globalAlpha = k; cx.strokeStyle = '#4a4540'; cx.lineWidth = 6; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(e.x, e.y);
       for(let i = 1; i <= 12; i++){ const f = i/12*q, w = Math.sin(f*9 + e.t*30)*10*(1 - f); cx.lineTo(e.x + c*e.L*f - sn*w, e.y + sn*e.L*f + c*w); }
       cx.stroke(); cx.strokeStyle = '#a7a298'; cx.lineWidth = 2; cx.stroke(); cx.lineCap = 'butt'; cx.globalAlpha = 1;
+    } else if(e.ty === 'dv'){
+      const f = Math.min(1, e.t/.12), bx = e.x0 + (e.x - e.x0)*f, by = e.y0 + (e.y - e.y0)*f - Math.sin(f*Math.PI)*40;
+      if(f < 1){ cx.globalAlpha = .45; cx.strokeStyle = '#cfa468'; cx.lineWidth = 3; cx.setLineDash([5, 5]); cx.beginPath(); cx.moveTo(e.x0, e.y0); cx.lineTo(bx, by); cx.stroke(); cx.setLineDash([]); cx.globalAlpha = 1;
+        drawWeapon('columba', bx, by, Math.atan2(e.y - e.y0, e.x - e.x0), 1); }
+      else { const q = (e.t - .12)/(e.life - .12), kk = 1 - q; cx.globalAlpha = kk; cx.strokeStyle = '#e4cf9a'; cx.lineWidth = 8*kk + 2; cx.beginPath(); cx.arc(e.x, e.y, e.r*(.35 + .65*Math.min(1, q*2.5)), 0, 7); cx.stroke();
+        cx.strokeStyle = OL; cx.lineWidth = 2.5; cx.stroke(); cx.globalAlpha = 1; }
     } else if(e.ty === 'hm'){
       const q = 1 - k; cx.globalAlpha = k; cx.strokeStyle = '#e4dac0'; cx.lineWidth = 10*k + 2; cx.beginPath(); cx.arc(e.x, e.y, e.r*(.3 + .7*Math.min(1, q*2)), 0, 7); cx.stroke();
       cx.strokeStyle = OL; cx.lineWidth = 3; cx.stroke(); cx.globalAlpha = 1;
@@ -4273,7 +4323,7 @@ const SND = (() => {
   }
 
   /* ---- Spielereignisse ablesen (läuft gleich bei Host und Client) ---- */
-  const FXK = {ph:'hurt', lz:'laser', ch:'zap', wh:'whip', ls:'lance', hm:'hammer', ex:'boom', gx:'voidx', im:'voidx', sp:'velum', sh:'shield', dg:'dodge', bn:'ping', ld:'land'};
+  const FXK = {ph:'hurt', lz:'laser', ch:'zap', wh:'whip', ls:'lance', hm:'hammer', dv:'hammer', ex:'boom', gx:'voidx', im:'voidx', sp:'velum', sh:'shield', dg:'dodge', bn:'ping', ld:'land'};
   function fx(e){
     if(!ready) return; const t = e[0];
     if(t === 'si'){ play('boom', {x:e[1], y:e[2], v:.8}); return; }   // Sternenfall-Einschlag
