@@ -1728,7 +1728,7 @@ function wcd(p, w){ return Math.max(1/12, WD[w.k].cd*(1 - .08*(w.t - 1))/rateEff
 const legioWall = p => p.ord === 'legio' ? Math.max(0, maxCopies(p) - 1) : 0;   // v8: Schildwall
 const armorEff = p => { const a = p.armor + legioWall(p) + (p.au ? p.au.armor : 0) + (p.exT > S.clk ? p.exA || 0 : 0) + Math.max(0, (p.dodge || 0) - .6)*50;   // v5: Ausweichen über 60 % wird Panzerung
    return p.ord === 'eques' ? a + clamp(a, 0, p.sig ? 25 : 20) : p.scut ? a + clamp(a, 0, 10) : a; };   // Eques: bis 20 Punkte doppelt (Signatur: 25); Scutum Fidei für alle: bis 10
-const armorRed = p => { const a = armorEff(p); return a > 0 ? a/(a + 15) : 0; };
+const armorRed = p => { const a = armorEff(p); return a > 0 ? a/(a + 15) : a/(15 - a); };   // v11: negative Panzerung = mehr Schaden (−1: +6 %, −5: +25 %, −15: +50 %)
 function hurt(e, d, own, kb){
   if(e.hp <= 0){ PCRIT = 0; return; }
   let crit = PCRIT; PCRIT = 0;
@@ -2744,7 +2744,7 @@ function shopHTML(d, v){
   }
   const s = d.st;
   if(d.cl) h += `<div class="stats"><b>Waffenklassen:</b> ` + d.cl.map(([c, n]) => `${CLS[c].n} ${n}${n >= 2 ? ` (Stufe ${Math.min(5, n - 1)}: ${CLS[c].b}${n >= (d.ord === 'legio' ? 3 : 4) ? ` · <b>Meisterschaft:</b> ${CLS[c].mb}` : ''})` : ''}`).join(' · ') + ' – Bonus ab 2 Waffen derselben Klasse, Meisterschaft ab 4</div>';
-  h += `<div class="stats">Schaden ${s[0]} % · Angriffstempo ${s[1]} % · Reichweite +${s[2]} · Panzerung ${s[3]} (−${s[16] ?? 0} % Schaden) · Ausweichen ${s[11] ?? 0} % · Krit ${s[4]} % · Lebensraub ${s[12] ?? 0} % · Max-LP ${s[5]} · Tempo ${s[6]} % · Regeneration ${s[7]}/s · Ernte ${s[13] ?? 0} · Glück ${s[14] ?? 0} · Rückstoß +${s[15] ?? 0} · Abpraller ${s[8]} · Splitter ${s[9]} · Projektiltempo ${s[10]} %</div>`;
+  h += `<div class="stats">Schaden ${s[0]} % · Angriffstempo ${s[1]} % · Reichweite +${s[2]} · Panzerung ${s[3]} (${(s[16] ?? 0) < 0 ? '+' + -s[16] : '−' + (s[16] ?? 0)} % Schaden) · Ausweichen ${s[11] ?? 0} % · Krit ${s[4]} % · Lebensraub ${s[12] ?? 0} % · Max-LP ${s[5]} · Tempo ${s[6]} % · Regeneration ${s[7]}/s · Ernte ${s[13] ?? 0} · Glück ${s[14] ?? 0} · Rückstoß +${s[15] ?? 0} · Abpraller ${s[8]} · Splitter ${s[9]} · Projektiltempo ${s[10]} %</div>`;
   h += `<div class="small" style="margin-top:8px">${ready}/${v.players.length} bereit · nächste Welle spätestens in <span id="shopTm">${v.tm}</span> s</div>`;
   return h;
 }
