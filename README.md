@@ -15,8 +15,8 @@ Zum Testen geht es auch mit mehreren Tabs im selben Browser.
 
 | Pfad | Was |
 |---|---|
-| `index.html` | Aktuelle Version (v10: Playtest-Feedback – Schadensanzeige, automatisches Zielen, Bereit-Knopf, Waffenwerte, Ordenstracht im Spiel, höherer Hüpfer mit Landestoß, schnellere Gegner, gefährlichere Bosse, Fix für schwarzen Bildschirm) |
-| `versionen/` | Ältere Stände: v9 (vier neue Orden, Wächterschrein-Stufen), v8 (alle Builds näher an 50 % auf Apocalypsis), v7 (stärkere Signatur-Reliquien), v6 (Reliquien-System, Builds), v5 (Zwischenbosse, Schwierigkeitsstufen), v4 (zehn Schleimorden), v3 (Sound und Musik), v2 (Sanctum & Inferno), v1 (Hüpfer), v0 (Original) |
+| `index.html` | Aktuelle Version (v11: schwerer – schnelle Gegnertypen +30–35 %, Koop und Bosse deutlich zäher, glattere Schadenskurve, Bellum härter, Wächterschrein/Fabricator, Alchemista und Lux Machina gedämpft, Lux-Abpraller springen von Gegner zu Gegner) |
+| `versionen/` | Ältere Stände: v10 (Playtest-Feedback: Schadensanzeige, Auto-Zielen, Bereit-Knopf, Bossmuster), v9 (vier neue Orden, Wächterschrein-Stufen), v8 (alle Builds näher an 50 % auf Apocalypsis), v7 (stärkere Signatur-Reliquien), v6 (Reliquien-System, Builds), v5 (Zwischenbosse, Schwierigkeitsstufen), v4 (zehn Schleimorden), v3 (Sound und Musik), v2 (Sanctum & Inferno), v1 (Hüpfer), v0 (Original) |
 | `studien/` | Design-Studien: Gegner, Grimdark-Blobs, Mockup der Spielszene |
 | `wiki/` | Codex: das Wiki zum Spiel (`/wiki/` auf der Pages-Seite) |
 | `icons/` | Die 96 Item- und Waffen-Icons als SVG (`blob-icons.js`) mit Vorschau |
