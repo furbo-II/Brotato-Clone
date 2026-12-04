@@ -1921,7 +1921,7 @@ function updWeapons(p, dt, E){
     else if(w.k === 'shotgun'){ for(let k = 0; k < D.pellets; k++) shoot(p, w, a + (k - (D.pellets - 1)/2)/(D.pellets - 1)*2*D.spread + rnd(-.04, .04), 0, range); }
     else if(w.k === 'harpoon') shoot(p, w, a, 6, range);
     else if(w.k === 'balista') shoot(p, w, a, 8, range);
-    else if(w.k === 'columba'){ for(const e of E) if(d2(e, t) < (D.aoeR + e.r)**2) hurt(e, dmgRoll(p, w), p.id, D.kb); PCRIT = 0; fxEmit(['sh', t.x|0, t.y|0, D.aoeR]); }
+    else if(w.k === 'columba'){ for(const e of E) if(d2(e, t) < (D.aoeR + e.r)**2) hurt(e, dmgRoll(p, w), p.id, D.kb); PCRIT = 0; fxEmit(['dv', w.ox|0, w.oy|0, t.x|0, t.y|0, D.aoeR]); }   // v10.1: sichtbarer Sturzflug statt Schildring
     else if(w.k === 'grav'){
       // implodiert am Fadenkreuz (Bots: am Ziel), höchstens bei voller Reichweite
       const tx = manAim(p) && typeof p.ax === 'number' ? p.ax : t.x, ty = manAim(p) && typeof p.ay === 'number' ? p.ay : t.y;
@@ -3606,6 +3606,8 @@ function localFx(e){
   else if(ty === 'dg') ev.push({ty:'tx', x:e[1], y:e[2] - 40, txt:'Ausgewichen!', col:'#b9c7e6', t:0, life:.8});
   else if(ty === 'sp'){ ev.push({ty, x:e[1], y:e[2], t:0, life:.35}); splat(e[1], e[2], '#5a2a4a', 8); }
   else if(ty === 'sh') ev.push({ty, x:e[1], y:e[2], r:e[3], t:0, life:e[3] ? .5 : .35});
+  // v10.1: Uhrwerktaube – Sturzflug vom Waffenplatz zum Ziel, dann Aufprall mit Staub
+  else if(ty === 'dv'){ ev.push({ty, x0:e[1], y0:e[2], x:e[3], y:e[4], r:e[5], t:0, life:.42}); for(let i = 0; i < 8; i++){ const a = Math.random()*6.283, sp = rnd(100, 220); fx.push({x:e[3], y:e[4], vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, r:rnd(2.5, 5), col:i % 2 ? '#a37a42' : '#8a7a66', life:.35, t:0}); } }
   else if(ty === 'hr') ev.push({ty, x:e[1], y:e[2], r:e[3], t:0, life:.5});
   else if(ty === 'hl') ev.push({ty:'tx', x:e[1], y:e[2] - 40, txt:'+' + e[3] + ' LP', col:'#9fd38a', t:0, life:.9});
   else if(ty === 'bn'){
@@ -3651,6 +3653,12 @@ function drawEvents(dt){
       cx.globalAlpha = k; cx.strokeStyle = '#4a4540'; cx.lineWidth = 6; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(e.x, e.y);
       for(let i = 1; i <= 12; i++){ const f = i/12*q, w = Math.sin(f*9 + e.t*30)*10*(1 - f); cx.lineTo(e.x + c*e.L*f - sn*w, e.y + sn*e.L*f + c*w); }
       cx.stroke(); cx.strokeStyle = '#a7a298'; cx.lineWidth = 2; cx.stroke(); cx.lineCap = 'butt'; cx.globalAlpha = 1;
+    } else if(e.ty === 'dv'){
+      const f = Math.min(1, e.t/.12), bx = e.x0 + (e.x - e.x0)*f, by = e.y0 + (e.y - e.y0)*f - Math.sin(f*Math.PI)*40;
+      if(f < 1){ cx.globalAlpha = .45; cx.strokeStyle = '#cfa468'; cx.lineWidth = 3; cx.setLineDash([5, 5]); cx.beginPath(); cx.moveTo(e.x0, e.y0); cx.lineTo(bx, by); cx.stroke(); cx.setLineDash([]); cx.globalAlpha = 1;
+        drawWeapon('columba', bx, by, Math.atan2(e.y - e.y0, e.x - e.x0), 1); }
+      else { const q = (e.t - .12)/(e.life - .12), kk = 1 - q; cx.globalAlpha = kk; cx.strokeStyle = '#e4cf9a'; cx.lineWidth = 8*kk + 2; cx.beginPath(); cx.arc(e.x, e.y, e.r*(.35 + .65*Math.min(1, q*2.5)), 0, 7); cx.stroke();
+        cx.strokeStyle = OL; cx.lineWidth = 2.5; cx.stroke(); cx.globalAlpha = 1; }
     } else if(e.ty === 'hm'){
       const q = 1 - k; cx.globalAlpha = k; cx.strokeStyle = '#e4dac0'; cx.lineWidth = 10*k + 2; cx.beginPath(); cx.arc(e.x, e.y, e.r*(.3 + .7*Math.min(1, q*2)), 0, 7); cx.stroke();
       cx.strokeStyle = OL; cx.lineWidth = 3; cx.stroke(); cx.globalAlpha = 1;
@@ -4202,7 +4210,7 @@ const SND = (() => {
   }
 
   /* ---- Spielereignisse ablesen (läuft gleich bei Host und Client) ---- */
-  const FXK = {ph:'hurt', lz:'laser', ch:'zap', wh:'whip', ls:'lance', hm:'hammer', ex:'boom', gx:'voidx', im:'voidx', sp:'velum', sh:'shield', dg:'dodge', bn:'ping', ld:'land'};
+  const FXK = {ph:'hurt', lz:'laser', ch:'zap', wh:'whip', ls:'lance', hm:'hammer', dv:'hammer', ex:'boom', gx:'voidx', im:'voidx', sp:'velum', sh:'shield', dg:'dodge', bn:'ping', ld:'land'};
   function fx(e){
     if(!ready) return; const t = e[0];
     if(t === 'sw') play(e[7] ? 'falx' : 'swing', {x:e[1], y:e[2]});
