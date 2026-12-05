@@ -69,7 +69,7 @@ const EXPORT = `window.__wiki = {WK, WSPEC, WALL, WD, CLS, TM, TP, TCOL, TN, PAT
     // Grundwerte je Orden mit dem echten applyOrder
     for (const o of orders) { const q = W.newPlayer(9, 'x', '#fff', false, 'mg'); q.ord = o.k; W.applyOrder(q); o.base = { hp: q.maxHp, speed: Math.round(q.speed), crit: q.crit, jumps: q.jmax }; }
 
-    const upgrades = Object.entries(W.UPG).map(([k, u]) => ({ k, n: u.n, d: u.d }));
+    const upgrades = Object.entries(W.UPG).map(([k, u]) => ({ k, n: u.la ? u.la + ' (' + u.n + ')' : u.n, d: u.d || ('Grad I–IV: ' + u.g.map(v => '+' + String(v).replace('.', ',') + u.u).join(' / ') + ' · ' + u.fx) }));
 
     // Gegner: Werte über spawnEnemy in Welle 1 / 10 / 20 (solo)
     const waveVals = [1, 5, 10, 15, 20];
